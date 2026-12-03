@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PartScout — Find the Right Part, Compare Your Options | DIY9lives</title>
+<meta name="description" content="PartScout is an automotive parts search and comparison platform for drivers: find parts for your vehicle, compare offers from multiple retailers, and keep fitment notes in view before you buy.">
+<meta name="keywords" content="PartScout, automotive parts search, compare car parts, auto parts comparison, car parts offers, affiliate programme, DIY9lives">
+<meta name="theme-color" content="#070a0f">
+<meta name='impact-site-verification' value='755d2698-4462-484b-9f9d-7ba59169da9a'>
+<script>document.documentElement.className+=' js';</script>
+<link rel="canonical" href="https://www.diy9lives.com/partscout.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="PartScout — Find the Right Part, Compare Your Options">
+<meta property="og:description" content="An automotive parts search and comparison platform for drivers. Find parts for your vehicle and compare available offers from multiple retailers.">
+<meta property="og:url" content="https://www.diy9lives.com/partscout.html">
+<meta property="og:image" content="https://www.diy9lives.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PartScout: find the right part and compare your options.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DIY9lives">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PartScout — Find the Right Part, Compare Your Options">
+<meta name="twitter:description" content="Automotive parts search and comparison: find parts for your vehicle and compare offers from multiple retailers.">
+<meta name="twitter:image" content="https://www.diy9lives.com/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://www.diy9lives.com/partscout.html#webpage","url":"https://www.diy9lives.com/partscout.html","name":"PartScout — Find the Right Part, Compare Your Options","description":"PartScout is an automotive parts search and comparison platform designed to help drivers find parts for their vehicles and compare available offers from multiple retailers.","inLanguage":"en","isPartOf":{"@id":"https://www.diy9lives.com/#website"},"publisher":{"@id":"https://www.diy9lives.com/#organization"},"about":{"@type":"SoftwareApplication","name":"PartScout","applicationCategory":"AutomotiveApplication","operatingSystem":"Web","description":"Automotive parts search and comparison for drivers."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070a0f;
+  --bg2:#080c12;
+  --panel:#0b1119;
+  --panel2:#0f1621;
+  --line:#1b2532;
+  --line2:#26313f;
+  --text:#f2f6fb;
+  --body:#b7c2d0;
+  --muted:#8b97a8;
+  --dim:#5f6b7c;
+  --accent:#FFE500;
+  --accent2:#ffe94d;
+  --accent-soft:rgba(255,229,0,.08);
+  --accent-line:rgba(255,229,0,.26);
+  --maxw:1120px;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--accent);color:#0a0a0a}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;z-index:500;background:var(--accent);color:#0a0a0a;font-weight:800;padding:10px 16px;border-radius:0 0 10px 0}
+.skip:focus{left:0;top:0}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,4vw,40px);background:rgba(7,10,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(27,37,50,.7);transition:background .25s,border-color .25s}
+.nav.scrolled{background:rgba(7,10,15,.94);border-bottom-color:var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:900;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.brand-mark{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--accent);color:#0a0a0a;font-size:12px;font-weight:900;letter-spacing:-.04em;box-shadow:0 0 0 1px rgba(255,229,0,.35),0 6px 18px rgba(255,229,0,.14)}
+.brand em{font-style:normal;color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:8px;transition:color .18s,background .18s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#0a0a0a;font-size:13px;font-weight:800;padding:10px 15px;border-radius:9px;transition:transform .18s,box-shadow .18s,background .18s}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 8px 22px rgba(255,229,0,.18)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:clamp(112px,14vw,166px) clamp(16px,4vw,40px) clamp(48px,6vw,76px)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(760px 420px at 74% 16%,rgba(255,229,0,.075),transparent 66%),
+  radial-gradient(640px 480px at 4% 88%,rgba(255,229,0,.035),transparent 70%),
+  linear-gradient(180deg,rgba(7,10,15,0) 70%,rgba(7,10,15,.6) 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:
+  linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:radial-gradient(ellipse 88% 72% at 50% 18%,#000 18%,transparent 78%);
+  mask-image:radial-gradient(ellipse 88% 72% at 50% 18%,#000 18%,transparent 78%)}
+.hero-art{position:absolute;top:64px;right:-96px;width:min(520px,46vw);pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(24px,4.5vw,60px);align-items:center}
+.hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy>*:nth-child(2){animation-delay:.06s}
+.hero-copy>*:nth-child(3){animation-delay:.13s}
+.hero-copy>*:nth-child(4){animation-delay:.2s}
+.hero-copy>*:nth-child(5){animation-delay:.27s}
+.hero-copy>*:nth-child(6){animation-delay:.34s}
+.console{animation:rise .85s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#9aa6b6;margin-bottom:16px}
+.eyebrow::before{content:"";width:22px;height:2px;flex:none;border-radius:2px;background:var(--accent)}
+h1{font-size:clamp(36px,6.4vw,68px);font-weight:900;letter-spacing:-.045em;line-height:.98;margin-bottom:20px;text-wrap:balance}
+h1 .y{color:var(--accent)}
+.hero-sub{font-size:clamp(15px,1.7vw,17px);line-height:1.7;color:var(--body);max-width:560px;margin-bottom:12px}
+.hero-status{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim);margin-bottom:26px}
+.hero-status .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(255,229,0,.12);flex:none}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 20px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s,color .18s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{flex:none}
+.btn-primary{background:var(--accent);color:#0a0a0a;box-shadow:0 8px 24px rgba(255,229,0,.16)}
+.btn-primary:hover{background:var(--accent2);box-shadow:0 12px 30px rgba(255,229,0,.22)}
+.btn-ghost{background:rgba(255,255,255,.03);border-color:#2a3645;color:#e9eff7}
+.btn-ghost:hover{background:rgba(255,229,0,.06);border-color:var(--accent-line)}
+.hero-points{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px}
+.hero-points li{position:relative;padding-left:13px;font-size:12.5px;font-weight:600;color:#94a0b1}
+.hero-points li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:1px;background:var(--accent);transform:rotate(45deg)}
+
+/* CONSOLE / DEMO */
+.console{position:relative;z-index:2;background:linear-gradient(165deg,#121a26 0%,#0c121b 56%,#0a0f17 100%);border:1px solid var(--line2);border-radius:18px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.03)}
+.console-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 14px;border-bottom:1px solid #18222f}
+.console-label{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#93a0b3}
+.chip{font-size:9.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-line);background:var(--accent-soft);padding:3px 8px;border-radius:99px;white-space:nowrap}
+.query{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0 2px}
+.q-item{background:#0a0f16;border:1px solid #1a2431;border-radius:10px;padding:9px 11px;min-width:0}
+.q-item span{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6f7c8e;margin-bottom:3px}
+.q-item strong{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:#e7edf5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offers{margin-top:12px;border:1px solid #1a2431;border-radius:11px;overflow:hidden;background:#0a0f16}
+.offer{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:11px;padding:11px 12px;border-top:1px solid #16202c;transition:background .2s}
+.offer:first-child{border-top:none}
+.offer:hover{background:#0e1520}
+.ret{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#131c27;border:1px solid #223041;color:#c7d2e0;font-size:11px;font-weight:900}
+.offer.best .ret{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
+.offer-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:#eef3f9}
+.offer-sub{margin-top:2px;font-size:10.5px;color:#7f8c9e}
+.tag{font-size:8.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);padding:2px 5px;border-radius:4px;white-space:nowrap}
+.price{font-size:13px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#f4f8fc;white-space:nowrap}
+.console-note{display:flex;gap:8px;margin-top:11px;padding:0 3px;font-size:10.5px;line-height:1.55;color:#748194}
+.console-note svg{flex:none;margin-top:1px;color:#5f6b7c}
+
+/* STATUS STRIP */
+.strip{background:linear-gradient(180deg,#0a0f16,#080c12);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:0 clamp(16px,4vw,40px)}
+.strip-item{padding:18px 18px;border-left:1px solid var(--line);min-width:0}
+.strip-item:first-child{border-left:none;padding-left:0}
+.strip-item .k{display:block;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.strip-item .v{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#dfe7f1;letter-spacing:-.01em;line-height:1.4}
+.strip-item .v .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+
+/* SECTIONS */
+.section{padding:clamp(56px,7vw,96px) clamp(16px,4vw,40px);scroll-margin-top:80px}
+.section + .section{border-top:1px solid #111925}
+.wrap{max-width:var(--maxw);margin:0 auto}
+.section-head{max-width:720px;margin-bottom:clamp(28px,4vw,44px)}
+h2{font-size:clamp(28px,4.2vw,44px);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:14px;text-wrap:balance}
+.lede{font-size:15.5px;line-height:1.75;color:var(--body);max-width:660px}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{position:relative;background:linear-gradient(170deg,#0f1621,#0b1119);border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.step:hover{border-color:#334150;transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.step-n{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--accent)}
+.step-n::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--accent-line),transparent)}
+.step h3{font-size:18px;font-weight:800;letter-spacing:-.025em;line-height:1.25;margin-bottom:8px}
+.step p{font-size:13.5px;line-height:1.7;color:#9fabbc}
+
+/* DRIVERS */
+.drivers-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.pull{font-size:clamp(22px,2.8vw,30px);font-weight:900;letter-spacing:-.035em;line-height:1.15;margin:0 0 16px;color:#fff;text-wrap:balance}
+.pull span{color:var(--accent)}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.feature{background:#0b1119;border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.feature:hover{border-color:#334150;transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.35)}
+.feature-icon{width:34px;height:34px;display:grid;place-items:center;margin-bottom:14px;border-radius:9px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+.feature h3{font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-bottom:6px}
+.feature p{font-size:13px;line-height:1.65;color:#98a4b5}
+.disclosure{display:flex;gap:12px;max-width:780px;padding:16px 18px;border-radius:12px;background:rgba(255,229,0,.045);border:1px solid rgba(255,229,0,.16)}
+.disclosure svg{flex:none;margin-top:2px;color:var(--accent)}
+.disclosure p{font-size:12.5px;line-height:1.7;color:#b3bdcb}
+.disclosure strong{color:#fff;font-weight:800}
+
+/* PARTNERS */
+.partner-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4.5vw,52px);align-items:start}
+.partner-list{list-style:none;display:grid;gap:11px;margin-top:24px}
+.partner-list li{display:flex;gap:10px;font-size:14px;line-height:1.6;color:#b3bdcb}
+.partner-list svg{flex:none;margin-top:4px;color:var(--accent)}
+.contact-card{background:linear-gradient(165deg,#101825,#0b1119);border:1px solid #233040;border-radius:16px;padding:clamp(22px,3vw,28px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.contact-card .chip{display:inline-block;margin-bottom:14px}
+.contact-card h3{font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:8px}
+.contact-card p{font-size:13.5px;line-height:1.7;color:#9fabbc;margin-bottom:20px}
+.contact-card .btn{width:100%}
+.contact-alt{display:block;margin-top:13px;text-align:center;font-size:12.5px;color:#8f9bac}
+.contact-alt a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.fineprint{margin-top:16px;font-size:11.5px;line-height:1.65;color:#657182;max-width:560px}
+
+/* SCOPE */
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.scope{background:#0b1119;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,26px)}
+.scope h3{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+.sym{width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:6px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-size:11px;font-weight:900}
+.sym.no{background:rgba(255,255,255,.04);border-color:#2a3645;color:#93a0b3}
+.scope ul{list-style:none;display:grid;gap:11px}
+.scope li{position:relative;padding-left:15px;font-size:13.5px;line-height:1.65;color:#a6b1c0}
+.scope li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:1px;background:#3a4757;transform:rotate(45deg)}
+.scope.is li::before{background:var(--accent)}
+
+/* FAQ */
+.faq{max-width:840px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 2px;font-size:15px;font-weight:700;letter-spacing:-.01em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--accent)}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 0 20px;max-width:720px;font-size:14px;line-height:1.75;color:#a3aebd}
+
+/* CTA */
+.cta-wrap{padding:clamp(40px,6vw,76px) clamp(16px,4vw,40px)}
+.cta{position:relative;overflow:hidden;max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,3vw,32px);align-items:center;padding:clamp(26px,4.5vw,48px);border-radius:20px;background:linear-gradient(135deg,#FFE500 0%,#ffe94d 58%,#ffd400 100%);color:#0a0a0a}
+.cta::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:34px solid rgba(0,0,0,.06);pointer-events:none}
+.cta-kicker{font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#4a4410;margin-bottom:10px}
+.cta h2{font-size:clamp(24px,3.6vw,38px);margin-bottom:10px}
+.cta p{max-width:520px;font-size:14px;line-height:1.65;color:#2a2a12}
+.cta-actions{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.btn-dark{background:#0a0a0a;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.btn-dark:hover{background:#161616;box-shadow:0 14px 32px rgba(0,0,0,.3)}
+.cta-link{font-size:12.5px;font-weight:700;color:#2a2a12;text-decoration:underline;text-underline-offset:3px}
+.cta-link:hover{color:#000}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);background:#060910;padding:clamp(32px,5vw,48px) clamp(16px,4vw,40px) 28px}
+.foot-inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding-bottom:26px;border-bottom:1px solid #121a25}
+.foot-brand p{max-width:360px;margin-top:12px;font-size:12.5px;line-height:1.7;color:#7c8898}
+.foot-brand p a{color:#a9b4c3}
+.foot-brand p a:hover{color:var(--accent)}
+.foot-links{display:flex;flex-wrap:wrap;align-content:start;justify-content:flex-end;gap:6px 18px}
+.foot-links a{font-size:12.5px;color:#8b97a8;padding:3px 0}
+.foot-links a:hover{color:var(--accent)}
+.foot-base{max-width:var(--maxw);margin:0 auto;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:11.5px;line-height:1.65;color:#5f6b7c}
+.foot-base p{max-width:620px}
+
+/* REVEAL (content is visible without JS; the js class opts into the animation) */
+.reveal{transition:opacity .6s ease,transform .6s ease}
+.js .reveal:not(.in){opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1040px){
+  .hero-inner{grid-template-columns:1fr;gap:clamp(30px,5vw,44px)}
+  .console{max-width:560px;width:100%;margin:0 auto}
+  .hero-art{top:auto;bottom:-90px;right:-110px;width:440px;opacity:.75}
+  .drivers-grid{grid-template-columns:1fr;gap:28px}
+  .partner-grid{grid-template-columns:1fr;gap:28px}
+  .contact-card{max-width:560px}
+}
+@media(max-width:860px){
+  .nav-links{display:none}
+  .steps{grid-template-columns:1fr}
+  .step-n{margin-bottom:18px}
+  .cta{grid-template-columns:1fr}
+  .cta-actions{flex-direction:row;flex-wrap:wrap;align-items:center}
+  .scope-grid{grid-template-columns:1fr}
+  .strip-inner{grid-template-columns:1fr 1fr}
+  .strip-item{border-left:none;padding:16px 0}
+  .strip-item:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
+  .strip-item:nth-child(n+3){border-top:1px solid var(--line)}
+  .foot-inner{grid-template-columns:1fr;gap:22px}
+  .foot-links{justify-content:flex-start}
+}
+@media(max-width:700px){
+  .nav{height:60px}
+  .brand{font-size:17px}
+  .brand-mark{width:27px;height:27px;font-size:11px;border-radius:8px}
+  .nav-cta{font-size:12px;padding:9px 12px;gap:5px}
+  .nav-cta svg{display:none}
+  .hero{padding-top:96px}
+  .hero-art{display:none}
+  .features{grid-template-columns:1fr}
+  .hero-points{flex-direction:column;gap:7px}
+  .btn{width:100%}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .console{padding:14px}
+  .query{grid-template-columns:1fr}
+  .offers{margin-top:10px}
+  .offer{grid-template-columns:28px minmax(0,1fr) auto;gap:9px;padding:10px}
+  .ret{width:28px;height:28px;font-size:10px}
+  .offer-name{font-size:12px}
+  .offer-sub{font-size:10px}
+  .price{font-size:12px}
+  .tag{display:none}
+  .cta-actions .btn{width:100%}
+  .foot-base{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-copy>*,.console{animation:none!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .step,.feature,.btn,.nav-cta{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="topnav">
+  <a class="brand" href="/partscout.html" aria-label="PartScout home"><span class="brand-mark" aria-hidden="true">PS</span>Part<em>Scout</em></a>
+  <nav class="nav-links" aria-label="PartScout">
+    <a href="#how">How it works</a>
+    <a href="#drivers">For drivers</a>
+    <a href="#partners">For partners</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="nav-cta" href="#partners">Partner enquiries
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#FFE500" stroke-opacity=".14" stroke-width="1.2">
+        <circle cx="200" cy="200" r="178"/>
+        <circle cx="200" cy="200" r="150" stroke-dasharray="2 7"/>
+        <circle cx="200" cy="200" r="96"/>
+        <circle cx="200" cy="200" r="52"/>
+        <circle cx="200" cy="200" r="18"/>
+        <circle cx="270.4" cy="222.9" r="9"/>
+        <circle cx="200" cy="274" r="9"/>
+        <circle cx="129.6" cy="222.9" r="9"/>
+        <circle cx="156.5" cy="140.1" r="9"/>
+        <circle cx="243.5" cy="140.1" r="9"/>
+        <path d="M200 22 A178 178 0 0 1 378 200" stroke-opacity=".09" stroke-width="12"/>
+        <path d="M254 34 A176 176 0 0 1 366 146" stroke-opacity=".22" stroke-width="14" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Automotive parts search &amp; comparison</p>
+        <h1 id="hero-title">Find the <span class="y">Right Part</span>.<br>Compare Your Options.</h1>
+        <p class="hero-sub">PartScout is an automotive parts search and comparison platform designed to help drivers find parts for their vehicles and compare available offers from multiple retailers.</p>
+        <p class="hero-status"><span class="dot" aria-hidden="true"></span>In development &middot; a DIY9lives project</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#how">Explore how it works
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#partners">Partner &amp; affiliate enquiries</a>
+        </div>
+        <ul class="hero-points">
+          <li>Vehicle-first search</li>
+          <li>Offers side by side</li>
+          <li>Fitment notes in view</li>
+        </ul>
+      </div>
+
+      <aside class="console" aria-label="Illustrative comparison layout">
+        <div class="console-top">
+          <span class="console-label">Offer comparison</span>
+          <span class="chip">Illustrative</span>
+        </div>
+        <div class="query">
+          <div class="q-item"><span>Vehicle</span><strong>2018 sedan &middot; 2.5L</strong></div>
+          <div class="q-item"><span>Part</span><strong>Front brake pads</strong></div>
+        </div>
+        <div class="offers" role="list" aria-label="Example retailer offers">
+          <div class="offer" role="listitem">
+            <span class="ret" aria-hidden="true">A</span>
+            <div><div class="offer-name">Retailer A</div><div class="offer-sub">In stock &middot; ships in 2 days</div></div>
+            <span class="price">$54.99</span>
+          </div>
+          <div class="offer best" role="listitem">
+            <span class="ret" aria-hidden="true">B</span>
+            <div><div class="offer-name">Retailer B <span class="tag">Lowest listed</span></div><div class="offer-sub">Pickup today</div></div>
+            <span class="price">$49.99</span>
+          </div>
+          <div class="offer" role="listitem">
+            <span class="ret" aria-hidden="true">C</span>
+            <div><div class="offer-name">Retailer C</div><div class="offer-sub">Ships in 3&ndash;5 days</div></div>
+            <span class="price">$57.50</span>
+          </div>
+        </div>
+        <p class="console-note">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.4M8 5.1v.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Illustrative layout. Retailer names are placeholders; prices and availability are examples, not live quotes.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Project status">
+    <div class="strip-inner">
+      <div class="strip-item"><span class="k">Status</span><span class="v"><span class="dot" aria-hidden="true"></span>In development</span></div>
+      <div class="strip-item"><span class="k">Focus</span><span class="v">Parts search &amp; offer comparison</span></div>
+      <div class="strip-item"><span class="k">Enquiries</span><span class="v">Open to retailers &amp; affiliate programmes</span></div>
+      <div class="strip-item"><span class="k">Project</span><span class="v">Built by DIY9lives</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">From your vehicle to a decision, in three steps.</h2>
+        <p class="lede">PartScout is being designed around one job: take the vehicle, find the part, and show the offers without making you open five tabs and compare them by hand.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-n">01</div>
+          <h3>Tell PartScout what you drive</h3>
+          <p>Year, make, model and engine. The vehicle comes first, so the search starts with the car in your driveway instead of a generic catalog.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-n">02</div>
+          <h3>Search the part you need</h3>
+          <p>Look for the part by name, with the vehicle kept in view. The goal is a short, relevant set of results, not a wall of anything that might fit.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-n">03</div>
+          <h3>Compare, then buy where you choose</h3>
+          <p>See offers for the same part from multiple retailers in one list, with price, availability and the fitment notes from each listing. Checkout happens at the retailer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="drivers" aria-labelledby="drivers-title">
+    <div class="wrap">
+      <div class="drivers-grid">
+        <div class="reveal">
+          <p class="eyebrow">For drivers</p>
+          <h2 id="drivers-title" class="pull">The part is the same.<br>The <span>offers are not.</span></h2>
+          <p class="lede">PartScout starts with your vehicle and ends with offers for one part from more than one retailer, in a single view, so the difference in price and availability is visible before you buy.</p>
+        </div>
+        <div>
+          <div class="features">
+            <div class="feature reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="5.6" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.4v2.6M9 14v2.6M1.4 9H4M14 9h2.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Vehicle-first search</h3>
+              <p>Start with year, make, model and engine, so results are tied to your car rather than a catalog built for every car ever made.</p>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M2.6 4.6h8.2M8.6 1.6l3 3-3 3M15.4 13.4H7.2M9.4 16.4l-3-3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>The same part, side by side</h3>
+              <p>Offers for one part from multiple retailers, kept in one list, so the comparison is between the offers instead of between browser tabs.</p>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M2.4 2.4h7.4l5.8 5.8-6.9 6.9-6.3-6.3V2.4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="6.1" cy="6.1" r="1.2" stroke="currentColor" stroke-width="1.3"/></svg>
+              </div>
+              <h3>Price and availability, as listed</h3>
+              <p>What the retailer publishes: the part price, shipping where it is shown, and whether the part is in stock or available for pickup.</p>
+            </div>
+            <div class="feature reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 18 18" fill="none"><path d="M9 1.8l5.6 2.2v4.3c0 3.5-2.2 5.9-5.6 7.9-3.4-2-5.6-4.4-5.6-7.9V4L9 1.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.4 8.9l1.8 1.8 3.3-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Fitment notes kept in view</h3>
+              <p>Notes from the retailer's listing stay next to the offer instead of buried a page away. Confirm fitment with the retailer or the manufacturer before you order.</p>
+            </div>
+          </div>
+          <div class="disclosure reveal">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.6M8 4.9v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <p><strong>Affiliate disclosure.</strong> PartScout is designed around affiliate links to retailers. If you buy through a link, PartScout may earn a commission from the retailer at no extra cost to you. The price you pay is the retailer's price.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="partners" aria-labelledby="partners-title">
+    <div class="wrap">
+      <div class="partner-grid">
+        <div class="reveal">
+          <p class="eyebrow">Retailers &amp; affiliate programmes</p>
+          <h2 id="partners-title">Put your parts offers in front of drivers who are already comparing.</h2>
+          <p class="lede">PartScout is building its retailer and affiliate relationships now. If you run a parts catalog or an affiliate programme, this is the place to start the conversation.</p>
+          <ul class="partner-list">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A product catalog that maps parts to vehicles accurately.</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Deep links to the exact product page, not a search result.</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Price, stock and shipping data you are willing to publish.</span></li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Affiliate terms that work for a comparison site.</span></li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <div class="contact-card">
+            <span class="chip">Start a conversation</span>
+            <h3>Tell us about your programme.</h3>
+            <p>What you sell, where you sell it, and how your retailer or affiliate programme works. Enquiries go to the same address the rest of DIY9lives uses.</p>
+            <a class="btn btn-primary" href="mailto:diy9lives@gmail.com?subject=PartScout%20partner%20enquiry">Email about partnering
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="contact-alt">Prefer a form? Use the <a href="/contact.html">DIY9lives contact page</a>.</span>
+          </div>
+          <p class="fineprint">PartScout is independent and is not affiliated with or endorsed by any retailer or manufacturer. No retailer logos or approval badges are used on this page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scope" aria-labelledby="scope-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Scope</p>
+        <h2 id="scope-title">What PartScout is &mdash; and what it isn't.</h2>
+        <p class="lede">A comparison page is only useful if it is honest about its limits, so here they are, plainly.</p>
+      </div>
+      <div class="scope-grid">
+        <div class="scope is reveal">
+          <h3><span class="sym" aria-hidden="true">&#10003;</span>What it is</h3>
+          <ul>
+            <li>An independent search and comparison layer for automotive parts.</li>
+            <li>A single view of available offers for the same part from multiple retailers.</li>
+            <li>A place where price, availability and the listing's fitment notes stay together.</li>
+            <li>A project built and maintained by DIY9lives.</li>
+          </ul>
+        </div>
+        <div class="scope reveal">
+          <h3><span class="sym no" aria-hidden="true">&#215;</span>What it isn't</h3>
+          <ul>
+            <li>A retailer. Purchases, payments, shipping and returns are handled by the retailer you choose.</li>
+            <li>A marketplace that takes your payment or stores your card details.</li>
+            <li>A guarantee. Fitment, price and availability come from the retailer's listing.</li>
+            <li>An installer, a mechanic, or a substitute for a professional inspection.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions, answered plainly.</h2>
+        <p class="lede">The short version: PartScout is a comparison layer, not a retailer, and it does not guarantee fitment.</p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Is PartScout available yet?</summary>
+          <p>This page is the public home for PartScout. The product is in development, and this page does not link to a live app. When there is something to use, it will be announced here first.</p>
+        </details>
+        <details>
+          <summary>Does PartScout sell parts?</summary>
+          <p>No. PartScout is a search and comparison layer. You buy from the retailer, and the retailer handles payment, shipping and returns.</p>
+        </details>
+        <details>
+          <summary>How will PartScout make money?</summary>
+          <p>Through affiliate links. When a driver buys through a retailer link, PartScout may earn a commission from the retailer at no extra cost to the driver. The retailer's price is what you pay.</p>
+        </details>
+        <details>
+          <summary>Will every retailer be listed?</summary>
+          <p>No. PartScout can only show retailers with a usable catalog and affiliate terms, so the list will start small and grow deliberately rather than pretending to cover the whole market.</p>
+        </details>
+        <details>
+          <summary>Does PartScout guarantee a part will fit?</summary>
+          <p>No. Fitment notes come from the retailer's listing, and listings can be wrong. Check the part against your vehicle with the retailer or the part manufacturer before ordering.</p>
+        </details>
+        <details>
+          <summary>Can I suggest a retailer or a part?</summary>
+          <p>Yes. Email <a href="mailto:diy9lives@gmail.com?subject=PartScout%20suggestion" style="color:#FFE500">diy9lives@gmail.com</a> with the retailer, the part, or the vehicle you are working on. It will be considered as the retailer list is built.</p>
+        </details>
+        <details>
+          <summary>Is PartScout affiliated with the retailers it links to?</summary>
+          <p>Only through affiliate links, where a programme exists. PartScout is independent and is not endorsed by any retailer or manufacturer.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-wrap" aria-labelledby="cta-title">
+    <div class="cta reveal">
+      <div>
+        <p class="cta-kicker">Retailers &amp; affiliate programmes</p>
+        <h2 id="cta-title">Let's talk about your catalog.</h2>
+        <p>If your parts offers belong in front of drivers comparing parts, tell us how your retailer or affiliate programme works and where you sell.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-dark" href="mailto:diy9lives@gmail.com?subject=PartScout%20partner%20enquiry">Email about partnering
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="cta-link" href="/contact.html">Or use the DIY9lives contact page &rarr;</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="brand" href="/partscout.html"><span class="brand-mark" aria-hidden="true">PS</span>Part<em>Scout</em></a>
+      <p>Automotive parts search and comparison. A <a href="/">DIY9lives</a> project, built alongside the site's car calculators and guides.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/">DIY9lives</a>
+      <a href="/car-tools.html">Car tools</a>
+      <a href="/guides.html">Guides</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <p>&copy; 2026 DIY9lives. PartScout is an independent project and is not affiliated with or endorsed by any retailer or manufacturer.</p>
+    <p>Affiliate disclosure: PartScout may earn a commission from retailers when a driver buys through a link.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('topnav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>8);}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  var items=document.querySelectorAll('.reveal');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduce){
+    for(var i=0;i<items.length;i++){items[i].classList.add('in');}
+    return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].isIntersecting){
+        entries[i].target.classList.add('in');
+        io.unobserve(entries[i].target);
+      }
+    }
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  for(var j=0;j<items.length;j++){io.observe(items[j]);}
+})();
+</script>
+</body>
+</html>
