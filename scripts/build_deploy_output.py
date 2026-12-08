@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble and verify the exact 151-file public deployment output.
+"""Assemble and verify the exact 161-file public deployment output.
 
 The site is a static tree with no build step, so a deployment boundary has to
 be explicit.  This script copies only the paths listed in
@@ -12,7 +12,7 @@ Usage::
     python scripts/build_deploy_output.py --output /path/to/new/directory
     python scripts/build_deploy_output.py --check --output /path/to/directory
 
-Exit status is 0 only when the output contains exactly the 151 approved files,
+Exit status is 0 only when the output contains exactly the 161 approved files,
 each byte-identical to its source.  The output directory must be outside the
 project tree so it cannot be picked up as another deployment source.
 """
@@ -28,11 +28,11 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "scripts", "deploy_manifest.txt")
 
-EXPECTED_TOTAL = 151
+EXPECTED_TOTAL = 161
 EXPECTED_COUNTS = {
     "root_html": 84,
     "guides": 22,
-    "screenshots": 35,
+    "screenshots": 45,
     "root_assets": 7,
     "seo": 3,
 }

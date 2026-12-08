@@ -88,6 +88,7 @@ input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 .skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-shot-css">.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -142,7 +143,15 @@ input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 </details>
 </div>
 </main>
-<section class="dy9-info"><div class="dy9-card"><h2>How to use this calculator</h2>
+<section class="dy9-info"><div class="dy9-card dy9-shot"><h2>A semester GPA from credits and grades</h2>
+<figure><img src="/img/screens/gpa-calculator.webp" width="1000" height="325" loading="lazy" decoding="async" alt="GPA calculator showing 3.70 from 10 credit hours and 37 quality points across three courses"><figcaption>Calculus I (4 credits, A), Biology (3 credits, B+) and English (3 credits, A-): 3.70 on a 4.0 scale. Screenshot captured December 8, 2026 from this page. &middot; <a href="/img/screens/gpa-calculator.webp" target="_blank" rel="noopener">Open full-size screenshot &#8599;</a></figcaption></figure>
+<ol>
+<li>Add a row for each course, then enter its credit hours and grade.</li>
+<li>Credits weight the grade: a four-credit A moves the average more than a three-credit B+.</li>
+<li>Add prior GPA and prior credit hours to fold earlier semesters into the cumulative figure.</li>
+<li>Quality points are credits multiplied by grade points, so the total can be checked by hand.</li>
+</ol></div>
+<div class="dy9-card"><h2>How to use this calculator</h2>
 <p>GPA is quality points divided by credit hours. The calculator builds that fraction from your course list, so the only real work is entering each course accurately.</p>
 <ol>
 <li>Add each course with its letter grade and its credit hours. A four-credit course carries more weight than a one-credit course, which is the point of the credit weighting.</li>

@@ -70,6 +70,7 @@ input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-shot-css">.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -174,7 +175,15 @@ window.addEventListener("load",genQR);
 </script>
 
 </div>
-<section class="dy9-info">
+<section class="dy9-info"><div class="dy9-card dy9-shot"><h2>A QR code for a URL, drawn in the browser</h2>
+<figure><img src="/img/screens/qr-code-generator.webp" width="1000" height="493" loading="lazy" decoding="async" alt="QR code generator showing a scannable code for https://www.diy9lives.com above a Download PNG button"><figcaption>A code for https://www.diy9lives.com, drawn in the browser without an upload. Screenshot captured December 8, 2026 from this page. &middot; <a href="/img/screens/qr-code-generator.webp" target="_blank" rel="noopener">Open full-size screenshot &#8599;</a></figcaption></figure>
+<ol>
+<li>Choose URL, text or Wi-Fi, then enter the content.</li>
+<li>The code redraws as you type and is drawn in the browser, so nothing is uploaded.</li>
+<li>Pick a size before downloading; 300 px is enough for print at a few centimetres.</li>
+<li>Scan the downloaded PNG before it goes on a sign, a flyer or a menu.</li>
+</ol></div>
+
 <div class="dy9-card"><h2>What goes in the code</h2>
 <p>Pick a tab: a website link, plain text, or a Wi-Fi login. Type the content, choose a size, and the code appears in the box. Right-click or long-press to save the image, then test it with your own phone before you print it anywhere.</p>
 <p>The generator runs in your browser, so a Wi-Fi password never leaves the device. That matters more than it sounds: a password typed into a server-side generator has been sent to someone else's machine.</p></div>

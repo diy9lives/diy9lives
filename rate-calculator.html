@@ -89,6 +89,7 @@ input[type=number]:focus,input[type=text]:focus{border-color:var(--yellow)}
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-shot-css">.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -198,8 +199,8 @@ function calc(){
   document.getElementById('bkHours').textContent=Math.round(billableHoursMonth);
   document.getElementById('bkRec').textContent='$'+Math.ceil(recRate);
   document.getElementById('rateSub').textContent=
-    'Recommended rate with buffer: $'+Math.ceil(recRate)+'/hr &middot; '+
-    Math.round(billableHoursMonth)+' billable hours/month &middot; '+
+    'Recommended rate with buffer: $'+Math.ceil(recRate)+'/hr · '+
+    Math.round(billableHoursMonth)+' billable hours/month · '+
     workWeeks+' working weeks/year';
 }
 function copyResult(){
@@ -211,7 +212,15 @@ function copyResult(){
 }
 calc();
 </script>
-<section class="dy9-info">
+<section class="dy9-info"><div class="dy9-card dy9-shot"><h2>The hourly rate the year actually needs</h2>
+<figure><img src="/img/screens/rate-calculator.webp" width="1000" height="397" loading="lazy" decoding="async" alt="Hourly rate calculator showing a minimum rate of $123 per hour and $154 with a buffer, from $5,000 a month take-home"><figcaption>$5,000 a month take-home, $500 of expenses and 25 billable hours a week: $123/hr minimum, $154/hr with a buffer. Screenshot captured December 8, 2026 from this page. &middot; <a href="/img/screens/rate-calculator.webp" target="_blank" rel="noopener">Open full-size screenshot &#8599;</a></figcaption></figure>
+<ol>
+<li>Start from the monthly take-home you need rather than the salary you want to quote.</li>
+<li>Add business expenses and a tax buffer, since freelance income carries the employer's share.</li>
+<li>Billable hours are the ones you can invoice, so admin, sales and holidays come out first.</li>
+<li>The second figure adds a cash buffer for the months that go quiet.</li>
+</ol></div>
+
 <div class="dy9-card"><h2>Costs, billable hours and the number</h2>
 <p>Enter the take-home pay you need each month, your business expenses, a tax buffer percentage, and how many hours a week you actually work. Then set your vacation weeks and your non-billable overhead. The page returns the hourly rate that covers all of it and a recommended rate with a margin on top.</p>
 <p>Two fields are where freelancers fool themselves. The hours field means hours you work, not hours you bill, and the overhead slider takes out the admin, marketing and quoting that nobody pays for.</p></div>

@@ -16,7 +16,7 @@ Everything is edited in place and checked with the scripts in `scripts/`.
 - 22 guides in `guides/`, 12 indexable site/legal pages (plus the `noindex`
   404 page), and one product landing page: `partscout.html` (PartScout).
   PartScout is `noindex, follow` while in development and is not in the sitemap.
-- `sitemap.xml`: 89 URLs. `img/screens/`: 35 WebP screenshots.
+- `sitemap.xml`: 89 URLs. `img/screens/`: 45 WebP screenshots.
 - Affiliate markup (P3.43 census): 6 `.aff` disclosure boxes — car payment,
   cold email, home affordability, loan, mortgage and tire size — each with an
   `.aff-note`, plus `index.html`’s `.aff-disc`; 9 `rel="sponsored"` anchors
@@ -76,7 +76,7 @@ substantial change still needs Stage C (scope) and explicit owner approval.
   Reuse 8765 if a server is already running; do not stop servers you did not
   start. `verify_site.py` fails with `ModuleNotFoundError: playwright` here.
 - Do not run `scripts/capture_screens.py`: it needs Playwright and overwrites
-  tracked `img/screens/*.webp` (35 files; the verifier now expects 35).
+  tracked `img/screens/*.webp` (45 files; the verifier now expects 45).
 - Earlier browser phases (P2.8–P2.10) used temporary `puppeteer-core` from
   `%TEMP%/p24/node_modules` with the installed Chrome, outside the repo. This
   is optional and must stay outside the repo; never add it to the project.

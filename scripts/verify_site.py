@@ -143,7 +143,7 @@ with sync_playwright() as p:
 # 7. Screenshots
 shots = sorted(glob.glob("img/screens/*.webp"))
 heavy = [(s, round(os.path.getsize(s)/1024)) for s in shots if os.path.getsize(s) > 130*1024]
-check("35 tool screenshots present", len(shots) == 35, f"{len(shots)} files")
+check("45 tool screenshots present", len(shots) == 45, f"{len(shots)} files")
 check("screenshots are reasonably compressed", not heavy, str(heavy))
 
 fails = [r for r in results if not r[1]]

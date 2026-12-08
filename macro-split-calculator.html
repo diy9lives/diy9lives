@@ -71,6 +71,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-shot-css">.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -157,7 +158,15 @@ calc();
 </script>
 
 </div>
-<section class="dy9-info">
+<section class="dy9-info"><div class="dy9-card dy9-shot"><h2>Calories split into grams of protein, carbs and fat</h2>
+<figure><img src="/img/screens/macro-split-calculator.webp" width="1000" height="367" loading="lazy" decoding="async" alt="Macro calculator showing 2,200 calories split into 165 grams of protein, 220 grams of carbs and 73 grams of fat"><figcaption>2,200 calories for a 160 lb bodyweight on the balanced split: 165 g protein, 220 g carbs, 73 g fat. Screenshot captured December 8, 2026 from this page. &middot; <a href="/img/screens/macro-split-calculator.webp" target="_blank" rel="noopener">Open full-size screenshot &#8599;</a></figcaption></figure>
+<ol>
+<li>Set the calorie target and bodyweight; the preset buttons change the ratio, not the total.</li>
+<li>Protein and carbs carry 4 calories per gram and fat carries 9, which is why the fat figure is small.</li>
+<li>Choose the split by goal: balanced, high protein, low carb or keto.</li>
+<li>Treat the grams as a weekly average rather than a daily test.</li>
+</ol></div>
+
 <div class="dy9-card"><h2>Calories first, then the split</h2>
 <p>Enter a daily calorie target, then choose a diet style. The page divides the calories into protein, carbohydrate and fat percentages and converts each share into grams. The optional body weight field is there for the protein cross-check, since grams of protein per pound is a more useful number than a percentage for anyone training.</p>
 <p>Percentages are a starting point, not a personal prescription. Two people with the same calorie target can need very different protein amounts depending on body weight and training.</p></div>

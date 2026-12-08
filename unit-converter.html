@@ -76,6 +76,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-shot-css">.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -176,7 +177,15 @@ initCats();
 </script>
 
 </div>
-<section class="dy9-info"><div class="dy9-card"><h2>How to use this converter</h2>
+<section class="dy9-info"><div class="dy9-card dy9-shot"><h2>Length, weight, volume and temperature in one place</h2>
+<figure><img src="/img/screens/unit-converter.webp" width="1000" height="372" loading="lazy" decoding="async" alt="Unit converter set to Length, converting 12 feet to metres, with 3.6575999 in the result field"><figcaption>Length category, 12 feet to metres: 3.6575999, displayed as 3.6576. Screenshot captured December 8, 2026 from this page. &middot; <a href="/img/screens/unit-converter.webp" target="_blank" rel="noopener">Open full-size screenshot &#8599;</a></figcaption></figure>
+<ol>
+<li>Pick a category first: Length, Weight, Temperature, Volume, Speed and Area each carry their own unit list.</li>
+<li>Choose the units on either side and type the amount; the result updates as you type rather than on a button.</li>
+<li>Temperature uses formulas with an offset, so Celsius, Fahrenheit and Kelvin are not simple multipliers.</li>
+<li>Swap units when the direction is the awkward one, which is common when reading a spec sheet.</li>
+</ol></div>
+<div class="dy9-card"><h2>How to use this converter</h2>
 <p>Every unit in a category is stored as a multiple of one base unit, so any pair converts through the base. Temperature is the exception and uses formulas.</p>
 <ol>
 <li>Pick the category first. Length, weight, volume, speed, area, and temperature each have their own unit lists.</li>

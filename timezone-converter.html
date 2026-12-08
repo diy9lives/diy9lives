@@ -91,6 +91,7 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-shot-css">.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -130,7 +131,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 </div>
-<section class="dy9-info">
+<section class="dy9-info"><div class="dy9-card dy9-shot"><h2>The same moment, city by city</h2>
+<figure><img src="/img/screens/timezone-converter.webp" width="1000" height="1507" loading="lazy" decoding="async" alt="Time zone converter showing 2:00 PM in New York on 8 December 2026 and the same moment in 28 other cities, from Honolulu at 9:00 AM to Auckland at 8:00 AM the next day"><figcaption>2:00 PM in New York on 8 December 2026, read across 29 cities. Honolulu is five hours behind; Auckland is already on the next date. Screenshot captured December 8, 2026 from this page. &middot; <a href="/img/screens/timezone-converter.webp" target="_blank" rel="noopener">Open full-size screenshot &#8599;</a></figcaption></figure>
+<ol>
+<li>Set the date, the time and the zone that time belongs to.</li>
+<li>Each city then shows local time, local date and UTC offset for that exact moment.</li>
+<li>Watch the next-day marker: across the Pacific the date has often already turned.</li>
+<li>Daylight saving comes from the browser's time zone data, so July and January can differ for the same pair.</li>
+</ol></div>
+
 <div class="dy9-card"><h2>Pick the two cities and the time</h2>
 <p>Set a date, a time, and the zone that time belongs to, then read the same moment in the cities listed. The table shows local time for each zone plus a day marker when the date has already changed there, which is the part people miss when booking a call across the Pacific.</p>
 <p>Daylight saving is handled by the browser's own time zone database rather than a hard-coded offset, so a summer date and a winter date give different answers for the same city. That is correct behaviour, and it is the reason a fixed offset table from a search result goes wrong twice a year.</p></div>
