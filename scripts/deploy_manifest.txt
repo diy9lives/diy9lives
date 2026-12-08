@@ -74,6 +74,7 @@ target-heart-rate-calculator.html
 terms.html
 text-diff-checker.html
 timezone-converter.html
+tools.html
 tip-calculator.html
 tire-size-calculator.html
 true-cost-of-ownership-calculator.html
@@ -149,6 +150,7 @@ img/screens/true-cost-of-ownership-calculator.webp
 img/screens/unit-converter.webp
 img/screens/unit-price-comparator.webp
 img/screens/vin-decoder.webp
+js/site-enhancements.js
 apple-touch-icon.png
 favicon-192.png
 favicon-48.png

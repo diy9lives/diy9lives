@@ -138,6 +138,8 @@ input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 <p>A common rule of thumb: if a debt's interest rate is higher than what you'd realistically expect to earn investing (historically averaging support for low-cost index funds is often cited around 7&ndash;10% annually before inflation, though returns vary and aren't guaranteed), paying down that debt first is usually the safer, guaranteed "return." For high-interest credit card debt (typically 20%+), paying it off first is almost always the better move.</p>
 </details>
 </div>
+
+<div id="dy9-result-status" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></div>
 </main>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>Comparing snowball and avalanche on your debts</h2>
 <aside class="dy9-example" aria-label="Example screenshot">
@@ -176,6 +178,7 @@ input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 <p>Minimums are held constant. Real card issuers recalculate the minimum as the balance falls, and a promotional 0% rate that expires mid-payoff will change everything. Neither is modeled.</p>
 <p>If a column says the plan is not debt-free within 600 months, the balances are not reaching zero: either a minimum payment is smaller than that debt's monthly interest, or the extra payment is too small to clear everything inside fifty years. That is not a formatting problem. It is the single most important output on the page, and it needs a larger payment or a different plan, not a smaller balance target.</p></div>
 
+<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/student-loan-calculator.html">Student Loan Payoff Calculator</a></li><li><a href="/loan-calculator.html">Personal Loan Calculator</a></li><li><a href="/net-worth-calculator.html">Net Worth Calculator</a></li><li><a href="/guides/snowball-vs-avalanche.html">Snowball vs avalanche</a></li></ul></div>
 <div class="dy9-card"><h2>Frequently asked questions</h2>
 <h3>Snowball or avalanche — which is better?</h3><p>Avalanche costs less in interest because it targets the highest rate. Snowball produces faster wins because it clears small balances first. If the motivational effect is what keeps you paying, snowball finishing is worth more than the interest difference.</p>
 <h3>What if I can only pay the minimums?</h3><p>Then the planner shows the true timeline, which is often decades on a high-rate card. That is the case for finding even a small extra amount, or for talking to a nonprofit credit counselor about the balances.</p>
@@ -195,9 +198,8 @@ input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 <div class="dy9-card"><h2>What the payoff plan cannot see</h2>
 <p>The plan assumes balances, rates and minimum payments stay fixed, and that every extra dollar goes to the target debt. It does not know about a variable rate, a promotional period ending, a settlement, or a new expense. It also does not model the credit-score effect of closing a card. Call the issuer before relying on a promotional rate.</p></div>
 
-<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/student-loan-calculator.html">Student Loan Payoff Calculator</a></li><li><a href="/loan-calculator.html">Personal Loan Calculator</a></li><li><a href="/net-worth-calculator.html">Net Worth Calculator</a></li><li><a href="/guides/snowball-vs-avalanche.html">Snowball vs avalanche</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/tools.html" style="color:#888;text-decoration:none;margin:0 9px">All tools</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 var rowId = 0;
 function addDebtRow(name, balance, apr, minPay){
@@ -328,5 +330,6 @@ addDebtRow('Car Loan', 12000, 6, 250);
 addDebtRow('Student Loan', 20000, 5, 200);
 </script>
 <script id="dy9-example-js">document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dy9-example]"):null;if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");var a=b.closest(".dy9-example");if(a){if(open){a.classList.remove("is-open")}else{a.classList.add("is-open")}}var l=b.querySelector(".dy9-example-toggle-label");if(l)l.textContent=open?"Show full example ↓":"Show less ↑";});</script>
+<script src="/js/site-enhancements.js" defer></script>
 </body>
 </html>

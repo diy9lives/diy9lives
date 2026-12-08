@@ -155,6 +155,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p>This calculator assumes you own your home and plan to stay long enough to benefit from the payback period. If you rent, or might move soon, a solar lease or power purchase agreement (PPA) works differently &mdash; usually lower savings but no upfront cost. Community solar (subscribing to a shared solar farm) is another option if rooftop solar isn't feasible for you.</p>
 </details>
 </div>
+
+<div class="card" id="roofFitCard">
+<h2>Panels Needed / Roof Fit <span class="badge">Separate mode</span></h2>
+<p class="hint" style="margin-top:0">This mode estimates panel count and roof area from an annual kWh target. It does not change the savings result above, and it is not a roof, structural or production assessment. Real output depends on orientation, shading, weather, equipment and installation.</p>
+<div class="grid2">
+<div class="field"><label for="rfKwh">Annual electricity target (kWh)</label><input type="number" id="rfKwh" value="10800" min="0" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfWatt">Panel wattage (W)</label><input type="number" id="rfWatt" value="400" min="1" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfW">Panel width (ft)</label><input type="number" id="rfW" value="5.5" step="0.1" min="0.1" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfH">Panel height (ft)</label><input type="number" id="rfH" value="3.4" step="0.1" min="0.1" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfRoof">Total roof area (sq ft)</label><input type="number" id="rfRoof" value="1000" min="0" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfUsable">Usable roof area (%)</label><input type="number" id="rfUsable" value="70" min="0" max="100" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfSun">Peak sun hours per day</label><input type="number" id="rfSun" value="4.5" step="0.1" min="0" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfDerate">System efficiency / derating (%)</label><input type="number" id="rfDerate" value="86" min="1" max="100" oninput="rfCalc()"/></div>
+<div class="field"><label for="rfOrient">Orientation adjustment</label><select id="rfOrient" onchange="rfCalc()"><option value="1" selected>South-facing &mdash; 100%</option><option value="0.95">Southeast or southwest &mdash; 95%</option><option value="0.85">East or west &mdash; 85%</option><option value="0.60">North-facing &mdash; 60%</option></select></div>
+<div class="field"><label for="rfShade">Shading adjustment</label><select id="rfShade" onchange="rfCalc()"><option value="1" selected>No shade &mdash; 100%</option><option value="0.95">Light seasonal shade &mdash; 95%</option><option value="0.85">Moderate shade &mdash; 85%</option><option value="0.65">Heavy shade &mdash; 65%</option></select></div>
+</div>
+<div class="stats" style="margin-top:18px">
+<div class="stat"><div class="v" id="rfPanelsNeeded">0</div><div class="k">Panels for target</div></div>
+<div class="stat"><div class="v" id="rfPanels">0</div><div class="k">Panels this roof fits</div></div>
+<div class="stat"><div class="v" id="rfArea">0 sq ft</div><div class="k">Roof area required</div></div>
+<div class="stat"><div class="v" id="rfOutput">0 kWh</div><div class="k">Est. annual output</div></div>
+</div>
+<p id="rfSummary" role="status" aria-live="polite" style="font-size:14px;color:#ddd;line-height:1.65;margin:14px 0 8px"></p>
+<p id="rfAssumptions" class="hint"></p>
+<p class="hint"><strong>Not a roof assessment.</strong> A qualified installer must check roof condition, structural capacity, setbacks, fire access, snow load and local permits. Production is weather-dependent and is not guaranteed. This estimate is separate from the financial payback above; do not treat the two as one number.</p>
+<div class="dy9-rel" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px"><a href="/guides/solar-payback.html" style="background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd;text-decoration:none">Solar payback explained</a><a href="/guides/which-home-upgrades-pay-back.html" style="background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd;text-decoration:none">Which home upgrades pay back</a><a href="/home-renovation-roi.html" style="background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd;text-decoration:none">Home Renovation ROI</a></div>
+</div>
+
+<div id="dy9-result-status" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></div>
 </main>
 <section class="dy9-info"><div class="dy9-card"><h2>How to use this calculator</h2>
 <p>It sizes a system from your electricity bill and a sun-hour figure, then compares the cost against a year of savings. The result is a rough payback, not a proposal.</p>
@@ -190,6 +219,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p>The 25-year cumulative row adds savings minus net cost. It uses your rate-increase assumption as a straight line, and utility rates do not move in straight lines.</p>
 <p>Before treating any payback as real, get a production estimate for the actual roof: its pitch, its azimuth, and the shade on it. A national sun-hour figure cannot see the tree on the south side, and no amount of correct arithmetic fixes an input that was wrong.</p></div>
 
+<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/solar-payback.html">Solar payback</a></li><li><a href="/ev-vs-gas-cost-calculator.html">EV vs. Gas Cost Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/btu-calculator.html">AC Size (BTU) Calculator</a></li></ul></div>
 <div class="dy9-card"><h2>Frequently asked questions</h2>
 <h3>Why does the incentive box start at zero?</h3><p>Because a credit you cannot claim should not improve the payback. Enter a percentage only for an incentive you have confirmed you qualify for, and check whether it is a credit, a rebate, or a performance payment.</p>
 <h3>Is the federal credit still available?</h3><p>For homeowner-owned systems placed in service after December 31, 2025, the residential clean energy credit does not apply. State and utility programs vary. Check the IRS page and your state energy office rather than an installer's summary.</p>
@@ -197,6 +227,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <h3>Does the calculator account for net metering?</h3><p>Only implicitly. It assumes year-one savings equal your bill. A favorable net-metering rule can help, and a poor one that buys exports at a low rate will reduce the real savings.</p>
 <h3>What about a lease or a power purchase agreement?</h3><p>Then you do not own the system and the federal tax credit is not yours. A lease payment is a different calculation, and the incentive field should stay at zero.</p>
 <h3>How long do the panels last?</h3><p>Modules commonly carry production warranties of 25 years, and inverters often need replacing sooner. This page's 25-year window is a planning horizon, not a lifespan guarantee.</p></div>
+
+<div class="dy9-card"><h2>Worked roof-fit example</h2>
+<p>A 10,800 kWh annual target with 400 W panels, 5.5 &times; 3.4 ft modules (18.7 sq ft each), 4.5 peak sun hours, 86% system efficiency, a south-facing roof and no shade: each panel is about 0.4 kW &times; 4.5 hours &times; 365 days &times; 0.86, or <strong>566 kWh a year</strong>. The target needs 20 panels, occupying about <strong>374 sq ft</strong>. A 1,000 sq ft roof with 70% usable area leaves 700 sq ft, enough for the array. The estimated output is about <strong>11,300 kWh a year</strong>, a little above the target. Change one input at a time to see which one actually limits the array.</p></div>
 
 <div class="dy9-card"><h2>Sources &amp; references</h2>
 <p>Sun hours and production losses are simplified here. These are the sources to check before signing anything.</p>
@@ -208,9 +241,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </ul>
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 26, 2026.</strong> Reviewed by <strong style="color:#ccc">DIY9lives</strong>. A payback sketch, not a quote or a production model.</p></div>
 
-<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/solar-payback.html">Solar payback</a></li><li><a href="/ev-vs-gas-cost-calculator.html">EV vs. Gas Cost Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/btu-calculator.html">AC Size (BTU) Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/tools.html" style="color:#888;text-decoration:none;margin:0 9px">All tools</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 function fmtMoney(n){ return '$'+Math.round(n).toLocaleString(); }
 function calc(){
@@ -255,6 +287,43 @@ function calc(){
 }
 calc();
 </script>
+<script>
+function rfCalc(){
+  var target=parseFloat(document.getElementById('rfKwh').value)||0;
+  var watt=parseFloat(document.getElementById('rfWatt').value)||0;
+  var pw=parseFloat(document.getElementById('rfW').value)||0;
+  var ph=parseFloat(document.getElementById('rfH').value)||0;
+  var roof=parseFloat(document.getElementById('rfRoof').value)||0;
+  var usablePct=parseFloat(document.getElementById('rfUsable').value)||0;
+  var sun=parseFloat(document.getElementById('rfSun').value)||0;
+  var derate=parseFloat(document.getElementById('rfDerate').value)||0;
+  var orient=parseFloat(document.getElementById('rfOrient').value)||1;
+  var shade=parseFloat(document.getElementById('rfShade').value)||1;
+  var panelArea=pw*ph;
+  var usable=roof*Math.max(0,Math.min(100,usablePct))/100;
+  var perPanel=watt/1000*sun*365*(Math.max(0,Math.min(100,derate))/100)*orient*shade;
+  var need=perPanel>0?Math.ceil(target/perPanel):0;
+  var fit=panelArea>0?Math.floor(usable/panelArea):0;
+  var panels=Math.min(need,fit);
+  var output=panels*perPanel;
+  var area=panels*panelArea;
+  document.getElementById('rfPanelsNeeded').textContent=need;
+  document.getElementById('rfPanels').textContent=panels;
+  document.getElementById('rfArea').textContent=Math.round(area).toLocaleString()+' sq ft';
+  document.getElementById('rfOutput').textContent=Math.round(output).toLocaleString()+' kWh';
+  var pct=target>0?Math.round(output/target*100):0;
+  var summary;
+  if(target<=0){summary='Enter an annual kWh target to estimate panel count.';}
+  else if(fit<=0){summary='The usable roof area does not fit a panel at the dimensions entered. Check the roof area, usable percentage and panel size.';}
+  else if(need>fit){summary='The target needs '+need+' panels, but the usable roof fits '+fit+'. The estimate is limited to '+panels+' panels, about '+Math.round(output).toLocaleString()+' kWh a year ('+pct+'% of target).';}
+  else {summary='The target needs '+need+' panels. The usable roof fits '+fit+', so '+panels+' panels cover about '+Math.round(area).toLocaleString()+' sq ft and are estimated to produce '+Math.round(output).toLocaleString()+' kWh a year ('+pct+'% of target).';}
+  document.getElementById('rfSummary').textContent=summary;
+  document.getElementById('rfAssumptions').textContent='Assumes '+sun+' peak sun hours/day, '+Math.max(0,Math.min(100,derate))+'% system efficiency, orientation factor '+orient+', shading factor '+shade+', '+pw+' x '+ph+' ft panels, and '+Math.max(0,Math.min(100,usablePct))+'% of the roof usable. These are planning factors, not a site survey.';
+}
+['rfKwh','rfWatt','rfW','rfH','rfRoof','rfUsable','rfSun','rfDerate'].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener('input',rfCalc);}});
+rfCalc();
+</script>
 <script id="dy9-example-js">document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dy9-example]"):null;if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");var a=b.closest(".dy9-example");if(a){if(open){a.classList.remove("is-open")}else{a.classList.add("is-open")}}var l=b.querySelector(".dy9-example-toggle-label");if(l)l.textContent=open?"Show full example ↓":"Show less ↑";});</script>
+<script src="/js/site-enhancements.js" defer></script>
 </body>
 </html>

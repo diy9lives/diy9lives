@@ -57,7 +57,7 @@ os.chdir(ROOT)
 SITE_PAGES = {
     "index.html", "about.html", "contact.html", "privacy.html", "terms.html",
     "disclaimer.html", "editorial.html", "guides.html", "home-tools.html",
-    "money-tools.html", "car-tools.html", "kitchen-tools.html", "404.html",
+    "money-tools.html", "car-tools.html", "kitchen-tools.html", "tools.html", "404.html",
 }
 
 # Product landing pages: real pages, but not calculators or tools.

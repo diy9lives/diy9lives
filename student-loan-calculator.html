@@ -125,6 +125,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p>Refinancing to a lower rate can save real money, but it's worth knowing that refinancing federal loans into a private loan means giving up federal protections (income-driven repayment, deferment, forgiveness programs). It can make sense for high-rate private loans or for federal loans you're confident you won't need those protections on &mdash; compare offers carefully first.</p>
 </details>
 </div>
+
+<div id="dy9-result-status" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></div>
 </main>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>What an extra payment does</h2>
 <aside class="dy9-example" aria-label="Example screenshot">
@@ -166,6 +168,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p>This model is wrong for income-driven repayment, where the payment is a share of your income, the term is fixed at twenty or twenty-five years, and any remaining balance may be forgiven — with tax consequences this page cannot calculate. For those plans, use your servicer's calculator and read the forgiveness rules.</p>
 <p>It is also wrong for a loan in a grace period or deferment, when interest may be accruing but no payment is due. Check the loan status before treating the date as real.</p></div>
 
+<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/debt-payoff-planner.html">Debt Payoff Planner</a></li><li><a href="/loan-calculator.html">Personal Loan Calculator</a></li><li><a href="/retirement-calculator.html">Retirement Calculator</a></li></ul></div>
 <div class="dy9-card"><h2>Frequently asked questions</h2>
 <h3>Why does my payment barely dent the balance?</h3><p>Because most of it is interest. At 6.5% on $30,000, the first $162.50 of every payment is interest and only what remains touches the principal. As the balance falls, that split improves on its own.</p>
 <h3>What happens if I pay less than the interest?</h3><p>The balance grows. The calculator reports that the loan never pays off, which is accurate rather than pessimistic. That situation needs a larger payment or a different repayment plan.</p>
@@ -181,9 +184,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </ul>
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">DIY9lives</strong>. Fixed-rate, single-balance loans with a constant payment.</p></div>
 
-<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/debt-payoff-planner.html">Debt Payoff Planner</a></li><li><a href="/loan-calculator.html">Personal Loan Calculator</a></li><li><a href="/retirement-calculator.html">Retirement Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/tools.html" style="color:#888;text-decoration:none;margin:0 9px">All tools</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 function fmtMoney(n){ return '$'+Math.round(n).toLocaleString(); }
 function monthsToPayoff(balance, apr, payment){
@@ -234,5 +236,6 @@ function calc(){
 calc();
 </script>
 <script id="dy9-example-js">document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dy9-example]"):null;if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");var a=b.closest(".dy9-example");if(a){if(open){a.classList.remove("is-open")}else{a.classList.add("is-open")}}var l=b.querySelector(".dy9-example-toggle-label");if(l)l.textContent=open?"Show full example ↓":"Show less ↑";});</script>
+<script src="/js/site-enhancements.js" defer></script>
 </body>
 </html>

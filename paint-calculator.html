@@ -171,7 +171,17 @@ body>*{display:none!important}
     <div class="grid3">
       <div><label for="paintType">Paint quality</label><select id="paintType" onchange="recalc()"><option value="30">Budget ($20-35/gal)</option><option value="45" selected>Mid-range ($40-55/gal)</option><option value="65">Premium ($55-75/gal)</option></select></div>
       <div><label for="coats">Number of coats</label><select id="coats" onchange="recalc()"><option value="1">1 coat</option><option value="2" selected>2 coats (standard)</option><option value="3">3 coats (dark colors)</option></select></div>
-      <div><label for="coverage">Coverage (sq ft/gal)</label><select id="coverage" onchange="recalc()"><option value="350">350 (rough/textured)</option><option value="400" selected>400 (standard)</option><option value="450">450 (smooth walls)</option></select></div>
+      <div><label for="coverage">Coverage (sq ft/gal)</label><select id="coverage" onchange="recalc()"><option value="350">350 (porous / new drywall)</option><option value="400" selected>400 (repainted standard)</option><option value="450">450 (smooth / primed)</option></select></div>
+    </div>
+    <div style="font-size:12px;color:#888;line-height:1.5;margin-top:8px">Coverage is the label range, not a promise: 350 sq ft/gal on porous or textured walls, about 400 on a normal repaint, up to 450 on smooth primed drywall. The can's own label wins.</div>
+    <div class="grid3" style="margin-top:12px">
+      <div><label for="primer">Primer</label><select id="primer" onchange="recalc()"><option value="0" selected>No primer in this estimate</option><option value="1">Include one primer coat</option></select></div>
+      <div><label for="primerCoverage">Primer coverage (sq ft/gal)</label><select id="primerCoverage" onchange="recalc()"><option value="200">200 (porous / new drywall)</option><option value="300" selected>300 (standard)</option><option value="400">400 (smooth)</option></select></div>
+      <div><label for="containerSize">Buy paint in</label><select id="containerSize" onchange="recalc()"><option value="1" selected>1 gal cans</option><option value="5">5 gal pails</option></select></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label for="customPrice">Custom paint price ($/gal, optional)</label><input type="number" id="customPrice" min="0" step="0.01" placeholder="Leave blank to use the tier" oninput="recalc()"/></div>
+      <div><label for="primerPrice">Primer price ($/gal, optional)</label><input type="number" id="primerPrice" min="0" step="0.01" placeholder="Leave blank to omit primer cost" oninput="recalc()"/></div>
     </div>
   </div>
 
@@ -367,7 +377,13 @@ function renderDiagram(room) {
 function recalc() {
   var coverage = parseInt(document.getElementById('coverage').value) || 400;
   var coats = parseInt(document.getElementById('coats').value) || 2;
-  var pricePerGal = parseInt(document.getElementById('paintType').value) || 45;
+  var primerOn = document.getElementById('primer').value === '1';
+  var primerCoverage = parseInt(document.getElementById('primerCoverage').value) || 300;
+  var containerSize = parseInt(document.getElementById('containerSize').value) || 1;
+  var customPrice = parseNum(document.getElementById('customPrice').value);
+  var primerPrice = parseNum(document.getElementById('primerPrice').value);
+  var tierPrice = parseInt(document.getElementById('paintType').value) || 45;
+  var pricePerGal = (customPrice !== null && customPrice > 0) ? customPrice : tierPrice;
   var totalSqft = 0;
   var roomSummaries = [];
   var allValid = true;
@@ -400,7 +416,12 @@ function recalc() {
   var withBuffer = totalGals * 1.1;
   var gallons = Math.ceil(withBuffer);
   var quarts = Math.round(withBuffer * 4);
-  var cost = Math.round(gallons * pricePerGal);
+  var paintCost = Math.round(gallons * pricePerGal);
+  var primerGal = primerOn ? Math.ceil((totalSqft / primerCoverage) * 1.05) : 0;
+  var primerCost = (primerOn && primerPrice !== null && primerPrice > 0) ? Math.round(primerGal * primerPrice) : 0;
+  var cost = paintCost + primerCost;
+  var containerCount = Math.ceil(gallons / containerSize);
+  var primerContainerCount = primerGal > 0 ? Math.ceil(primerGal / containerSize) : 0;
 
   var showResult = rooms.length > 0 && allValid;
 
@@ -420,6 +441,17 @@ function recalc() {
     coats: coats,
     coverage: coverage,
     pricePerGal: pricePerGal,
+    tierPrice: tierPrice,
+    customPrice: customPrice,
+    primerOn: primerOn,
+    primerCoverage: primerCoverage,
+    primerPrice: primerPrice,
+    primerGal: primerGal,
+    primerCost: primerCost,
+    paintCost: paintCost,
+    containerSize: containerSize,
+    containerCount: containerCount,
+    primerContainerCount: primerContainerCount,
     totalSqft: Math.round(totalSqft),
     gallons: gallons,
     quarts: quarts,
@@ -489,11 +521,15 @@ function renderMaterials() {
   var row = '';
   row += '<tr><td><strong>Wall paint</strong><span class="mat-sub">' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' &middot; ' + c.coverage + ' sq ft/gal &middot; ' + c.totalSqft + ' sq ft of wall</span></td>';
   row += '<td><span class="mat-qty">Buy ' + c.gallons + ' gal</span><span class="mat-sub">' + c.withBuffer.toFixed(2) + ' gal calculated, incl. 10% buffer</span></td></tr>';
-  row += '<tr><td><strong>Paint containers</strong><span class="mat-sub">Standard retail sizes: quart, 1 gal can, 5 gal pail</span></td>';
-  row += '<td><span class="mat-qty" style="font-size:13px">' + containersText(c.gallons, false) + '</span><span class="mat-sub">practical purchase estimate</span></td></tr>';
+  row += '<tr><td><strong>Paint containers</strong><span class="mat-sub">Rounded up to whole ' + (c.containerSize === 5 ? '5 gal pails' : '1 gal cans') + '</span></td>';
+  row += '<td><span class="mat-qty" style="font-size:13px">Buy ' + c.containerCount + ' &times; ' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pail' : 'can') + (c.containerCount !== 1 ? 's' : '') + '</span><span class="mat-sub">' + c.gallons + ' gal required after rounding</span></td></tr>';
+  if (c.primerOn) {
+    row += '<tr><td><strong>Primer</strong><span class="mat-sub">One coat at ' + c.primerCoverage + ' sq ft/gal, 5% buffer</span></td>';
+    row += '<td><span class="mat-qty">Buy ' + c.primerContainerCount + ' &times; ' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pail' : 'can') + (c.primerContainerCount !== 1 ? 's' : '') + '</span><span class="mat-sub">' + c.primerGal + ' gal calculated</span></td></tr>';
+  }
   wrap.innerHTML = '<table class="mat-table"><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>' + row + '</tbody></table>';
 
-  costEl.textContent = 'Estimated paint cost: $' + c.cost + ' at $' + c.pricePerGal + '/gal for ' + c.gallons + ' gal. Price tiers are rough; check your store.';
+  costEl.textContent = 'Estimated paint cost: $' + c.paintCost + ' at $' + c.pricePerGal + '/gal for ' + c.gallons + ' gal' + (c.primerOn ? '; primer: ' + c.primerGal + ' gal' + (c.primerCost ? ' ($' + c.primerCost + ')' : ' (price not entered)') : '') + '. Container and store prices vary; this is not a quote.';
 
   var detail = '<div style="font-size:12px;font-weight:800;color:#ddd;margin:0 0 6px">By room</div>';
   detail += '<table class="mat-table"><thead><tr><th>Room</th><th>Wall area</th><th>Gallons (calc.)</th></tr></thead><tbody>';
@@ -508,8 +544,8 @@ function renderMaterials() {
   noteEl.innerHTML =
     'Assumes ' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' at ' + c.coverage + ' sq ft per gallon, with 20 sq ft deducted per door and 15 sq ft per window; a blank door or window count is treated as 0. ' +
     'Gallons are rounded up once for the whole project and include a 10% buffer for touch-ups and variation between cans, so per-room gallons are calculated requirements rather than separate purchases. ' +
-    'Walls only: ceilings, trim, primer and prep materials are not calculated here, so add them by hand (the guide below explains how). ' +
-    'A 5 gal pail is mixed as a single batch. Estimates only, not a contractor shopping list.';
+    'Walls only: ceilings and trim are not included. ' + (c.primerOn ? 'Primer is one coat at ' + c.primerCoverage + ' sq ft/gal with a 5% buffer, using the same wall area. ' : 'Primer, prep materials and sundries are not included; add them by hand. ') +
+    'Paint containers are rounded up to whole ' + (c.containerSize === 5 ? '5 gal pails' : '1 gal cans') + '; a 5 gal pail is mixed as a single batch. Estimates only, not a contractor shopping list.';
 }
 
 function renderPrintSheet(c) {
@@ -528,21 +564,27 @@ function renderPrintSheet(c) {
   html += '<div class="ps-block"><h2>Project settings</h2><table><tbody>';
   html += '<tr><th scope="row">Number of coats</th><td>' + c.coats + '</td></tr>';
   html += '<tr><th scope="row">Coverage</th><td>' + c.coverage + ' sq ft per gallon</td></tr>';
-  html += '<tr><th scope="row">Paint price tier</th><td>$' + c.pricePerGal + '/gal (estimate)</td></tr>';
+  html += '<tr><th scope="row">Paint price used</th><td>$' + c.pricePerGal + '/gal ' + (c.customPrice !== null && c.customPrice > 0 ? '(your entry)' : '(price tier)') + '</td></tr>';
   html += '<tr><th scope="row">Wall area to paint</th><td>' + c.totalSqft + ' sq ft</td></tr>';
+  html += '<tr><th scope="row">Container size</th><td>' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pails' : 'cans') + '</td></tr>';
+  html += '<tr><th scope="row">Primer</th><td>' + (c.primerOn ? 'One coat at ' + c.primerCoverage + ' sq ft/gal' : 'Not included') + '</td></tr>';
   html += '<tr><th scope="row">Rooms</th><td>' + c.rooms.length + '</td></tr>';
   html += '</tbody></table></div>';
   html += '<div class="ps-block"><h2>Room measurements</h2><table><thead><tr><th>Room</th><th>Length x width x height</th><th>Wall area</th><th>Gallons (calc.)</th></tr></thead><tbody>' + roomRows + '</tbody></table></div>';
   html += '<div class="ps-block"><h2>Materials to buy</h2><table><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>';
   html += '<tr><th scope="row">Wall paint, ' + c.coats + ' coat' + (c.coats!==1?'s':'') + '</th><td><span class="ps-qty">' + c.gallons + ' gal</span><span class="ps-sub">Rounded up once for the whole project, 10% buffer included</span></td></tr>';
   html += '<tr><th scope="row">Calculated paint requirement</th><td>' + c.withBuffer.toFixed(2) + ' gal including the 10% buffer</td></tr>';
-  html += '<tr><th scope="row">Paint containers (practical)</th><td>' + esc(containersText(c.gallons, true)) + '</td></tr>';
-  html += '<tr><th scope="row">Estimated paint cost</th><td>$' + c.cost + ' at $' + c.pricePerGal + '/gal</td></tr>';
+  html += '<tr><th scope="row">Paint containers (practical)</th><td>' + c.containerCount + ' x ' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pail' : 'can') + (c.containerCount !== 1 ? 's' : '') + '</td></tr>';
+  if (c.primerOn) {
+    html += '<tr><th scope="row">Primer</th><td>' + c.primerGal + ' gal; buy ' + c.primerContainerCount + ' x ' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pail' : 'can') + (c.primerContainerCount !== 1 ? 's' : '') + '</td></tr>';
+  }
+  html += '<tr><th scope="row">Estimated paint cost</th><td>$' + c.paintCost + ' at $' + c.pricePerGal + '/gal' + (c.primerOn ? (c.primerCost ? '; primer $' + c.primerCost : '; primer price not entered') : '') + '</td></tr>';
   html += '</tbody></table></div>';
   html += '<div class="ps-block"><h2>Assumptions</h2><ul>';
   html += '<li>Walls only: 2 x (length + width) x ceiling height per room. Ceilings, trim, doors and window faces are not included.</li>';
   html += '<li>' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' at ' + c.coverage + ' sq ft per gallon; 20 sq ft deducted per door and 15 sq ft per window; a blank door or window count is treated as 0.</li>';
   html += '<li>Gallons are rounded up once for the whole project and include a 10% buffer for touch-ups and variation between cans.</li>';
+  html += '<li>Paint containers are rounded up to whole ' + (c.containerSize === 5 ? '5 gal pails' : '1 gal cans') + '.' + (c.primerOn ? ' Primer is one coat at ' + c.primerCoverage + ' sq ft/gal with a 5% buffer.' : ' Primer and prep materials are not included.') + '</li>';
   html += '</ul><div class="ps-foot">Estimates only, not a contractor shopping list. Coverage, container sizes and prices vary by brand and store. A 5 gal pail is mixed as a single batch. Calculator: diy9lives.com/paint-calculator.html</div></div>';
   el.innerHTML = html;
 }
@@ -603,8 +645,10 @@ function materialsText() {
   out.push('PROJECT SETTINGS');
   out.push('Coats: ' + c.coats);
   out.push('Coverage: ' + c.coverage + ' sq ft per gallon');
-  out.push('Paint price tier: $' + c.pricePerGal + '/gal (estimate)');
+  out.push('Paint price used: $' + c.pricePerGal + '/gal ' + (c.customPrice !== null && c.customPrice > 0 ? '(your entry)' : '(price tier)'));
   out.push('Wall area to paint: ' + c.totalSqft + ' sq ft');
+  out.push('Container size: ' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pails' : 'cans'));
+  out.push('Primer: ' + (c.primerOn ? 'one coat at ' + c.primerCoverage + ' sq ft/gal' : 'not included'));
   out.push('Rooms: ' + c.rooms.length);
   out.push('');
   out.push('ROOM MEASUREMENTS');
@@ -614,13 +658,15 @@ function materialsText() {
   out.push('');
   out.push('MATERIALS TO BUY');
   out.push('Wall paint: buy ' + c.gallons + ' gal (' + c.withBuffer.toFixed(2) + ' gal calculated, incl. 10% buffer)');
-  out.push('Containers: ' + containersText(c.gallons, true));
-  out.push('Estimated paint cost: $' + c.cost + ' at $' + c.pricePerGal + '/gal');
+  out.push('Containers: ' + c.containerCount + ' x ' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pail' : 'can') + (c.containerCount !== 1 ? 's' : ''));
+  if (c.primerOn) out.push('Primer: ' + c.primerGal + ' gal; buy ' + c.primerContainerCount + ' x ' + c.containerSize + ' gal ' + (c.containerSize === 5 ? 'pail' : 'can') + (c.primerContainerCount !== 1 ? 's' : ''));
+  out.push('Estimated paint cost: $' + c.paintCost + ' at $' + c.pricePerGal + '/gal' + (c.primerOn && c.primerCost ? '; primer $' + c.primerCost : ''));
   out.push('');
   out.push('ASSUMPTIONS');
   out.push('- Walls only: 2 x (length + width) x ceiling height per room. Ceilings, trim, doors and window faces are not included.');
   out.push('- ' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' at ' + c.coverage + ' sq ft per gallon; 20 sq ft deducted per door and 15 sq ft per window; a blank door or window count is treated as 0.');
   out.push('- Gallons are rounded up once for the whole project and include a 10% buffer for touch-ups and variation between cans.');
+  out.push('- Paint containers are rounded up to whole ' + (c.containerSize === 5 ? '5 gal pails' : '1 gal cans') + '.' + (c.primerOn ? ' Primer is one coat at ' + c.primerCoverage + ' sq ft/gal with a 5% buffer.' : ' Primer and prep materials are not included.'));
   out.push('');
   out.push('Estimates only, not a contractor shopping list. Coverage, container sizes and prices vary by brand and store.');
   return out.join('\n');
@@ -718,6 +764,7 @@ addRoom();
 <p>The coverage box matters more than the price tier. The 350 / 400 / 450 presets are a range, not a promise. Fresh drywall drinks paint, so does stucco and any wall with heavy texture; smooth, previously painted walls land near the top of the range. The number printed on your can is the one to enter, and a cheap paint usually covers less than an expensive one, which quietly cancels out part of the savings.</p>
 <p>Nothing here is a substitute for a lead test. If the house was built before 1978, sanding or scraping the old paint is a containment question before it is a quantity question.</p></div>
 
+<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/home-project-quantities.html">Home project quantities</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/concrete-calculator.html">Concrete Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/how-much-paint-do-i-need.html">How much paint for a room</a></li><li><a href="/drywall-calculator.html">Drywall Calculator</a></li></ul></div>
 <div class="dy9-card"><h2>Frequently asked questions</h2>
 <h3>How many gallons for a 12 by 12 room?</h3><p>With 8 foot ceilings, one door, and two windows: 384 square feet of wall, 334 after openings, 1.67 gallons at two coats, 1.84 with the buffer. Buy 2 gallons. A 9 foot ceiling pushes it to 2.08 after the buffer, and you would buy 3.</p>
 <h3>Is one coat ever enough?</h3><p>Only over an identical color and sheen in good condition. Repainting the same off-white over itself can work in one coat. Any color change, patches, or a sheen change needs two, and going light to dark usually needs a tinted primer plus two.</p>
@@ -736,10 +783,12 @@ addRoom();
 <div class="dy9-card"><h2>What the paint estimate cannot see</h2>
 <p>Coverage depends on the surface and the product. Bare drywall, patched areas, porous masonry and exterior siding absorb more than a primed interior wall; deep colour changes may need an extra coat. The calculator uses a stated coverage rate and subtracts standard door and window areas. Buy one extra quart for touch-ups, and keep the label with the colour code.</p></div>
 
-<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/home-project-quantities.html">Home project quantities</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/concrete-calculator.html">Concrete Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/how-much-paint-do-i-need.html">How much paint for a room</a></li><li><a href="/drywall-calculator.html">Drywall Calculator</a></li></ul></div>
 </section>
+
+<div id="dy9-result-status" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></div>
 </main>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/tools.html" style="color:#888;text-decoration:none;margin:0 9px">All tools</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script id="dy9-example-js">document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dy9-example]"):null;if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");var a=b.closest(".dy9-example");if(a){if(open){a.classList.remove("is-open")}else{a.classList.add("is-open")}}var l=b.querySelector(".dy9-example-toggle-label");if(l)l.textContent=open?"Show full example ↓":"Show less ↑";});</script>
+<script src="/js/site-enhancements.js" defer></script>
 </body>
 </html>

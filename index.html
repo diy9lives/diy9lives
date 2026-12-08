@@ -55,6 +55,9 @@ h1{font-size:clamp(34px,6vw,70px);font-weight:900;letter-spacing:-0.04em;line-he
 .mq{overflow:hidden;border-bottom:1px solid var(--border);background:#0d0d0d;padding:10px 0}
 .mq-track{display:flex;white-space:nowrap;animation:ticker 35s linear infinite}
 .mq-track:hover{animation-play-state:paused}
+.mq:hover .mq-track,.mq:focus-within .mq-track,.mq:focus .mq-track{animation-play-state:paused}
+.mq:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none;transform:none}}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .mq-item{display:inline-flex;align-items:center;gap:8px;padding:0 22px;font-size:12px;font-weight:600;color:var(--muted)}
 .mq-dot{width:4px;height:4px;border-radius:50%;background:var(--yellow)}
@@ -182,7 +185,7 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 <h1>Free calculators<br>for the <span class="y">job</span> in <span class="r">front of you.</span></h1>
 <p class="hero-sub">DIY9lives is a set of free calculators for freelancers pricing a job, homeowners measuring a room, and anyone comparing a paycheck, a car, or a loan. Open a tool, read how the number is made, and leave. Nothing asks you to sign up.</p>
 <p class="hero-note">Most of the math runs in your browser. The VIN decoder, currency converter and QR library use outside services, and analytics and ads load site-wide; that is spelled out on the <a href="/privacy.html" style="color:#FFE500">privacy page</a>.</p>
-<div class="hero-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/guides.html">Guides</a><a href="#tools">All tools</a></div>
+<div class="hero-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/guides.html">Guides</a><a href="/tools.html">All tools</a></div>
 <div class="search-wrap" role="search">
 <label class="sr-only" for="searchInput">Search featured tools</label>
 <span class="search-icon" aria-hidden="true">&#128269;</span>
@@ -306,7 +309,7 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 <a class="tc" href="/home-renovation-roi.html" data-name="home renovation roi return investment remodel" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#10b98118">&#128296;</div><span class="badge b-live">Live</span></div><div class="tc-name">Home Renovation ROI</div><div class="tc-desc">Which renovations pay off? Return rates for kitchens, baths, roofs, decks, and 14 more.</div><div class="tc-ft"><span class="tc-cat">Home improvement</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/paint-calculator.html" data-name="paint calculator gallons room walls" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#6366f118">&#127912;</div><span class="badge b-live">Live</span></div><div class="tc-name">Paint Calculator</div><div class="tc-desc">Exact gallons for any room. Multi-room support with automatic shopping list generator.</div><div class="tc-ft"><span class="tc-cat">Home improvement</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/drywall-calculator.html" data-name="drywall calculator sheets joint compound tape screws" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#a78bfa18">&#128207;</div><span class="badge b-live">Live</span></div><div class="tc-name">Drywall Calculator</div><div class="tc-desc">Sheets, joint compound, tape and screws for a room, from its dimensions and the sheet size you can buy.</div><div class="tc-ft"><span class="tc-cat">DIY</span><span class="tc-arr">&rarr;</span></div></a>
-<a class="tc" href="/solar-savings-calculator.html" data-name="solar panel savings calculator payback roi" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#22c55e18">&#9728;</div><span class="badge b-hot">Hot</span></div><div class="tc-name">Solar Panel Savings Calculator</div><div class="tc-desc">Estimate system size, cost after tax credit, and payback period based on your electric bill.</div><div class="tc-ft"><span class="tc-cat">Home improvement</span><span class="tc-arr">&rarr;</span></div></a>
+<a class="tc" href="/solar-savings-calculator.html" data-name="solar panel savings calculator payback roi" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#22c55e18">&#9728;</div><span class="badge b-hot">Hot</span></div><div class="tc-name">Solar Panel Savings Calculator</div><div class="tc-desc">Estimate system size, cost after incentives, and payback period based on your electric bill.</div><div class="tc-ft"><span class="tc-cat">Home improvement</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/rent-vs-buy-calculator.html" data-name="rent vs buy calculator should I rent or buy a home" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#FFE50018">&#127974;</div><span class="badge b-hot">Hot</span></div><div class="tc-name">Rent vs. Buy Calculator</div><div class="tc-desc">See the true net cost of renting vs buying over time, including opportunity cost.</div><div class="tc-ft"><span class="tc-cat">Home buying</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/concrete-calculator.html" data-name="concrete calculator cubic yards bags slab patio footing" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#9ca3af18">&#129521;</div><span class="badge b-hot">Hot</span></div><div class="tc-name">Concrete Calculator</div><div class="tc-desc">Cubic yards and bag counts for slabs, patios, footings, and round pads.</div><div class="tc-ft"><span class="tc-cat">DIY</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/mulch-soil-gravel-calculator.html" data-name="mulch soil gravel calculator cubic yards bags tons garden" data-cat="home"><div class="tc-top"><div class="tc-icon" style="background:#22c55e18">&#127793;</div><span class="badge b-live">Live</span></div><div class="tc-name">Mulch, Soil &amp; Gravel Calculator</div><div class="tc-desc">How many yards, bags, and tons you need for beds, paths, and driveways.</div><div class="tc-ft"><span class="tc-cat">DIY</span><span class="tc-arr">&rarr;</span></div></a>
@@ -439,7 +442,7 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 <footer>
 <div class="footer-logo">DIY<span>9</span>lives</div>
 <div class="footer-links">
-<a href="#tools">Tools</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a>
+<a href="#tools">Tools</a><a href="/tools.html">All tools</a><a href="/guides.html">Guides</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a>
 </div>
 <div class="foot-copy">&copy; 2026 DIY9lives &middot; Estimates only, not professional advice. &middot; Notes checked November 9, 2026.</div>
 </footer>
@@ -620,5 +623,6 @@ document.querySelectorAll(".cat-tab").forEach(function(t){t.addEventListener("fo
   });
 })();
 </script>
+<script src="/js/site-enhancements.js" defer></script>
 </body>
 </html>

@@ -178,6 +178,11 @@ body>*{display:none!important}
     <div><label for="thick">Thickness (in)</label><input type="number" id="thick" value="4" step="0.5" aria-describedby="matError" oninput="calc()"/></div>
     <div><label for="extra">Extra for spills &amp; uneven ground (%)</label><input type="number" id="extra" value="10" aria-describedby="matError" oninput="calc()"/></div>
   </div>
+  <div class="grid2" style="margin-top:12px">
+    <div><label for="bagPrice">80 lb bag price ($, optional)</label><input type="number" id="bagPrice" min="0" step="0.01" placeholder="Your store price" aria-describedby="matError" oninput="calc()"/></div>
+    <div><label for="readyPrice">Ready-mix price ($/cu yd, optional)</label><input type="number" id="readyPrice" min="0" step="0.01" placeholder="Your supplier quote" aria-describedby="matError" oninput="calc()"/></div>
+  </div>
+  <p class="mat-hint" style="margin:8px 0 0">Prices are optional and stay off the page until you enter them. Use your own store or supplier quote; this calculator does not hardcode local prices.</p>
 </div>
 
 <div class="result-big">
@@ -213,6 +218,7 @@ body>*{display:none!important}
     <tbody id="matBody"></tbody>
   </table>
   <div class="mat-cost" id="matCost"></div>
+  <div class="mat-note" id="matCompare" style="margin-top:8px"></div>
   <p class="mat-note">Bag yields are the published yields of the mix you buy, not a universal constant. Ready-mix suppliers often have a minimum order, a delivery charge, a short-load fee and a delivery window, none of which are included here.</p>
   <div class="mat-error" id="matError" role="alert" hidden></div>
   <div class="mat-actions">
@@ -248,12 +254,17 @@ body>*{display:none!important}
 <p>In bags, that is 105.6 &divide; 0.60, or exactly <strong>176</strong> bags of 80 pound mix, with nothing left to round up. That is nearly four pallets. Lifting them, mixing them, and moving them into the form before the first batch starts to set is a full day with help, and the truck becomes the obvious answer at this size.</p>
 <p>Now the deck posts. Six holes, 8 inches across and 3 feet deep: the radius is 4 inches, or 0.333 feet, so each hole is 3.14 &times; 0.333 &times; 0.333 &times; 3, about 1.05 cubic feet. Six holes is 6.28 cubic feet, or 0.23 cubic yards, which is <strong>11 bags</strong>. The slab and the posts together come to 187 bags, and that combination is exactly how a project that looked like a bag job turns into a truck order plus a few bags on the side.</p></div>
 
+<div class="dy9-card"><h2>Frost depth and permits</h2>
+<p>Frost depth, footing size and permit rules are local. In cold climates, footings often have to sit below the local frost line so the ground does not heave; the depth varies by jurisdiction and is not something this page can infer from a slab measurement. A detached shed or a low patio may need no permit in one town and a permit in the next.</p>
+<p>Before digging, check with your local building department for the frost depth, any required inspection and whether the project needs a permit. The calculator estimates concrete volume only; it does not design a footing, a foundation or a structural slab.</p></div>
+
 <div class="dy9-card"><h2>What your results mean</h2>
 <p>Cubic yards are what a ready-mix dispatcher wants to hear. Bags are what you can carry. The conversion is the whole argument: one cubic yard holds about 45 bags of 80 pound mix, so the two numbers describe the same pour in different units.</p>
 <p>Bag counts are rounded up, and that rounding is not waste: a half bag of opened mix is a half bag you have to use or throw away. Buy the whole bag.</p>
 <p>The order does not include the base or the reinforcement. A slab poured straight onto dirt cracks, and the compacted gravel base and any mesh or rebar are separate line items with their own quantities. The calculator also cannot tell you about slope, control joints, or drainage, all of which decide whether the slab is still flat in five years.</p>
 <p>Ready-mix is sold in whole yards with a minimum order and often a short-load charge below it, so a 1.63 yard pour can price out worse than the bag count suggests. Ask the supplier for the minimum and the fee before you compare the two.</p></div>
 
+<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/home-project-quantities.html">Home project quantities</a></li><li><a href="/mulch-soil-gravel-calculator.html">Mulch, Soil &amp; Gravel Calculator</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/concrete-bags-for-a-slab.html">How many bags for a slab</a></li></ul></div>
 <div class="dy9-card"><h2>Frequently asked questions</h2>
 <h3>How many 80 pound bags make a yard?</h3><p>At 0.60 cubic feet per bag, 27 cubic feet is 45 bags. Sixty pound bags at 0.45 cubic feet need 60, and 50 pound bags at 0.375 need 72. Confirm the yield on the bag you are actually buying, because high-strength blends differ.</p>
 <h3>How thick should a patio slab be?</h3><p>Four inches for foot traffic, grills, and patio furniture. Five to six inches for a driveway, a hot tub, or anything with a vehicle on it. Your local building department has the last word on footings and frost depth.</p>
@@ -273,10 +284,11 @@ body>*{display:none!important}
 <div class="dy9-card"><h2>What the concrete estimate cannot see</h2>
 <p>Bag yield assumes the mix and water ratio printed by the manufacturer; over-watering changes both strength and volume. The calculator does not design the slab, the base, the reinforcement or the control joints. A driveway, a structural slab or anything holding a vehicle needs a proper sub-base and may need an engineer. Order a little extra; running short mid-pour is worse than a leftover bag.</p></div>
 
-<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/home-project-quantities.html">Home project quantities</a></li><li><a href="/mulch-soil-gravel-calculator.html">Mulch, Soil &amp; Gravel Calculator</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/concrete-bags-for-a-slab.html">How many bags for a slab</a></li></ul></div>
 </section>
+
+<div id="dy9-result-status" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></div>
 </main>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/tools.html" style="color:#888;text-decoration:none;margin:0 9px">All tools</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 var shape='rect';
 var BAGS=[{lb:40,cf:0.30,id:'b40'},{lb:50,cf:0.375,id:'b50'},{lb:60,cf:0.45,id:'b60'},{lb:80,cf:0.60,id:'b80'}];
@@ -327,7 +339,15 @@ function materialsText(){
   });
   t+='READY-MIX\n';
   t+=c.cy.toFixed(2)+' cu yd calculated. This calculator does not round up to a supplier increment. Minimum order, delivery charge, short-load fee and scheduling are not included.\n\n';
-  t+='COST\nNo cost estimate. This calculator has no price inputs.\n\n';
+  t+='COST COMPARISON\n';
+  if(c.bagCost===null && c.readyCost===null){
+    t+='No prices entered. Use your own 80 lb bag price or ready-mix quote to compare.\n';
+  } else {
+    if(c.bagCost!==null){t+='80 lb bags: '+c.bag80.buy+' x $'+c.bagPrice.toFixed(2)+' = $'+c.bagCost.toFixed(2)+'\n';}
+    if(c.readyCost!==null){t+='Ready-mix: '+c.cy.toFixed(2)+' cu yd x $'+c.readyPrice.toFixed(2)+' = $'+c.readyCost.toFixed(2)+' before minimum order, delivery and short-load fees.\n';}
+    t+='Excludes tax, base material, reinforcement, tools and labor; not a delivered quote.\n';
+  }
+  t+='\n';
   t+='ASSUMPTIONS AND EXCLUSIONS\n';
   t+='- Bag yields are the manufacturer published figures this page already uses: 0.30 cu ft (40 lb), 0.375 (50 lb), 0.45 (60 lb), 0.60 (80 lb). Yields vary by product; check the bag you buy.\n';
   t+='- The extra percentage is the value you entered. It covers spills and uneven ground, not a substitute for a proper base.\n';
@@ -356,11 +376,21 @@ function renderPrint(c){
     ps+='<tr><th scope="row">'+b.lb+' lb</th><td>'+b.need.toFixed(1)+' bags</td><td><span class="ps-qty">'+b.buy+' bag'+(b.buy===1?'':'s')+'</span><span class="ps-sub">at '+fy(b.cf)+' cu ft each</span></td><td>'+b.spare.toFixed(2)+' cu ft</td></tr>';
   });
   ps+='</tbody></table><div class="ps-cost">Ready-mix: '+c.cy.toFixed(2)+' cu yd calculated. Not rounded to a supplier increment; minimum order, delivery, short-load and scheduling fees are not included.</div></div>';
+  ps+='<div class="ps-block"><h2>Cost comparison</h2>';
+  if(c.bagCost===null && c.readyCost===null){
+    ps+='<p>No prices entered. Use your own 80 lb bag price or ready-mix quote to compare.</p>';
+  } else {
+    ps+='<ul>';
+    if(c.bagCost!==null){ps+='<li>80 lb bags: '+c.bag80.buy+' x $'+c.bagPrice.toFixed(2)+' = <strong>$'+c.bagCost.toFixed(2)+'</strong></li>';}
+    if(c.readyCost!==null){ps+='<li>Ready-mix: '+c.cy.toFixed(2)+' cu yd x $'+c.readyPrice.toFixed(2)+' = <strong>$'+c.readyCost.toFixed(2)+'</strong> before minimum order, delivery and short-load fees</li>';}
+    ps+='</ul><p>Excludes tax, base material, reinforcement, tools and labor. This is not a delivered quote.</p>';
+  }
+  ps+='</div>';
   ps+='<div class="ps-block"><h2>Assumptions and exclusions</h2><ul>';
   ps+='<li>Bag yields are the manufacturer published figures used by this page: 0.30 / 0.375 / 0.45 / 0.60 cu ft for the 40 / 50 / 60 / 80 lb bags. Confirm the yield on the bag you buy.</li>';
   ps+='<li>Bag counts round up to whole bags; the spare column is what is left of those bags.</li>';
   ps+='<li>Only concrete volume is estimated. Gravel base, rebar or mesh, forms, grading, compaction, reinforcement, site conditions, pump fees and labor are not included.</li>';
-  ps+='<li>No cost estimate: this calculator has no price inputs.</li>';
+  ps+='<li>Prices are optional user entries; the comparison excludes tax, base material, reinforcement, tools, labor, minimum order, delivery and short-load fees.</li>';
   ps+='</ul><div class="ps-foot">Estimates only. DIY9LIVES is not a supplier and does not arrange delivery.</div></div>';
   document.getElementById('printSheet').innerHTML=ps;
 }
@@ -372,6 +402,7 @@ function showInvalid(errors){
   BAGS.forEach(function(b){document.getElementById(b.id).textContent='—';});
   document.getElementById('matBody').innerHTML='<tr><td colspan="2"><span class="mat-qty">No materials list yet</span><span class="mat-sub">Fix the inputs above to see what to buy.</span></td></tr>';
   document.getElementById('matCost').textContent='';
+  var cmp=document.getElementById('matCompare'); if(cmp){cmp.innerHTML='';}
   var errEl=document.getElementById('matError');
   errEl.hidden=false;
   var errText=errors.join(' ');
@@ -390,6 +421,8 @@ function calc(){
   var lenV,widV,diaV;
   var thickV=readNum('thick');
   var extraV=readNum('extra');
+  var bagPriceV=readNum('bagPrice');
+  var readyPriceV=readNum('readyPrice');
 
   if(shape==='rect'){
     lenV=readNum('len');
@@ -405,8 +438,10 @@ function calc(){
   if(!(thickV>0)){errors.push('Thickness must be greater than 0 inches.');bad.push('thick');}
   if(isNaN(extraV)){errors.push('Enter an extra percentage of 0 or more, or 0 for none.');bad.push('extra');}
   else if(extraV<0){errors.push('The extra percentage cannot be negative.');bad.push('extra');}
+  if(!isNaN(bagPriceV) && bagPriceV<0){errors.push('The bag price cannot be negative.');bad.push('bagPrice');}
+  if(!isNaN(readyPriceV) && readyPriceV<0){errors.push('The ready-mix price cannot be negative.');bad.push('readyPrice');}
 
-  ['len','wid','dia','thick','extra'].forEach(function(id){mark(id,bad.indexOf(id)>-1);});
+  ['len','wid','dia','thick','extra','bagPrice','readyPrice'].forEach(function(id){mark(id,bad.indexOf(id)>-1);});
 
   if(errors.length){showInvalid(errors);return;}
 
@@ -426,6 +461,9 @@ function calc(){
     return {lb:b.lb,cf:b.cf,id:b.id,need:total/b.cf,buy:buy,bought:bought,spare:spare};
   });
   bags.forEach(function(b){document.getElementById(b.id).textContent=b.buy;});
+  var bag80=bags[3];
+  var bagCost=!isNaN(bagPriceV) && bagPriceV>0 ? bag80.buy*bagPriceV : null;
+  var readyCost=!isNaN(readyPriceV) && readyPriceV>0 ? cy*readyPriceV : null;
 
   var rows='';
   rows+='<tr><th scope="row">Calculated volume</th><td><span class="mat-qty">'+total.toFixed(1)+' cu ft</span><span class="mat-sub">'+cy.toFixed(2)+' cu yd · before the '+extraV+'% extra: '+cf.toFixed(1)+' cu ft</span></td></tr>';
@@ -435,7 +473,14 @@ function calc(){
   rows+='<tr><th scope="row">Ready-mix</th><td><span class="mat-qty">'+cy.toFixed(2)+' cu yd calculated</span><span class="mat-sub">Not rounded up to a supplier increment. Minimum order, delivery charge, short-load fee and scheduling not included.</span></td></tr>';
   document.getElementById('matBody').innerHTML=rows;
 
-  document.getElementById('matCost').innerHTML='<strong>No cost estimate.</strong> This calculator has no price inputs, so it cannot price bags or ready-mix.';
+  document.getElementById('matCost').innerHTML='<strong>' + (bagCost === null && readyCost === null ? 'No cost estimate.' : 'Your price comparison') + '</strong> ' + (bagCost === null && readyCost === null ? 'Enter an 80 lb bag price or a ready-mix price above to compare.' : 'Prices are the values you entered, before tax, delivery and fees.');
+  var cmp=document.getElementById('matCompare');
+  if(cmp){
+    if(bagCost === null && readyCost === null){ cmp.innerHTML=''; }
+    else {
+      cmp.innerHTML='<strong>Bagged vs. ready-mix</strong> ' + (bagCost !== null ? '80 lb bags: ' + bag80.buy + ' × $' + bagPriceV.toFixed(2) + ' = $' + bagCost.toFixed(2) + '. ' : '') + (readyCost !== null ? 'Ready-mix: ' + cy.toFixed(2) + ' cu yd × $' + readyPriceV.toFixed(2) + ' = $' + readyCost.toFixed(2) + ' before minimum order, delivery and short-load fees. ' : '') + 'The comparison excludes tax, base material, reinforcement, tools and labor, so it is not a delivered quote.';
+    }
+  }
 
   document.getElementById('matError').hidden=true;
   document.getElementById('matError').textContent='';
@@ -446,7 +491,7 @@ function calc(){
   msg.textContent='';
 
   var measureLine = shape==='rect' ? lenV+' × '+widV+' ft, '+thickV+' in thick' : 'diameter '+diaV+' ft, '+thickV+' in thick';
-  lastCalc={shapeName:shapeName(),measureLine:measureLine,extra:extraV,cf:cf,total:total,cy:cy,bags:bags};
+  lastCalc={shapeName:shapeName(),measureLine:measureLine,extra:extraV,cf:cf,total:total,cy:cy,bags:bags,bagPrice:bagPriceV,readyPrice:readyPriceV,bagCost:bagCost,readyCost:readyCost,bag80:bag80};
   renderPrint(lastCalc);
 }
 
@@ -508,5 +553,6 @@ calc();
 </script>
 
 <script id="dy9-example-js">document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dy9-example]"):null;if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");var a=b.closest(".dy9-example");if(a){if(open){a.classList.remove("is-open")}else{a.classList.add("is-open")}}var l=b.querySelector(".dy9-example-toggle-label");if(l)l.textContent=open?"Show full example ↓":"Show less ↑";});</script>
+<script src="/js/site-enhancements.js" defer></script>
 </body>
 </html>

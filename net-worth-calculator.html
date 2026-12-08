@@ -141,6 +141,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p>Most people find checking net worth quarterly or annually useful for tracking progress without getting anxious over short-term market swings. Since nothing here is saved, you'll need to note your result somewhere (a spreadsheet, notes app) if you want to track it over time.</p>
 </details>
 </div>
+
+<div id="dy9-result-status" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"></div>
 </main>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>Assets minus liabilities, in one number</h2>
 <aside class="dy9-example" aria-label="Example screenshot">
@@ -188,6 +190,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p>This measure deliberately leaves out things that matter: future income, future tax on retirement balances, a pension's value, and anything you own that you would never sell. It also can't tell a 3% mortgage from a 24% card, which is a distinction no single net-worth figure can make.</p>
 <p>Use it as a checkpoint, then take the highest-rate liability to the debt payoff planner and the mortgage question to the mortgage calculator. Those pages can act on the number; this one just reports it.</p></div>
 
+<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/debt-payoff-planner.html">Debt Payoff Planner</a></li><li><a href="/retirement-calculator.html">Retirement Calculator</a></li><li><a href="/guides/four-percent-withdrawal-rate.html">The 4% rule</a></li><li><a href="/compound-interest.html">Compound Interest Calculator</a></li></ul></div>
 <div class="dy9-card"><h2>Frequently asked questions</h2>
 <h3>Should I include my home?</h3><p>Yes, at a realistic market value, with the mortgage as a liability. Leaving the house out and keeping the mortgage in would understate net worth badly; keeping the house and forgetting the mortgage would overstate it.</p>
 <h3>Should retirement accounts count in full?</h3><p>Yes for this measure. Note that withdrawals will be taxed, so the spendable value is lower than the balance. Some people track a separate after-tax figure for that reason.</p>
@@ -204,9 +207,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </ul>
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">DIY9lives</strong>. A snapshot, not a valuation. Nothing you enter is stored.</p></div>
 
-<div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/debt-payoff-planner.html">Debt Payoff Planner</a></li><li><a href="/retirement-calculator.html">Retirement Calculator</a></li><li><a href="/guides/four-percent-withdrawal-rate.html">The 4% rule</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/tools.html" style="color:#888;text-decoration:none;margin:0 9px">All tools</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 function fmtMoney(n){ return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString(); }
 function calc(){
@@ -233,5 +235,6 @@ function calc(){
 calc();
 </script>
 <script id="dy9-example-js">document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dy9-example]"):null;if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");var a=b.closest(".dy9-example");if(a){if(open){a.classList.remove("is-open")}else{a.classList.add("is-open")}}var l=b.querySelector(".dy9-example-toggle-label");if(l)l.textContent=open?"Show full example ↓":"Show less ↑";});</script>
+<script src="/js/site-enhancements.js" defer></script>
 </body>
 </html>

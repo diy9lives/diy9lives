@@ -28,9 +28,10 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "scripts", "deploy_manifest.txt")
 
-EXPECTED_TOTAL = 161
+EXPECTED_TOTAL = 163
 EXPECTED_COUNTS = {
-    "root_html": 84,
+    "root_html": 85,
+    "js": 1,
     "guides": 22,
     "screenshots": 45,
     "root_assets": 7,
@@ -78,6 +79,8 @@ def classify(rel):
     parts = rel.split("/")
     if len(parts) == 2 and parts[0] == "guides" and rel.endswith(".html"):
         return "guides"
+    if len(parts) == 2 and parts[0] == "js" and rel.endswith(".js"):
+        return "js"
     if (
         len(parts) == 3
         and parts[0] == "img"
