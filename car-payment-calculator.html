@@ -11,7 +11,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:900px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:40px}
@@ -23,16 +23,16 @@ h1{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.03em;line-he
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{margin-bottom:14px}
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
-input,select{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
-input:focus,select:focus{border-color:var(--yellow)}
+input,select{display:block;width:100%;min-height:44px;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
+input:focus,select:focus{border-color:var(--yellow)}a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}input:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px}
 .result-label{font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
-.result-val{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.result-sub{font-size:13px;color:#666;margin-top:8px}
+.result-val{font-size:min(56px,12.5vw);font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
+.result-sub{font-size:13px;color:#9a9a9a;margin-top:8px}
 .breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bk-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
-.bk-v{font-size:16px;font-weight:800}
+.bk-v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 .tips{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
 .tip{display:flex;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;color:#888;line-height:1.5}
 .tip:last-child{margin:0;padding:0;border:none}
@@ -40,19 +40,22 @@ input:focus,select:focus{border-color:var(--yellow)}
 .tip strong{color:var(--white)}
 .aff{background:linear-gradient(135deg,#1a0533,#0d1333);border:1px solid #7c3aed44;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
 .aff-t{font-size:13px;color:#c4b5fd}.aff-t strong{color:#fff}
-.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;min-height:44px}
 .slider{width:100%;accent-color:var(--yellow);margin-top:6px}
 .sl-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .range-val{color:var(--yellow);font-weight:700}
-.table{width:100%;border-collapse:collapse;font-size:13px}
+.table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 .table th{text-align:left;padding:8px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border)}
 .table td{padding:8px;border-bottom:1px solid #1a1a1a}
 .table tr:last-child td{border:none}
 .green{color:var(--green)}.red{color:var(--coral)}.yellow{color:var(--yellow)}
+nav a,footer a{display:inline-flex;align-items:center;min-height:24px}
+.calc-error{display:none;background:#1a0a0a;border:1px solid #ff4d4d55;color:#ff9a9a;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.6;margin-top:10px}
+.calc-error.show{display:block}
 @media(max-width:680px){.grid2{grid-template-columns:1fr}.breakdown{grid-template-columns:1fr 1fr}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
-<style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
+<style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-flex;align-items:center;min-height:44px;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
 <link rel="canonical" href="https://www.diy9lives.com/car-payment-calculator.html"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -65,24 +68,28 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Car Payment Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate your exact monthly car payment including tax. See true cost of ownership with insurance, gas, and maintenance."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Car Payment Calculator","url":"https://www.diy9lives.com/car-payment-calculator.html","description":"Calculate your exact monthly car payment including tax. See true cost of ownership with insurance, gas, and maintenance.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Car Payment Calculator","item":"https://www.diy9lives.com/car-payment-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Car Payment Calculator</span></nav>
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Car Payment Calculator</span></nav>
 <div class="hero">
 <div class="ey">Car Payment Calculator</div>
 <h1>Know the real cost<br>before you sign.</h1>
@@ -102,21 +109,22 @@ input:focus,select:focus{border-color:var(--yellow)}
 <div class="card">
   <div class="card-title">&#128663; Car Loan Details</div>
   <div class="grid2">
-    <div class="field"><label>Vehicle price ($)</label><input type="number" id="cPrice" value="35000" oninput="calcCar()"/></div>
-    <div class="field"><label>Down payment ($)</label><input type="number" id="cDown" value="5000" oninput="calcCar()"/></div>
-    <div class="field"><label>Trade-in value ($)</label><input type="number" id="cTrade" value="0" oninput="calcCar()"/></div>
-    <div class="field"><label>Sales tax rate (%)</label><input type="number" id="cTax" value="6.0" step="0.1" oninput="calcCar()"/></div>
-    <div class="field"><label>Annual interest rate (%)</label><input type="number" id="cRate" value="6.9" step="0.1" oninput="calcCar()"/></div>
-    <div class="field"><label>Loan term</label><select id="cTerm" onchange="calcCar()"><option value="24">24 months (2 yr)</option><option value="36">36 months (3 yr)</option><option value="48">48 months (4 yr)</option><option value="60" selected>60 months (5 yr)</option><option value="72">72 months (6 yr)</option><option value="84">84 months (7 yr)</option></select></div>
+    <div class="field"><label for="cPrice">Vehicle price ($)</label><input type="number" id="cPrice" value="35000" oninput="calcCar()"/></div>
+    <div class="field"><label for="cDown">Down payment ($)</label><input type="number" id="cDown" value="5000" oninput="calcCar()"/></div>
+    <div class="field"><label for="cTrade">Trade-in value ($)</label><input type="number" id="cTrade" value="0" oninput="calcCar()"/></div>
+    <div class="field"><label for="cTax">Sales tax rate (%)</label><input type="number" id="cTax" value="6.0" step="0.1" oninput="calcCar()"/></div>
+    <div class="field"><label for="cRate">Annual interest rate (%)</label><input type="number" id="cRate" value="6.9" step="0.1" oninput="calcCar()"/></div>
+    <div class="field"><label for="cTerm">Loan term</label><select id="cTerm" onchange="calcCar()"><option value="24">24 months (2 yr)</option><option value="36">36 months (3 yr)</option><option value="48">48 months (4 yr)</option><option value="60" selected>60 months (5 yr)</option><option value="72">72 months (6 yr)</option><option value="84">84 months (7 yr)</option></select></div>
   </div>
+  <p id="carError" class="calc-error" role="alert"></p>
 </div>
 <div class="card">
   <div class="card-title">&#9981; True Cost of Ownership (annual estimate)</div>
   <div class="grid2">
-    <div class="field"><label>Insurance estimate ($/mo)</label><input type="number" id="cIns" value="120" oninput="calcOwn()"/></div>
-    <div class="field"><label>Gas cost ($/mo)</label><input type="number" id="cGas" value="150" oninput="calcOwn()"/></div>
-    <div class="field"><label>Maintenance ($/yr)</label><input type="number" id="cMaint" value="800" oninput="calcOwn()"/></div>
-    <div class="field"><label>Registration / fees ($/yr)</label><input type="number" id="cReg" value="200" oninput="calcOwn()"/></div>
+    <div class="field"><label for="cIns">Insurance estimate ($/mo)</label><input type="number" id="cIns" value="120" oninput="calcCar()"/></div>
+    <div class="field"><label for="cGas">Gas cost ($/mo)</label><input type="number" id="cGas" value="150" oninput="calcCar()"/></div>
+    <div class="field"><label for="cMaint">Maintenance ($/yr)</label><input type="number" id="cMaint" value="800" oninput="calcCar()"/></div>
+    <div class="field"><label for="cReg">Registration / fees ($/yr)</label><input type="number" id="cReg" value="200" oninput="calcCar()"/></div>
   </div>
   <div id="ownResult" style="background:#111;border-radius:10px;padding:14px;font-size:14px;color:#888;margin-top:4px"></div>
 </div>
@@ -128,6 +136,38 @@ input:focus,select:focus{border-color:var(--yellow)}
 </div>
 <script>
 function fmt(n){return '$'+Math.round(n).toLocaleString();}
+var carInvalid=false;
+var carFieldInvalid=false;
+function carAttr(id, name, value){
+  var el=document.getElementById(id);
+  if(!el) return;
+  if(value===null){
+    if(el.removeAttribute) el.removeAttribute(name);
+  } else if(el.setAttribute){
+    el.setAttribute(name, value);
+  }
+}
+function setCarFieldError(message, invalidIds){
+  var err=document.getElementById('carError');
+  var fields=['cPrice','cDown','cTrade','cTax','cRate','cIns','cGas','cMaint','cReg'];
+  var i;
+  for(i=0;i<fields.length;i++){
+    carAttr(fields[i],'aria-invalid',null);
+    carAttr(fields[i],'aria-describedby',null);
+  }
+  for(i=0;i<invalidIds.length;i++){
+    carAttr(invalidIds[i],'aria-invalid','true');
+    carAttr(invalidIds[i],'aria-describedby','carError');
+  }
+  if(!err) return;
+  if(message){
+    if(err.textContent!==message) err.textContent=message;
+    err.className='calc-error show';
+  } else {
+    if(err.textContent!=='') err.textContent='';
+    err.className='calc-error';
+  }
+}
 function calcCar(){
   var price=parseFloat(document.getElementById('cPrice').value)||0;
   var down=parseFloat(document.getElementById('cDown').value)||0;
@@ -135,8 +175,73 @@ function calcCar(){
   var taxR=parseFloat(document.getElementById('cTax').value)||0;
   var rate=parseFloat(document.getElementById('cRate').value)||0;
   var term=parseInt(document.getElementById('cTerm').value)||60;
+  var priceRaw=document.getElementById('cPrice').value.trim();
+  var downRaw=document.getElementById('cDown').value.trim();
+  var tradeRaw=document.getElementById('cTrade').value.trim();
+  var taxRaw=document.getElementById('cTax').value.trim();
+  var rateRaw=document.getElementById('cRate').value.trim();
+  var insRaw=document.getElementById('cIns').value.trim();
+  var gasRaw=document.getElementById('cGas').value.trim();
+  var maintRaw=document.getElementById('cMaint').value.trim();
+  var regRaw=document.getElementById('cReg').value.trim();
+  var ins=insRaw===''?0:parseFloat(insRaw);
+  var gas=gasRaw===''?0:parseFloat(gasRaw);
+  var maint=maintRaw===''?0:parseFloat(maintRaw);
+  var reg=regRaw===''?0:parseFloat(regRaw);
+  var priceOk=priceRaw!==''&&isFinite(price)&&price>0;
+  var downOk=isFinite(down)&&down>=0;
+  var tradeOk=isFinite(trade)&&trade>=0;
+  var taxOk=isFinite(taxR)&&taxR>=0;
+  var rateOk=isFinite(rate)&&rate>=0;
+  var insOk=isFinite(ins)&&ins>=0;
+  var gasOk=isFinite(gas)&&gas>=0;
+  var maintOk=isFinite(maint)&&maint>=0;
+  var regOk=isFinite(reg)&&reg>=0;
+  var errors=[], invalid=[];
+  if(!priceOk){ errors.push('Enter a vehicle price greater than $0.'); invalid.push('cPrice'); }
+  if(!downOk){ errors.push('Down payment cannot be negative.'); invalid.push('cDown'); }
+  if(!tradeOk){ errors.push('Trade-in value cannot be negative. This calculator treats the trade-in as a value that lowers the amount financed.'); invalid.push('cTrade'); }
+  if(!taxOk){ errors.push('Sales tax rate cannot be negative.'); invalid.push('cTax'); }
+  if(!rateOk){ errors.push('Annual interest rate cannot be negative.'); invalid.push('cRate'); }
+  if(!insOk){ errors.push('Insurance estimate cannot be negative.'); invalid.push('cIns'); }
+  if(!gasOk){ errors.push('Gas cost cannot be negative.'); invalid.push('cGas'); }
+  if(!maintOk){ errors.push('Maintenance cannot be negative.'); invalid.push('cMaint'); }
+  if(!regOk){ errors.push('Registration / fees cannot be negative.'); invalid.push('cReg'); }
+  if(errors.length){
+    carFieldInvalid=true;
+    carInvalid=false;
+    setCarFieldError(errors.join(' '), invalid);
+    document.getElementById('cPayment').textContent='\u2014';
+    document.getElementById('cSub').textContent='Fix the highlighted fields to calculate';
+    document.getElementById('cLoan').textContent='\u2014';
+    document.getElementById('cInt').textContent='\u2014';
+    document.getElementById('cTotal').textContent='\u2014';
+    calcOwn();
+    return;
+  }
+  carFieldInvalid=false;
+  setCarFieldError('', []);
   var taxAmt=price*(taxR/100);
   var loan=price+taxAmt-down-trade;
+  if(loan<0){
+    carInvalid=true;
+    carAttr('cDown','aria-invalid','true');
+    carAttr('cDown','aria-describedby','ownResult');
+    carAttr('cTrade','aria-invalid','true');
+    carAttr('cTrade','aria-describedby','ownResult');
+    document.getElementById('cPayment').textContent='\u2014';
+    document.getElementById('cSub').textContent='Down payment plus trade-in ('+fmt(down+trade)+') is more than the price plus sales tax ('+fmt(price+taxAmt)+'). Nothing is financed, so lower the down payment or the trade-in to see a payment.';
+    document.getElementById('cLoan').textContent='\u2014';
+    document.getElementById('cInt').textContent='\u2014';
+    document.getElementById('cTotal').textContent='\u2014';
+    calcOwn();
+    return;
+  }
+  carInvalid=false;
+  carAttr('cDown','aria-invalid',null);
+  carAttr('cDown','aria-describedby',null);
+  carAttr('cTrade','aria-invalid',null);
+  carAttr('cTrade','aria-describedby',null);
   var r=rate/100/12;
   var pmt=r>0?loan*r*Math.pow(1+r,term)/(Math.pow(1+r,term)-1):loan/term;
   var totalPaid=pmt*term;
@@ -149,6 +254,33 @@ function calcCar(){
   calcOwn();
 }
 function calcOwn(){
+  var own=document.getElementById('ownResult');
+  if(carFieldInvalid){
+    if(!own) return;
+    if(own.removeAttribute){
+      own.removeAttribute('role');
+      own.removeAttribute('aria-live');
+    }
+    var fieldPaused='<strong style="color:#FF4D4D">True cost is paused.</strong> <span style="font-size:12px">Fix the highlighted car loan details to see the monthly payment and true cost again.</span>';
+    if(own.innerHTML!==fieldPaused) own.innerHTML=fieldPaused;
+    return;
+  }
+  if(carInvalid){
+    if(!own) return;
+    if(own.setAttribute){
+      own.setAttribute('role','status');
+      own.setAttribute('aria-live','polite');
+    }
+    var paused='<strong style="color:#FF4D4D">True cost is paused.</strong> <span style="font-size:12px">The down payment and trade-in come to more than the price plus sales tax, so there is no payment to add insurance, fuel, maintenance and registration to. Correct them above and this card fills in again.</span>';
+    if(own.innerHTML!==paused) own.innerHTML=paused;
+    return;
+  }
+  if(own){
+    if(own.removeAttribute){
+      own.removeAttribute('role');
+      own.removeAttribute('aria-live');
+    }
+  }
   var pmt=parseFloat(document.getElementById('cPayment').textContent.replace(/[$,\/mo]/g,''))||0;
   var ins=parseFloat(document.getElementById('cIns').value)||0;
   var gas=parseFloat(document.getElementById('cGas').value)||0;
@@ -156,15 +288,15 @@ function calcOwn(){
   var reg=parseFloat(document.getElementById('cReg').value)||0;
   var monthly=pmt+ins+gas+(maint/12)+(reg/12);
   var annual=monthly*12;
-  document.getElementById('ownResult').innerHTML='<strong style="color:#FFE500">True monthly cost: $'+Math.round(monthly).toLocaleString()+'</strong> | Annual: $'+Math.round(annual).toLocaleString()+'<br><span style="font-size:12px">Payment + Insurance + Gas + Maintenance + Registration</span>';
+  if(own) own.innerHTML='<strong style="color:#FFE500">True monthly cost: $'+Math.round(monthly).toLocaleString()+'</strong> | Annual: $'+Math.round(annual).toLocaleString()+'<br><span style="font-size:12px">Payment + Insurance + Gas + Maintenance + Registration</span>';
 }
 calcCar();
 </script>
-<div class="aff"><div class="aff-t"><strong>Shopping for a car?</strong> CarGurus and AutoTempest aggregate listings from every dealer so you can see real market prices.</div><a href="https://www.cargurus.com" target="_blank" rel="noopener" class="aff-btn">Learn more &rarr;</a></div>
+<div class="aff"><p class="aff-note" style="flex:1 1 100%;margin:0 0 4px;font-size:12px;color:#c4b5fd;line-height:1.5">Affiliate disclosure: this is an affiliate link. If you buy or sign up through it, DIY9lives may earn a commission at no extra cost to you.</p><div class="aff-t"><strong>Shopping for a car?</strong> CarGurus and AutoTempest aggregate listings from every dealer so you can see real market prices.</div><a href="https://www.cargurus.com" target="_blank" rel="noopener sponsored" class="aff-btn">Learn more &rarr;</a></div>
 </div>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>Building a car payment you can live with</h2>
 <figure><img src="/img/screens/car-payment-calculator.webp" width="1000" height="303" loading="lazy" decoding="async" alt="$35,000 car, $5,000 down, 6.9% for 60 months, $3,500 tax and $1,200 insurance per year."><figcaption>$35,000 car, $5,000 down, 6.9% for 60 months, $3,500 tax and $1,200 insurance per year. Screenshot captured November 9, 2026 from this page.</figcaption></figure>
-<ol><li>Start with the vehicle price, down payment and trade-in value. The amount financed is the price minus both, plus sales tax on the difference.</li><li>Set the rate and term. The 60-month default is the common comparison; switching to 72 months lowers the payment and raises the total interest.</li><li>Read the true monthly cost card underneath. Insurance, fuel, maintenance and registration are the costs that decide whether the payment fits.</li><li>Take the out-the-door price to the dealer, not the monthly payment. The payment is the last thing to negotiate, not the first.</li></ol></div>
+<ol><li>Start with the vehicle price, down payment and trade-in value. Sales tax here is charged on the full price, so the amount financed is the price plus tax minus the down payment and the trade-in.</li><li>Set the rate and term. The 60-month default is the common comparison; switching to 72 months lowers the payment and raises the total interest.</li><li>Read the true monthly cost card underneath. Insurance, fuel, maintenance and registration are the costs that decide whether the payment fits.</li><li>Take the out-the-door price to the dealer, not the monthly payment. The payment is the last thing to negotiate, not the first.</li></ol></div>
 
 <div class="dy9-card"><h2>How to use this calculator</h2>
 <p>Two numbers matter here and only one of them is the monthly payment. Enter the deal as the contract states it, then read both.</p>
@@ -212,6 +344,7 @@ calcCar();
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/reading-a-car-deal.html">Reading a car deal</a></li><li><a href="/out-the-door-price-calculator.html">Out-the-Door Price Calculator</a></li><li><a href="/car-depreciation-calculator.html">Car Depreciation Calculator</a></li><li><a href="/true-cost-of-ownership-calculator.html">True Cost of Ownership</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

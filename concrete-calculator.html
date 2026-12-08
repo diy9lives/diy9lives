@@ -11,7 +11,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -24,18 +24,21 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .gap{margin-bottom:14px}
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
-input,select,textarea{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
+input,select,textarea{display:block;width:100%;min-height:44px;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;transition:border-color 0.2s}
 input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
 .check{display:flex;align-items:center;gap:10px;margin-top:14px}
 .check input{width:18px;height:18px;accent-color:#FFE500;display:inline-block;padding:0}
 .check label{margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:#ccc;font-weight:600}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tabbtn{flex:1;background:#111;border:1px solid var(--border);color:#888;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+.tabbtn{flex:1;background:#111;border:1px solid var(--border);color:#888;padding:10px;min-height:44px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
 .tabbtn.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:46px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:1.1}
-.rs{font-size:13px;color:#777;margin-top:8px}
+.rs{font-size:13px;color:#999;margin-top:8px}
 .bkd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .bkd.c3{grid-template-columns:repeat(3,1fr)}
 .bkd.c4{grid-template-columns:repeat(4,1fr)}
@@ -61,6 +64,61 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 .prose ul{margin:0 0 10px 20px;color:#aaa;font-size:14px;line-height:1.75}
 .prose a{color:#FFE500}
 .prose strong{color:#fff}
+.mat-table{width:100%;border-collapse:collapse;font-size:14px}
+.mat-cap{text-align:left;font-size:12px;color:#888;line-height:1.55;padding:0 0 10px}
+.mat-table thead th{text-align:left;padding:6px 0;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);font-weight:700}
+.mat-table thead th:last-child{padding-left:12px}
+.mat-table tbody th{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid #1c1c1c;vertical-align:top;font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.05em;width:34%}
+.mat-table tbody td{padding:12px 0;border-bottom:1px solid #1c1c1c;vertical-align:top}
+.mat-table tbody tr:last-child th,.mat-table tbody tr:last-child td{border-bottom:none}
+.mat-qty{display:block;font-size:16px;font-weight:800;color:var(--white);line-height:1.35}
+.mat-sub{display:block;font-size:12px;color:#888;line-height:1.55;margin-top:4px}
+.mat-cost{font-size:13px;color:#aaa;line-height:1.6;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.mat-cost strong{color:var(--yellow)}
+.mat-note{font-size:12px;color:#999;line-height:1.6;margin-top:10px}
+.mat-error{font-size:13px;color:var(--coral);line-height:1.55;margin-top:10px}
+.mat-error[hidden]{display:none}
+.mat-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mat-btn{appearance:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:#111;color:var(--white)}
+.mat-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.mat-btn-primary{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.mat-btn-primary:hover{color:var(--black);filter:brightness(0.94)}
+.mat-btn:disabled{cursor:not-allowed;opacity:0.42}
+.mat-btn:disabled:hover{border-color:var(--border);color:var(--white)}
+.mat-btn-primary:disabled:hover{color:var(--black);border-color:var(--yellow);filter:none}
+.mat-feedback{font-size:12px;line-height:1.5;margin-top:10px;min-height:16px;color:var(--green)}
+.mat-feedback.err{color:var(--coral)}
+.mat-hint{font-size:12px;color:#999;line-height:1.55;margin-top:10px}
+.inp-bad{border-color:var(--coral)!important}
+#printSheet{display:none}
+@media(max-width:640px){.mat-table thead{display:none}.mat-table tbody,.mat-table tr{display:block}.mat-table tbody th{display:block;width:auto;padding:14px 0 0;border-bottom:none}.mat-table tbody td{display:block;padding:2px 0 14px}}
+@page{size:letter portrait;margin:0.6in}
+@media print{
+html,body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45;min-height:0}
+body>*{display:none!important}
+#printSheet{display:block!important;max-width:100%;margin:0;padding:0;background:#fff;color:#111;font-family:system-ui,-apple-system,sans-serif;font-size:11pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet .ps-head{border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:16px}
+#printSheet .ps-brand{font-size:16pt;font-weight:900;letter-spacing:-0.02em;color:#111}
+#printSheet .ps-brand span{background:#FFE500;padding:0 3px;border-radius:3px;color:#111}
+#printSheet .ps-title{font-size:13pt;font-weight:800;margin-top:6px;color:#111}
+#printSheet .ps-date{font-size:9pt;color:#333;margin-top:4px}
+#printSheet .ps-block{font-size:10pt;color:#222;line-height:1.5;margin-bottom:8px}
+#printSheet .ps-block h2,#printSheet h2{font-size:8.5pt;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#111;margin:0 0 6px;padding:0;border:0;page-break-after:avoid;break-after:avoid}
+#printSheet .ps-block ul,#printSheet ul{margin:0;padding-left:18px}
+#printSheet .ps-block li,#printSheet li{margin-bottom:3px;page-break-inside:avoid;break-inside:avoid}
+#printSheet table{width:100%;border-collapse:collapse;font-size:10pt}
+#printSheet thead{display:table-header-group}
+#printSheet tr{page-break-inside:avoid;break-inside:avoid}
+#printSheet thead th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1.5px solid #111;padding:6px 8px;color:#111;font-weight:800}
+#printSheet tbody th{text-align:left;font-weight:700;border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;width:32%;font-size:10pt;color:#111}
+#printSheet tbody td{border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;color:#111}
+#printSheet .ps-qty{display:block;font-weight:800}
+#printSheet .ps-sub{display:block;font-size:9pt;color:#333;margin-top:2px}
+#printSheet .ps-cost{font-size:9pt;font-weight:700;margin-top:8px}
+#printSheet .ps-empty{font-size:11pt;font-weight:700;color:#111}
+#printSheet .ps-foot{font-size:8pt;color:#333;line-height:1.45;border-top:1px solid #999;padding-top:8px;margin-top:10px}
+#printSheet .ps-block:last-child{margin-bottom:0;padding-bottom:0}
+}
 @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.bkd,.bkd.c3,.bkd.c4{grid-template-columns:1fr 1fr}.room-row{grid-template-columns:1fr 1fr auto}.room-row input:first-child{grid-column:1/-1}}
 </style>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
@@ -76,43 +134,48 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Concrete Calculator — Cubic Yards &amp; Bags | DIY9lives"/>
 <meta name="twitter:description" content="Calculate how much concrete you need for a slab, patio, footing, or round pad. Get cubic yards and the number of 40, 50, 60, or 80 lb bags. Free, no login."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Concrete Calculator","url":"https://www.diy9lives.com/concrete-calculator.html","description":"Calculate how much concrete you need for a slab, patio, footing, or round pad. Get cubic yards and the number of 40, 50, 60, or 80 lb bags. Free, no login.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Concrete Calculator","item":"https://www.diy9lives.com/concrete-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<section id="printSheet"></section>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:#0a0a0a;position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Concrete Calculator</span></nav>
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Concrete Calculator</span></nav>
 
 <div class="hero"><div class="ey">Concrete Calculator</div><h1>How much concrete<br>do you need?</h1><p class="sub">Slabs, patios, walkways, footings, and round pads. Get cubic yards and how many bags to buy.</p></div>
 
 <div class="card">
   <div class="ct">&#128295; Shape &amp; size</div>
-  <div class="tabs">
-    <button class="tabbtn active" id="tab-rect" onclick="setShape('rect')">Slab / rectangle</button>
-    <button class="tabbtn" id="tab-round" onclick="setShape('round')">Round pad / footing</button>
+  <div class="tabs" role="group" aria-label="Shape">
+    <button class="tabbtn active" id="tab-rect" aria-pressed="true" onclick="setShape('rect')">Slab / rectangle</button>
+    <button class="tabbtn" id="tab-round" aria-pressed="false" onclick="setShape('round')">Round pad / footing</button>
   </div>
   <div class="grid2 gap" id="rectFields">
-    <div><label>Length (ft)</label><input type="number" id="len" value="10" oninput="calc()"/></div>
-    <div><label>Width (ft)</label><input type="number" id="wid" value="10" oninput="calc()"/></div>
+    <div><label for="len">Length (ft)</label><input type="number" id="len" value="10" aria-describedby="matError" oninput="calc()"/></div>
+    <div><label for="wid">Width (ft)</label><input type="number" id="wid" value="10" aria-describedby="matError" oninput="calc()"/></div>
   </div>
   <div class="gap" id="roundFields" style="display:none">
-    <label>Diameter (ft)</label><input type="number" id="dia" value="4" oninput="calc()"/>
+    <label for="dia">Diameter (ft)</label><input type="number" id="dia" value="4" aria-describedby="matError" oninput="calc()"/>
   </div>
   <div class="grid2">
-    <div><label>Thickness (in)</label><input type="number" id="thick" value="4" step="0.5" oninput="calc()"/></div>
-    <div><label>Extra for spills &amp; uneven ground (%)</label><input type="number" id="extra" value="10" oninput="calc()"/></div>
+    <div><label for="thick">Thickness (in)</label><input type="number" id="thick" value="4" step="0.5" aria-describedby="matError" oninput="calc()"/></div>
+    <div><label for="extra">Extra for spills &amp; uneven ground (%)</label><input type="number" id="extra" value="10" aria-describedby="matError" oninput="calc()"/></div>
   </div>
 </div>
 
@@ -128,6 +191,23 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
   </div>
 </div>
 
+<div class="card" id="matCard">
+  <div class="ct">&#129534; Materials to Buy</div>
+  <table class="mat-table">
+    <caption class="mat-cap">Calculated volume is the size of the pour. Bag counts are purchase quantities, rounded up to whole bags.</caption>
+    <thead><tr><th scope="col">Material</th><th scope="col">Quantity</th></tr></thead>
+    <tbody id="matBody"></tbody>
+  </table>
+  <div class="mat-cost" id="matCost"></div>
+  <p class="mat-note">Bag yields are the published yields of the mix you buy, not a universal constant. Ready-mix suppliers often have a minimum order, a delivery charge, a short-load fee and a delivery window, none of which are included here.</p>
+  <div class="mat-error" id="matError" role="alert" hidden></div>
+  <div class="mat-actions">
+    <button type="button" class="mat-btn mat-btn-primary" id="cPrintBtn" onclick="printMaterials()">Print Materials List</button>
+    <button type="button" class="mat-btn" id="cCopyBtn" onclick="copyMaterials()">Copy Materials List</button>
+  </div>
+  <div class="mat-feedback" id="cCopyMsg" role="status" aria-live="polite"></div>
+  <p class="mat-hint">This list follows the measurements above and updates as you change them.</p>
+</div>
 <div class="tips">
   <div style="font-size:14px;font-weight:800;margin-bottom:14px">Good to know</div>
   <div class="tip"><span class="ti">&#128207;</span><div><strong>Common thicknesses:</strong> 4 inches is typical for walkways, patios, and shed slabs; driveways and heavy loads often call for 5 to 6 inches. Check local code for footings.</div></div>
@@ -137,7 +217,7 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 
 </div>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>From slab dimensions to bags</h2>
-<figure><img src="/img/screens/concrete-calculator.webp" width="1000" height="313" loading="lazy" decoding="async" alt="A 10 x 10 ft slab, 4 inches thick, with 10% extra."><figcaption>A 10 x 10 ft slab, 4 inches thick, with 10% extra. Screenshot captured November 9, 2026 from this page.</figcaption></figure>
+<figure><img src="/img/screens/concrete-calculator.webp" width="1000" height="1970" loading="lazy" decoding="async" alt="Concrete calculator showing 1.36 cubic yards for a 10 x 10 ft slab 4 inches thick with 10% extra."><figcaption>A 10 x 10 ft slab, 4 inches thick, with 10% extra: 1.36 cubic yards. Screenshot captured December 3, 2026 from this page.</figcaption></figure>
 <ol><li>Choose a rectangular slab or a round pad, then enter the length, width and thickness. Thickness is in inches; four inches is a common walkway or shed slab.</li><li>Set the extra percentage for spillage and uneven subgrade. Ten percent is a working default, not a substitute for a proper base.</li><li>Read the cubic yards, cubic feet and bag count. Ready-mix is ordered in cubic yards; bags are sold in 40, 60 or 80 pound sizes.</li><li>Check the bag yield on the product label. The page uses published yield, but over-watering changes both volume and strength.</li></ol></div>
 
 <div class="dy9-card"><h2>How to use this calculator</h2>
@@ -152,8 +232,8 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 
 <div class="dy9-card"><h2>A worked example: a 12 by 16 shed slab</h2>
 <p>At 6 inches thick, the volume is 12 &times; 16 &times; 6 &divide; 12, which is 96 cubic feet. Ten percent extra makes 105.6 cubic feet, and dividing by 27 gives <strong>3.91 cubic yards</strong>.</p>
-<p>In bags, that is 105.6 &divide; 0.60, or 176 bags of 80 pound mix, rounded up to <strong>177</strong>. That is nearly four pallets. Lifting them, mixing them, and moving them into the form before the first batch starts to set is a full day with help, and the truck becomes the obvious answer at this size.</p>
-<p>Now the deck posts. Six holes, 8 inches across and 3 feet deep: the radius is 4 inches, or 0.333 feet, so each hole is 3.14 &times; 0.333 &times; 0.333 &times; 3, about 1.05 cubic feet. Six holes is 6.28 cubic feet, or 0.23 cubic yards, which is <strong>11 bags</strong>. The slab and the posts together come to 188 bags, and that combination is exactly how a project that looked like a bag job turns into a truck order plus a few bags on the side.</p></div>
+<p>In bags, that is 105.6 &divide; 0.60, or exactly <strong>176</strong> bags of 80 pound mix, with nothing left to round up. That is nearly four pallets. Lifting them, mixing them, and moving them into the form before the first batch starts to set is a full day with help, and the truck becomes the obvious answer at this size.</p>
+<p>Now the deck posts. Six holes, 8 inches across and 3 feet deep: the radius is 4 inches, or 0.333 feet, so each hole is 3.14 &times; 0.333 &times; 0.333 &times; 3, about 1.05 cubic feet. Six holes is 6.28 cubic feet, or 0.23 cubic yards, which is <strong>11 bags</strong>. The slab and the posts together come to 187 bags, and that combination is exactly how a project that looked like a bag job turns into a truck order plus a few bags on the side.</p></div>
 
 <div class="dy9-card"><h2>What your results mean</h2>
 <p>Cubic yards are what a ready-mix dispatcher wants to hear. Bags are what you can carry. The conversion is the whole argument: one cubic yard holds about 45 bags of 80 pound mix, so the two numbers describe the same pour in different units.</p>
@@ -182,33 +262,235 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/home-project-quantities.html">Home project quantities</a></li><li><a href="/mulch-soil-gravel-calculator.html">Mulch, Soil &amp; Gravel Calculator</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/concrete-bags-for-a-slab.html">How many bags for a slab</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 var shape='rect';
-function num(id){ return parseFloat(document.getElementById(id).value)||0; }
+var BAGS=[{lb:40,cf:0.30,id:'b40'},{lb:50,cf:0.375,id:'b50'},{lb:60,cf:0.45,id:'b60'},{lb:80,cf:0.60,id:'b80'}];
+var lastCalc=null;
+
+function readNum(id){
+  var el=document.getElementById(id);
+  if(!el){return NaN;}
+  var raw=String(el.value).trim();
+  if(raw===''){return NaN;}
+  var v=parseFloat(raw);
+  return isFinite(v)?v:NaN;
+}
+function round1(n){return Math.round(n*10)/10;}
+function fy(n){return n.toFixed(3).replace(/0$/,'');}
+function todayLabel(){return new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function shapeName(){return shape==='rect'?'Slab / rectangle':'Round pad / footing';}
+function mark(id,bad){var el=document.getElementById(id);if(el){el.classList.toggle('inp-bad',!!bad);if(bad){el.setAttribute('aria-invalid','true');}else{el.removeAttribute('aria-invalid');}}}
+
 function setShape(s){
+  if(s!=='rect'&&s!=='round'){return;}
   shape=s;
   document.getElementById('tab-rect').classList.toggle('active',s==='rect');
+  document.getElementById('tab-rect').setAttribute('aria-pressed',s==='rect'?'true':'false');
   document.getElementById('tab-round').classList.toggle('active',s==='round');
+  document.getElementById('tab-round').setAttribute('aria-pressed',s==='round'?'true':'false');
   document.getElementById('rectFields').style.display = s==='rect' ? 'grid' : 'none';
   document.getElementById('roundFields').style.display = s==='round' ? 'block' : 'none';
   calc();
 }
+
+function materialsText(){
+  var c=lastCalc;
+  if(!c){return '';}
+  var t='DIY9LIVES — Concrete Calculator: Materials List\n';
+  t+='Generated '+todayLabel()+'\n\n';
+  t+='Shape: '+c.shapeName+'\n';
+  t+='Measurements: '+c.measureLine+'\n';
+  t+='Units: feet for length, width and diameter; inches for thickness\n';
+  t+='Extra for spills & uneven ground: '+c.extra+'%\n\n';
+  t+='CALCULATED CONCRETE VOLUME\n';
+  t+='Before extra: '+c.cf.toFixed(1)+' cu ft\n';
+  t+='Including '+c.extra+'% extra: '+c.total.toFixed(1)+' cu ft\n';
+  t+='Equivalent: '+c.cy.toFixed(2)+' cu yd (1 cu yd = 27 cu ft)\n\n';
+  t+='PURCHASE QUANTITIES — BAGGED CONCRETE (rounded up to whole bags)\n';
+  c.bags.forEach(function(b){
+    t+=b.lb+' lb bags at '+fy(b.cf)+' cu ft each: '+b.need.toFixed(1)+' bags needed, buy '+b.buy+' bag'+(b.buy===1?'':'s')+' ('+b.bought.toFixed(1)+' cu ft, about '+b.spare.toFixed(2)+' cu ft spare)\n';
+  });
+  t+='READY-MIX\n';
+  t+=c.cy.toFixed(2)+' cu yd calculated. This calculator does not round up to a supplier increment. Minimum order, delivery charge, short-load fee and scheduling are not included.\n\n';
+  t+='COST\nNo cost estimate. This calculator has no price inputs.\n\n';
+  t+='ASSUMPTIONS AND EXCLUSIONS\n';
+  t+='- Bag yields are the manufacturer published figures this page already uses: 0.30 cu ft (40 lb), 0.375 (50 lb), 0.45 (60 lb), 0.60 (80 lb). Yields vary by product; check the bag you buy.\n';
+  t+='- The extra percentage is the value you entered. It covers spills and uneven ground, not a substitute for a proper base.\n';
+  t+='- Only the concrete volume is estimated. Gravel base, rebar or mesh, forms, grading, compaction, reinforcement, site conditions, pump fees and labor are not included.\n';
+  t+='- Bag counts round up to whole bags; the spare figure is what is left of those bags.\n';
+  return t;
+}
+
+function renderPrint(c){
+  if(!c){return;}
+  var ps='';
+  ps+='<div class="ps-head"><div class="ps-brand">DIY<span>9</span>lives</div><div class="ps-title">Concrete Calculator — Materials List</div><div class="ps-date">Generated '+todayLabel()+'</div></div>';
+  ps+='<div class="ps-block"><h2>Project and settings</h2><ul>';
+  ps+='<li>Shape: '+c.shapeName+'</li>';
+  ps+='<li>Measurements: '+c.measureLine+'</li>';
+  ps+='<li>Units: feet for length, width and diameter; inches for thickness</li>';
+  ps+='<li>Extra for spills &amp; uneven ground: '+c.extra+'%</li>';
+  ps+='</ul></div>';
+  ps+='<div class="ps-block"><h2>Calculated volume</h2><ul>';
+  ps+='<li>Before extra: '+c.cf.toFixed(1)+' cu ft</li>';
+  ps+='<li>Including '+c.extra+'% extra: <strong>'+c.total.toFixed(1)+' cu ft</strong></li>';
+  ps+='<li>Equivalent: <strong>'+c.cy.toFixed(2)+' cu yd</strong> (27 cu ft per cubic yard)</li>';
+  ps+='</ul></div>';
+  ps+='<div class="ps-block"><h2>Purchase quantities</h2><table><thead><tr><th>Bag size</th><th>Needed</th><th>Buy</th><th>Spare</th></tr></thead><tbody>';
+  c.bags.forEach(function(b){
+    ps+='<tr><th scope="row">'+b.lb+' lb</th><td>'+b.need.toFixed(1)+' bags</td><td><span class="ps-qty">'+b.buy+' bag'+(b.buy===1?'':'s')+'</span><span class="ps-sub">at '+fy(b.cf)+' cu ft each</span></td><td>'+b.spare.toFixed(2)+' cu ft</td></tr>';
+  });
+  ps+='</tbody></table><div class="ps-cost">Ready-mix: '+c.cy.toFixed(2)+' cu yd calculated. Not rounded to a supplier increment; minimum order, delivery, short-load and scheduling fees are not included.</div></div>';
+  ps+='<div class="ps-block"><h2>Assumptions and exclusions</h2><ul>';
+  ps+='<li>Bag yields are the manufacturer published figures used by this page: 0.30 / 0.375 / 0.45 / 0.60 cu ft for the 40 / 50 / 60 / 80 lb bags. Confirm the yield on the bag you buy.</li>';
+  ps+='<li>Bag counts round up to whole bags; the spare column is what is left of those bags.</li>';
+  ps+='<li>Only concrete volume is estimated. Gravel base, rebar or mesh, forms, grading, compaction, reinforcement, site conditions, pump fees and labor are not included.</li>';
+  ps+='<li>No cost estimate: this calculator has no price inputs.</li>';
+  ps+='</ul><div class="ps-foot">Estimates only. DIY9LIVES is not a supplier and does not arrange delivery.</div></div>';
+  document.getElementById('printSheet').innerHTML=ps;
+}
+
+function showInvalid(errors){
+  lastCalc=null;
+  document.getElementById('cyVal').textContent='—';
+  document.getElementById('cySub').textContent='Enter valid measurements to calculate';
+  BAGS.forEach(function(b){document.getElementById(b.id).textContent='—';});
+  document.getElementById('matBody').innerHTML='<tr><td colspan="2"><span class="mat-qty">No materials list yet</span><span class="mat-sub">Fix the inputs above to see what to buy.</span></td></tr>';
+  document.getElementById('matCost').textContent='';
+  var errEl=document.getElementById('matError');
+  errEl.hidden=false;
+  var errText=errors.join(' ');
+  if(errEl.textContent!==errText){errEl.textContent=errText;}
+  document.getElementById('cPrintBtn').disabled=true;
+  document.getElementById('cCopyBtn').disabled=true;
+  var msg=document.getElementById('cCopyMsg');
+  msg.className='mat-feedback';
+  msg.textContent='';
+  document.getElementById('printSheet').innerHTML='<div class="ps-head"><div class="ps-brand">DIY<span>9</span>lives</div><div class="ps-title">Concrete Calculator — Materials List</div><div class="ps-date">Generated '+todayLabel()+'</div></div><div class="ps-empty">No materials list yet. Enter valid dimensions in the calculator, then print.</div>';
+}
+
 function calc(){
-  var thick=num('thick');
-  var extra=num('extra');
-  var cf;
-  if(shape==='rect'){ cf=num('len')*num('wid')*(thick/12); }
-  else { var r=num('dia')/2; cf=Math.PI*r*r*(thick/12); }
-  var total=cf*(1+extra/100);
-  var cy=total/27;
+  var errors=[];
+  var bad=[];
+  var lenV,widV,diaV;
+  var thickV=readNum('thick');
+  var extraV=readNum('extra');
+
+  if(shape==='rect'){
+    lenV=readNum('len');
+    widV=readNum('wid');
+    if(!(lenV>0)){errors.push('Length must be greater than 0 feet.');bad.push('len');}
+    if(!(widV>0)){errors.push('Width must be greater than 0 feet.');bad.push('wid');}
+  } else if(shape==='round'){
+    diaV=readNum('dia');
+    if(!(diaV>0)){errors.push('Diameter must be greater than 0 feet.');bad.push('dia');}
+  } else {
+    errors.push('Choose a shape: slab / rectangle or round pad.');
+  }
+  if(!(thickV>0)){errors.push('Thickness must be greater than 0 inches.');bad.push('thick');}
+  if(isNaN(extraV)){errors.push('Enter an extra percentage of 0 or more, or 0 for none.');bad.push('extra');}
+  else if(extraV<0){errors.push('The extra percentage cannot be negative.');bad.push('extra');}
+
+  ['len','wid','dia','thick','extra'].forEach(function(id){mark(id,bad.indexOf(id)>-1);});
+
+  if(errors.length){showInvalid(errors);return;}
+
+  var cf = shape==='rect' ? lenV*widV*(thickV/12) : Math.PI*(diaV/2)*(diaV/2)*(thickV/12);
+  var total = cf*(1+extraV/100);
+  if(!(total>0)){showInvalid(['Those measurements produce no concrete volume. Check the values.']);return;}
+  var cy = total/27;
+
   document.getElementById('cyVal').textContent=cy.toFixed(2);
-  document.getElementById('cySub').textContent=total.toFixed(1)+' cubic feet including '+extra+'% extra';
-  var sizes=[['b40',0.30],['b50',0.375],['b60',0.45],['b80',0.60]];
-  for(var i=0;i<sizes.length;i++){
-    document.getElementById(sizes[i][0]).textContent = total>0 ? Math.ceil(total/sizes[i][1]-1e-9) : 0;
+  document.getElementById('cySub').textContent=total.toFixed(1)+' cubic feet including '+extraV+'% extra';
+
+  var bags=BAGS.map(function(b){
+    var buy=Math.ceil(total/b.cf-1e-9);
+    var bought=buy*b.cf;
+    var spare=bought-total;
+    if(spare<0&&spare>-0.005){spare=0;} /* float noise only; a real shortfall stays negative */
+    return {lb:b.lb,cf:b.cf,id:b.id,need:total/b.cf,buy:buy,bought:bought,spare:spare};
+  });
+  bags.forEach(function(b){document.getElementById(b.id).textContent=b.buy;});
+
+  var rows='';
+  rows+='<tr><th scope="row">Calculated volume</th><td><span class="mat-qty">'+total.toFixed(1)+' cu ft</span><span class="mat-sub">'+cy.toFixed(2)+' cu yd · before the '+extraV+'% extra: '+cf.toFixed(1)+' cu ft</span></td></tr>';
+  bags.forEach(function(b){
+    rows+='<tr><th scope="row">Buy '+b.lb+' lb bags</th><td><span class="mat-qty">'+b.buy+' bag'+(b.buy===1?'':'s')+'</span><span class="mat-sub">'+b.need.toFixed(1)+' bags needed at '+fy(b.cf)+' cu ft each · '+b.buy+' bags = '+b.bought.toFixed(1)+' cu ft, about '+b.spare.toFixed(2)+' cu ft spare</span></td></tr>';
+  });
+  rows+='<tr><th scope="row">Ready-mix</th><td><span class="mat-qty">'+cy.toFixed(2)+' cu yd calculated</span><span class="mat-sub">Not rounded up to a supplier increment. Minimum order, delivery charge, short-load fee and scheduling not included.</span></td></tr>';
+  document.getElementById('matBody').innerHTML=rows;
+
+  document.getElementById('matCost').innerHTML='<strong>No cost estimate.</strong> This calculator has no price inputs, so it cannot price bags or ready-mix.';
+
+  document.getElementById('matError').hidden=true;
+  document.getElementById('matError').textContent='';
+  document.getElementById('cPrintBtn').disabled=false;
+  document.getElementById('cCopyBtn').disabled=false;
+  var msg=document.getElementById('cCopyMsg');
+  msg.className='mat-feedback';
+  msg.textContent='';
+
+  var measureLine = shape==='rect' ? lenV+' × '+widV+' ft, '+thickV+' in thick' : 'diameter '+diaV+' ft, '+thickV+' in thick';
+  lastCalc={shapeName:shapeName(),measureLine:measureLine,extra:extraV,cf:cf,total:total,cy:cy,bags:bags};
+  renderPrint(lastCalc);
+}
+
+function legacyCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;
+  ta.setAttribute('readonly','');
+  ta.style.position='fixed';
+  ta.style.top='0';
+  ta.style.left='-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok=false;
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyMaterials(){
+  var msg=document.getElementById('cCopyMsg');
+  if(!lastCalc){
+    msg.className='mat-feedback err';
+    msg.textContent='Nothing to copy yet — fix the measurements above first.';
+    return;
+  }
+  var text=materialsText();
+  var reported=false;
+  function succeed(){reported=true;msg.className='mat-feedback';msg.textContent='Materials list copied to the clipboard.';}
+  function failed(){
+    if(reported){return;}
+    reported=true;
+    msg.className='mat-feedback err';
+    msg.textContent='Could not copy automatically. Select the materials list and copy it by hand.';
+  }
+  function legacy(){
+    if(reported){return;}
+    if(legacyCopy(text)){succeed();}else{failed();}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    var timer=setTimeout(legacy,2500);
+    navigator.clipboard.writeText(text).then(function(){clearTimeout(timer);succeed();},function(){clearTimeout(timer);legacy();});
+  } else {
+    legacy();
   }
 }
+
+function printMaterials(){
+  var msg=document.getElementById('cCopyMsg');
+  if(!lastCalc){
+    msg.className='mat-feedback err';
+    msg.textContent='Nothing to print yet — fix the measurements above first.';
+    return;
+  }
+  renderPrint(lastCalc);
+  window.print();
+}
+
 calc();
 </script>
 

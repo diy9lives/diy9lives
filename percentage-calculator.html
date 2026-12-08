@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0D6KZ606DX");</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -27,7 +27,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.rs{font-size:13px;color:#666;margin-top:6px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:6px}
 .bkd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bkl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -48,6 +48,8 @@ input:focus,select:focus{border-color:var(--yellow)}
 .green{color:var(--green)}.red{color:var(--coral)}.yellow{color:var(--yellow)}
 .big-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.grid2,.grid3,.bkd,.big-grid{grid-template-columns:1fr}}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}.dy9-info .viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
@@ -63,54 +65,59 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Percentage Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate percentages instantly. What is X% of Y? What percentage is X of Y? Increase/decrease percentages."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Percentage Calculator","url":"https://www.diy9lives.com/percentage-calculator.html","description":"Calculate percentages instantly. What is X% of Y? What percentage is X of Y? Increase/decrease percentages.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Percentage Calculator","item":"https://www.diy9lives.com/percentage-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero"><div class="ey">Percentage Calculator</div><h1>Percentage math,<br>solved instantly.</h1><p class="sub">The three most common percentage problems, all solved instantly with no algebra required.</p></div>
 
 <div class="big-grid">
   <div class="card">
     <div class="ct">&#128221; What is X% of Y?</div>
-    <div class="field" style="margin-bottom:10px"><label>Percentage (%)</label><input type="number" id="p1a" value="15" oninput="calc1()"/></div>
-    <div class="field" style="margin-bottom:10px"><label>Of number</label><input type="number" id="p1b" value="200" oninput="calc1()"/></div>
+    <div class="field" style="margin-bottom:10px"><label for="p1a">Percentage (%)</label><input type="number" id="p1a" value="15" oninput="calc1()"/></div>
+    <div class="field" style="margin-bottom:10px"><label for="p1b">Of number</label><input type="number" id="p1b" value="200" oninput="calc1()"/></div>
     <div id="res1" style="background:#111;border-radius:10px;padding:14px;text-align:center;font-size:22px;font-weight:900;color:#FFE500;margin-top:4px">30</div>
-    <div id="res1b" style="font-size:12px;color:#555;text-align:center;margin-top:6px">15% of 200 = 30</div>
+    <div id="res1b" style="font-size:12px;color:#9a9a9a;text-align:center;margin-top:6px">15% of 200 = 30</div>
   </div>
   <div class="card">
     <div class="ct">&#128202; X is what % of Y?</div>
-    <div class="field" style="margin-bottom:10px"><label>Value (X)</label><input type="number" id="p2a" value="30" oninput="calc2()"/></div>
-    <div class="field" style="margin-bottom:10px"><label>Total (Y)</label><input type="number" id="p2b" value="200" oninput="calc2()"/></div>
-    <div id="res2" style="background:#111;border-radius:10px;padding:14px;text-align:center;font-size:22px;font-weight:900;color:#FFE500;margin-top:4px">15%</div>
-    <div id="res2b" style="font-size:12px;color:#555;text-align:center;margin-top:6px">30 is 15% of 200</div>
+    <div class="field" style="margin-bottom:10px"><label for="p2a">Value (X)</label><input type="number" id="p2a" value="30" oninput="calc2()"/></div>
+    <div class="field" style="margin-bottom:10px"><label for="p2b">Total (Y)</label><input type="number" id="p2b" value="200" oninput="calc2()"/></div>
+    <div id="res2" role="status" aria-live="polite" style="background:#111;border-radius:10px;padding:14px;text-align:center;font-size:22px;font-weight:900;color:#FFE500;margin-top:4px">15%</div>
+    <div id="res2b" style="font-size:12px;color:#9a9a9a;text-align:center;margin-top:6px">30 is 15% of 200</div>
   </div>
   <div class="card">
     <div class="ct">&#128200; Percentage change</div>
-    <div class="field" style="margin-bottom:10px"><label>Original value</label><input type="number" id="p3a" value="80" oninput="calc3()"/></div>
-    <div class="field" style="margin-bottom:10px"><label>New value</label><input type="number" id="p3b" value="100" oninput="calc3()"/></div>
-    <div id="res3" style="background:#111;border-radius:10px;padding:14px;text-align:center;font-size:22px;font-weight:900;color:#22c55e;margin-top:4px">+25%</div>
-    <div id="res3b" style="font-size:12px;color:#555;text-align:center;margin-top:6px">80 to 100 = +25% increase</div>
+    <div class="field" style="margin-bottom:10px"><label for="p3a">Original value</label><input type="number" id="p3a" value="80" oninput="calc3()"/></div>
+    <div class="field" style="margin-bottom:10px"><label for="p3b">New value</label><input type="number" id="p3b" value="100" oninput="calc3()"/></div>
+    <div id="res3" role="status" aria-live="polite" style="background:#111;border-radius:10px;padding:14px;text-align:center;font-size:22px;font-weight:900;color:#22c55e;margin-top:4px">+25%</div>
+    <div id="res3b" style="font-size:12px;color:#9a9a9a;text-align:center;margin-top:6px">80 to 100 = +25% increase</div>
   </div>
   <div class="card">
     <div class="ct">&#127917; Add or remove %</div>
-    <div class="field" style="margin-bottom:10px"><label>Starting number</label><input type="number" id="p4a" value="100" oninput="calc4()"/></div>
-    <div class="field" style="margin-bottom:10px"><label>Percentage to add/remove</label><input type="number" id="p4b" value="20" oninput="calc4()"/></div>
+    <div class="field" style="margin-bottom:10px"><label for="p4a">Starting number</label><input type="number" id="p4a" value="100" oninput="calc4()"/></div>
+    <div class="field" style="margin-bottom:10px"><label for="p4b">Percentage to add/remove</label><input type="number" id="p4b" value="20" oninput="calc4()"/></div>
     <div id="res4" style="background:#111;border-radius:10px;padding:10px;text-align:center;margin-top:4px">
-      <span style="font-size:13px;color:#666">Add: </span><span style="font-size:20px;font-weight:900;color:#22c55e" id="res4add">120</span>
-      <span style="font-size:13px;color:#666;margin-left:14px">Remove: </span><span style="font-size:20px;font-weight:900;color:#FF4D4D" id="res4sub">80</span>
+      <span style="font-size:13px;color:#9a9a9a">Add: </span><span style="font-size:20px;font-weight:900;color:#22c55e" id="res4add">120</span>
+      <span style="font-size:13px;color:#9a9a9a;margin-left:14px">Remove: </span><span style="font-size:20px;font-weight:900;color:#FF4D4D" id="res4sub">80</span>
     </div>
   </div>
 </div>
@@ -122,9 +129,9 @@ input:focus,select:focus{border-color:var(--yellow)}
 </div>
 <script>
 function calc1(){var a=parseFloat(document.getElementById("p1a").value)||0,b=parseFloat(document.getElementById("p1b").value)||0,r=a*b/100;document.getElementById("res1").textContent=r%1===0?r:r.toFixed(2);document.getElementById("res1b").textContent=a+"% of "+b+" = "+(r%1===0?r:r.toFixed(2));}
-function calc2(){var a=parseFloat(document.getElementById("p2a").value)||0,b=parseFloat(document.getElementById("p2b").value)||1,r=(a/b*100);document.getElementById("res2").textContent=r.toFixed(2)+"%";document.getElementById("res2b").textContent=a+" is "+r.toFixed(2)+"% of "+b;}
-function calc3(){var a=parseFloat(document.getElementById("p3a").value)||1,b=parseFloat(document.getElementById("p3b").value)||0,r=(b-a)/a*100;var el=document.getElementById("res3");el.textContent=(r>=0?"+":"")+r.toFixed(2)+"%";el.style.color=r>=0?"#22c55e":"#FF4D4D";document.getElementById("res3b").textContent=a+" to "+b+" = "+(r>=0?"increase":"decrease")+" of "+Math.abs(r).toFixed(2)+"%";}
-function calc4(){var a=parseFloat(document.getElementById("p4a").value)||0,b=parseFloat(document.getElementById("p4b").value)||0;document.getElementById("res4add").textContent=(a+a*b/100).toFixed(2);document.getElementById("res4sub").textContent=Math.max(0,a-a*b/100).toFixed(2);}
+function calc2(){var a=parseFloat(document.getElementById("p2a").value)||0,b=parseFloat(document.getElementById("p2b").value);if(!isFinite(b)||b===0){document.getElementById("res2").textContent="—";document.getElementById("res2b").textContent="Enter a total other than zero to divide by.";return;}var r=(a/b*100);document.getElementById("res2").textContent=r.toFixed(2)+"%";document.getElementById("res2b").textContent=a+" is "+r.toFixed(2)+"% of "+b;}
+function calc3(){var a=parseFloat(document.getElementById("p3a").value),b=parseFloat(document.getElementById("p3b").value)||0;if(!isFinite(a)||a===0){var el=document.getElementById("res3");el.textContent="—";el.style.color="#9a9a9a";document.getElementById("res3b").textContent="Enter a non-zero original value.";return;}var r=(b-a)/a*100;var el=document.getElementById("res3");el.textContent=(r>=0?"+":"")+r.toFixed(2)+"%";el.style.color=r>=0?"#22c55e":"#FF4D4D";document.getElementById("res3b").textContent=a+" to "+b+" = "+(r>=0?"increase":"decrease")+" of "+Math.abs(r).toFixed(2)+"%";}
+function calc4(){var a=parseFloat(document.getElementById("p4a").value)||0,b=parseFloat(document.getElementById("p4b").value)||0;document.getElementById("res4add").textContent=(a+a*b/100).toFixed(2);document.getElementById("res4sub").textContent=(a-a*b/100).toFixed(2);}
 calc1();calc2();calc3();calc4();
 </script>
 
@@ -149,6 +156,30 @@ calc1();calc2();calc3();calc4();
 </table>
 <p>Now the trap in one line: 100 up 20% is 120, and 120 down 20% is 96. You are four short of where you started, because the second 20% was taken from a bigger base. A pay cut of 20% followed by a raise of 20% leaves you worse off, and no amount of repeating the sequence gets you back.</p></div>
 
+<figure class="viz-fig">
+<svg viewBox="0 0 280 234" role="img" aria-labelledby="pct-figure-title pct-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="pct-figure-title">Part, rate and base, plus percent change and percentage points</title>
+<desc id="pct-figure-desc">18% of 240 is 43.2, because the part is the base times the rate. A change from 80 to 100 is a 25% increase because the 20-point rise is measured against the starting 80. A move from 10% to 12% is 2 percentage points but a 20% rise in the rate itself.</desc>
+<text x="8" y="18" font-size="16" font-weight="700" fill="#FAFAFA">Part = base &#215; rate</text>
+<text x="8" y="36" font-size="14" fill="#9a9a9a">18% of 240 is 43.2</text>
+<text x="31.75" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#FAFAFA">18%</text>
+<rect x="8" y="58" width="264" height="24" rx="3" fill="#2f2f2f"/>
+<rect x="8" y="58" width="47.5" height="24" rx="3" fill="#FFE500"/>
+<text x="31.75" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0a">43.2</text>
+<text x="272" y="100" text-anchor="end" font-size="14" fill="#9a9a9a">base 240</text>
+<text x="8" y="124" font-size="14" font-weight="700" fill="#FAFAFA">Change: (new &#8722; old) &#247; old</text>
+<text x="8" y="142" font-size="14" fill="#9a9a9a">80 &#8594; 100 = +25%</text>
+<rect x="8" y="150" width="160" height="18" rx="3" fill="#3b82f6"/>
+<text x="174" y="164" font-size="14" font-weight="700" fill="#FAFAFA">80</text>
+<rect x="8" y="174" width="200" height="18" rx="3" fill="#FFE500"/>
+<rect x="168" y="174" width="40" height="18" rx="3" fill="#FF4D4D"/>
+<text x="216" y="188" font-size="14" font-weight="700" fill="#FAFAFA">100</text>
+<text x="8" y="212" font-size="14" fill="#9a9a9a">Points: 10% &#8594; 12% is +2 points,</text>
+<text x="8" y="228" font-size="14" fill="#9a9a9a">a 20% rise in the rate itself.</text>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">The part is the base times the rate: 240 &#215; 0.18 = 43.2, so 18% of 240 is 43.2. But a rise from 80 to 100 is +25%, because the 20-point increase is divided by the starting 80 rather than by the new 100. A move from 10% to 12% is 2 percentage points and a 20% rise in the rate at the same time.</figcaption>
+</figure>
+
 <div class="dy9-card"><h2>Percent change versus percent of</h2>
 <p>Percentage change is always measured against the starting value, which is why a move from 80 to 100 is a 25% increase and a move from 100 to 80 is a 20% decrease. Same 20 points, two different percentages, both correct. When a figure "rose 5%" and the next report says it "fell 5%", the level is now lower than it was two reports ago.</p>
 <p>Percentage points are not percentages. A fee going from 10% to 12% has risen by 2 percentage points and by 20% of itself. Lenders and news reports mix the two constantly, and the difference between them is usually the whole story.</p>
@@ -162,8 +193,9 @@ calc1();calc2();calc3();calc4();
 <h3>How do I work out the original price after a discount?</h3><p>Divide by one minus the discount. A price of $72 after 20% off means the original was 72 &divide; 0.8, which is $90.</p></div>
 <div class="dy9-card"><h2>The arithmetic, in one place</h2><p>Percent change is ordinary arithmetic. There is no agency that defines it differently.</p><ul><li><a href="https://www.nist.gov/pml/owm/metric-si/unit-conversion" target="_blank" rel="noopener">NIST, unit conversion</a>. The same idea of multiplying by a factor of one. A percent is a factor too: 15% of a price is the price times 0.15.</li></ul>
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
-<div class="dy9-card"><h2>Related: discount, tip, unit price</h2><ul class="dy9-rel"><li><a href="/discount-calculator.html">Discount Calculator</a></li><li><a href="/tip-calculator.html">Tip Calculator</a></li><li><a href="/unit-price-comparator.html">Unit Price Comparator</a></li></ul></div>
+<div class="dy9-card"><h2>Related: discount, tip, unit price</h2><ul class="dy9-rel"><li><a href="/discount-calculator.html">Discount Calculator</a></li><li><a href="/tip-calculator.html">Tip Calculator</a></li><li><a href="/unit-price-comparator.html">Unit Price Comparator</a></li><li><a href="/guides/unit-price-math.html">Unit price math</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

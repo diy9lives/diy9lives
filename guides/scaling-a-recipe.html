@@ -11,7 +11,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#666;--border:#222}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#9a9a9a;--border:#222}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -38,25 +38,33 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <meta property="og:description" content="Why doubling a cake recipe is not doubling the tin, how pan area changes the maths, and which ingredients genuinely do not scale linearly."/>
 <meta property="og:url" content="https://www.diy9lives.com/guides/scaling-a-recipe.html"/>
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Scaling a recipe: pans, batches and oven temperature"/>
 <meta name="twitter:description" content="Why doubling a cake recipe is not doubling the tin, how pan area changes the maths, and which ingredients genuinely do not scale linearly."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Scaling a recipe: pans, batches and oven temperature", "url": "https://www.diy9lives.com/guides/scaling-a-recipe.html", "mainEntityOfPage": "https://www.diy9lives.com/guides/scaling-a-recipe.html", "author": {"@type": "Person", "name": "David Liu", "jobTitle": "Founder, DIY9lives", "url": "https://www.diy9lives.com/about.html"}, "publisher": {"@type": "Organization", "name": "DIY9lives", "url": "https://www.diy9lives.com/"}, "dateModified": "2026-11-02"}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Scaling a recipe: pans, batches and oven temperature", "url": "https://www.diy9lives.com/guides/scaling-a-recipe.html", "mainEntityOfPage": "https://www.diy9lives.com/guides/scaling-a-recipe.html", "author": {"@type": "Person", "name": "David Liu", "jobTitle": "Founder, DIY9lives", "url": "https://www.diy9lives.com/about.html"}, "publisher": {"@type": "Organization", "name": "DIY9lives", "url": "https://www.diy9lives.com/"}, "dateModified": "2026-12-07"}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero"><div class="ey">Guide</div><h1>Scaling a recipe<br>without wrecking it</h1><p class="sub">Ingredients multiply. Pans, time and salt do not.</p></div>
 <div class="card prose">
-<p style="font-size:13px;color:#888;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #222">By <strong style="color:#fff">David Liu</strong>, founder of DIY9lives. Last reviewed November 9, 2026.</p>
+<p style="font-size:13px;color:#888;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #222">By <strong style="color:#fff">David Liu</strong>, founder of DIY9lives. Last reviewed December 3, 2026.</p>
 <p>Multiplying the ingredient list is the easy part, and it is the part the <a href="/recipe-scaler.html">recipe scaler</a> does in a second. The part that goes wrong is everything else: the pan you own, the depth of the batter in it, and the handful of ingredients whose correct amount is not proportional. This guide covers both halves.</p>
 
 <h2>Linear scaling, and where it stops</h2>
@@ -69,11 +77,12 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <p>This is the arithmetic that matters most. A recipe is written for a pan of a given area and depth, and the same batter in a smaller pan is deeper and takes longer. Compare areas, not diameters.</p>
 <table><tr><th>Pan</th><th>Area</th><th>Relative to an 8 in round</th></tr>
 <tr><td>8 in round</td><td>50.3 sq in</td><td>1.00</td></tr>
+<tr><td>8 by 8 in square</td><td>64 sq in</td><td>1.27</td></tr>
 <tr><td>9 in round</td><td>63.6 sq in</td><td>1.27</td></tr>
 <tr><td>9 by 13 in</td><td>117 sq in</td><td>2.33</td></tr>
 <tr><td>Two 8 in rounds</td><td>100.5 sq in</td><td>2.00</td></tr></table>
 <p>Two 8 inch rounds hold exactly twice the batter of one, which is why doubling a layer cake is safe. Moving the same recipe from an 8 inch round to a 9 inch round needs 27% more batter for the same depth &mdash; not 12.5%, which is what the diameter difference suggests. This is the single most common scaling error in home baking.</p>
-<p>A 9 by 13 pan is 2.33 times the area of an 8 inch round, so a recipe written for the round will be about 43% too shallow in the rectangular pan unless you scale it up.</p>
+<p>A 9 by 13 pan is 117 sq in. Set against the 64 sq in of an 8 by 8 square pan, a recipe written for the square will fill the rectangle to 64 &divide; 117, or about 54.7% of its original depth &mdash; roughly 45.3% shallower, so it bakes faster and needs checking early. Against an 8 inch round the change is bigger again, because that pan is only 50.3 sq in.</p>
 
 <h2>Depth decides the time</h2>
 <p>Heat reaches the centre through the batter, so a deeper batter needs longer and a shallower one needs less. Two practical rules:</p>
@@ -109,9 +118,17 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <p>A scale costs less than a good pan and removes the variable entirely. Weigh the bowl, tare, add. For liquids, a millilitre is a gram for water and milk, and close enough for oil and stock; honey is denser, which is why the <a href="/cooking-measurement-converter.html">measurement converter</a> treats each ingredient separately.</p>
 <p>If you scale a recipe often, write the weights on the page once. That single act turns a book of approximations into a set of formulas you can double reliably.</p>
 
-<p style="font-size:12px;color:#888;margin-top:18px;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Estimates only. Not tax, legal, financial, or professional advice. See the <a href="/terms.html">terms</a>.</p>
+</div>
+<div class="dy9-card"><h2>Sources &amp; references</h2>
+<p>The pan areas below are geometry, and they match published baking charts. The oven-temperature note is a working rule rather than a standard.</p>
+<ul>
+<li><a href="https://www.kingarthurbaking.com/blog/2019/04/23/the-essential-alternative-baking-pan-sizes" target="_blank" rel="noopener">King Arthur Baking, "The essential alternative baking pan sizes"</a>. Pan area by shape: an 8-inch square and a 9-inch round are both about 64 square inches, and a 9 by 13 pan is 117.</li>
+<li><a href="https://www.kingarthurbaking.com/blog/2025/08/18/baking-pan-size" target="_blank" rel="noopener">King Arthur Baking, "Why the size of your baking pan matters so much"</a>. A 9-inch round pan has 26.6% more volume than an 8-inch round, although the diameter is only 12.5% larger, which is the error this guide warns about and where its rounded 27% comes from.</li>
+</ul>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 7, 2026.</strong> Estimates only. Not tax, legal, financial, or professional advice. See the <a href="/terms.html">terms</a>.</p>
 </div>
 </div>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

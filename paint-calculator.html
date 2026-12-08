@@ -11,9 +11,10 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
-nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border);background:var(--black);position:sticky;top:0;z-index:50}
+nav[aria-label="Breadcrumb"]{display:block;position:static;top:auto;z-index:auto;padding:0;background:none;border:0}
 .logo{font-size:20px;font-weight:900;color:var(--white);text-decoration:none}.logo span{color:var(--yellow)}
 .back{color:var(--muted);text-decoration:none;font-size:13px}.back:hover{color:var(--white)}
 .page{max-width:960px;margin:0 auto;padding:48px 24px}
@@ -24,7 +25,7 @@ h1{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.03em;line-he
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px}
 .res-l{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .res-v{font-size:52px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.res-s{font-size:13px;color:#666;margin-top:6px}
+.res-s{font-size:13px;color:#999;margin-top:6px}
 .breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bk-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -35,23 +36,77 @@ h1{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.03em;line-he
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .field{margin-bottom:0}
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
-input,select{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
+input,select{display:block;width:100%;min-height:44px;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;transition:border-color 0.2s}
 input:focus,select:focus{border-color:var(--yellow)}
-.add-room-btn{width:100%;padding:10px;border:1px dashed var(--border);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px;margin-top:8px;transition:all 0.2s}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+input:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+.add-room-btn{width:100%;min-height:44px;padding:10px;border:1px dashed var(--border);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px;margin-top:8px;transition:all 0.2s}
 .add-room-btn:hover{border-color:#555;color:var(--white)}
 .room-row{background:#111;border-radius:10px;padding:14px;margin-bottom:10px;position:relative}
 .room-row-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .room-name{font-size:13px;font-weight:700;color:var(--yellow)}
-.rm-btn{background:transparent;border:none;color:#444;cursor:pointer;font-size:16px}
+.rm-btn{background:transparent;border:none;color:#999;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;font-size:16px;font-family:inherit}
 .rm-btn:hover{color:var(--coral)}
 .paint-summary{background:#111;border-radius:10px;padding:16px;margin-top:8px;font-size:13px;line-height:1.8;color:#aaa}
 .tips{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:16px}
 .tip{display:flex;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;color:#888;line-height:1.5}
 .tip:last-child{margin:0;padding:0;border:none}
 .tip strong{color:var(--white)}
-.aff{background:linear-gradient(135deg,#1a0a00,#0d1a00);border:1px solid #f59e0b44;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.aff-t{font-size:13px;color:#fcd34d}.aff-t strong{color:#fff}
-.aff-btn{padding:9px 18px;border-radius:8px;background:#f59e0b;color:#000;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.resource{background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.resource-t{font-size:13px;color:#b3b3b3}.resource-t strong{color:#fff}
+.resource-btn{padding:9px 18px;border-radius:8px;background:#1c1c1c;color:#FAFAFA;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:inset 0 0 0 1px #333}
+.result-hint{font-size:12px;color:#999;margin-top:12px;line-height:1.6;max-width:520px;margin-left:auto;margin-right:auto}
+.mat-table{width:100%;border-collapse:collapse;font-size:13px;margin:0}
+.mat-table th{text-align:left;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 0 8px;border-bottom:1px solid var(--border)}
+.mat-table td{padding:10px 0;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.mat-table tr:last-child td{border-bottom:none}
+.mat-table th:last-child,.mat-table td:last-child{text-align:right;padding-left:12px}
+.mat-table td:not(:last-child){padding-right:12px}
+.mat-qty{display:block;font-size:15px;font-weight:800;color:var(--yellow)}
+.mat-sub{display:block;font-size:11px;color:#999;font-weight:400;margin-top:3px;line-height:1.5}
+.mat-cost{font-size:12px;color:#999;margin-top:12px;line-height:1.6}
+.mat-note{font-size:11px;color:#999;line-height:1.7;margin-top:12px}
+.mat-error{display:none;background:#1a0a0a;border:1px solid #ff4d4d55;color:#ff9a9a;border-radius:8px;padding:12px;font-size:12px;line-height:1.6;margin-bottom:12px}
+.mat-error.show{display:block}
+.mat-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.mat-btn{flex:1 1 150px;min-height:44px;padding:10px 16px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--white);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.mat-btn:hover:not(:disabled){border-color:#555}
+.mat-btn-primary{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+.mat-btn-primary:hover:not(:disabled){border-color:var(--yellow);filter:brightness(0.92)}
+.mat-btn:disabled{opacity:0.45;cursor:not-allowed}
+.mat-feedback{font-size:12px;margin-top:10px;min-height:16px;color:#888;line-height:1.6}
+.mat-feedback.ok{color:var(--green)}
+.mat-feedback.err{color:var(--coral)}
+.mat-detail{margin-top:16px}
+#printSheet{display:none}
+@page{size:letter portrait;margin:0.6in}
+@media print{
+html,body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45;min-height:0}
+body>*{display:none!important}
+#printSheet{display:block!important;max-width:100%;margin:0;padding:0;background:#fff;color:#111;font-family:system-ui,-apple-system,sans-serif;font-size:11pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet .ps-head{border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:16px}
+#printSheet .ps-brand{font-size:16pt;font-weight:900;letter-spacing:-0.02em;color:#111}
+#printSheet .ps-brand span{background:#FFE500;padding:0 3px;border-radius:3px;color:#111}
+#printSheet .ps-title{font-size:13pt;font-weight:800;margin-top:6px;color:#111}
+#printSheet .ps-date{font-size:9pt;color:#333;margin-top:4px}
+#printSheet .ps-block{font-size:10pt;color:#222;line-height:1.5;margin-bottom:8px}
+#printSheet .ps-block h2,#printSheet h2{font-size:8.5pt;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#111;margin:0 0 6px;padding:0;border:0;page-break-after:avoid;break-after:avoid}
+#printSheet .ps-block ul,#printSheet ul{margin:0;padding-left:18px}
+#printSheet .ps-block li,#printSheet li{margin-bottom:3px;page-break-inside:avoid;break-inside:avoid}
+#printSheet table{width:100%;border-collapse:collapse;font-size:10pt}
+#printSheet thead{display:table-header-group}
+#printSheet tr{page-break-inside:avoid;break-inside:avoid}
+#printSheet thead th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1.5px solid #111;padding:6px 8px;color:#111;font-weight:800}
+#printSheet tbody th{text-align:left;font-weight:700;border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;width:32%;font-size:10pt;color:#111}
+#printSheet tbody td{border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;color:#111}
+#printSheet .ps-qty{display:block;font-weight:800}
+#printSheet .ps-sub{display:block;font-size:9pt;color:#333;margin-top:2px}
+#printSheet .ps-cost{font-size:9pt;font-weight:700;margin-top:8px}
+#printSheet .ps-empty{font-size:11pt;font-weight:700;color:#111}
+#printSheet .ps-foot{font-size:8pt;color:#333;line-height:1.45;border-top:1px solid #999;padding-top:8px;margin-top:10px}
+#printSheet .ps-block:last-child{margin-bottom:0;padding-bottom:0}
+}
 @media(max-width:680px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.breakdown{grid-template-columns:1fr 1fr}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
@@ -68,24 +123,29 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Paint Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate exactly how many gallons of paint you need for any room. Never overbuy or run short. Free paint calculator."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Paint Calculator","url":"https://www.diy9lives.com/paint-calculator.html","description":"Calculate exactly how many gallons of paint you need for any room. Never overbuy or run short. Free paint calculator.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Paint Calculator","item":"https://www.diy9lives.com/paint-calculator.html"}]}]}</script>
-<style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-12-03","name":"Paint Calculator","url":"https://www.diy9lives.com/paint-calculator.html","description":"Calculate exactly how many gallons of paint you need for any room. Never overbuy or run short. Free paint calculator.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Paint Calculator","item":"https://www.diy9lives.com/paint-calculator.html"}]}]}</script>
+<style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}.room-row input[type=number]{min-width:44px}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to main content</a>
+<section id="printSheet"></section>
+<nav aria-label="Primary">
   <a class="logo" href="/">DIY<span>9</span>lives</a>
   <a class="back" href="/">&#8592; All tools</a>
 </nav>
+<main id="main">
 <div class="page">
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Paint Calculator</span></nav>
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Paint Calculator</span></nav>
   <div class="hero">
     <div class="ey">&#127912; Paint Calculator</div>
     <h1>Never overbuy paint<br>or run out mid-room.</h1>
@@ -96,6 +156,7 @@ input:focus,select:focus{border-color:var(--yellow)}
     <div class="res-l">Total Gallons Needed</div>
     <div class="res-v" id="totalGal">0</div>
     <div class="res-s" id="totalSub">Add a room below to calculate</div>
+    <div class="result-hint">These results use the starting values shown below. Change the measurements, coat count or coverage and the gallons, cost and materials list update.</div>
     <div class="breakdown">
       <div class="bk"><div class="bk-l">Sq Ft to Paint</div><div class="bk-v" id="totalSqft">0</div></div>
       <div class="bk"><div class="bk-l">Quarts</div><div class="bk-v" id="totalQts">0</div></div>
@@ -107,18 +168,34 @@ input:focus,select:focus{border-color:var(--yellow)}
   <div class="card">
     <div class="ct">&#9881; Global Settings</div>
     <div class="grid3">
-      <div><label>Paint quality</label><select id="paintType" onchange="recalc()"><option value="30">Budget ($20-35/gal)</option><option value="45" selected>Mid-range ($40-55/gal)</option><option value="65">Premium ($55-75/gal)</option></select></div>
-      <div><label>Number of coats</label><select id="coats" onchange="recalc()"><option value="1">1 coat</option><option value="2" selected>2 coats (standard)</option><option value="3">3 coats (dark colors)</option></select></div>
-      <div><label>Coverage (sq ft/gal)</label><select id="coverage" onchange="recalc()"><option value="350">350 (rough/textured)</option><option value="400" selected>400 (standard)</option><option value="450">450 (smooth walls)</option></select></div>
+      <div><label for="paintType">Paint quality</label><select id="paintType" onchange="recalc()"><option value="30">Budget ($20-35/gal)</option><option value="45" selected>Mid-range ($40-55/gal)</option><option value="65">Premium ($55-75/gal)</option></select></div>
+      <div><label for="coats">Number of coats</label><select id="coats" onchange="recalc()"><option value="1">1 coat</option><option value="2" selected>2 coats (standard)</option><option value="3">3 coats (dark colors)</option></select></div>
+      <div><label for="coverage">Coverage (sq ft/gal)</label><select id="coverage" onchange="recalc()"><option value="350">350 (rough/textured)</option><option value="400" selected>400 (standard)</option><option value="450">450 (smooth walls)</option></select></div>
     </div>
   </div>
 
   <div id="roomsContainer"></div>
   <button class="add-room-btn" onclick="addRoom()">+ Add a room</button>
 
+  <div id="roomDiagram" hidden>
+    <figure style="margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px">
+      <svg id="roomDiagramSvg" viewBox="-8 0 336 462" role="img" aria-labelledby="pc-dg-title pc-dg-desc" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif"></svg>
+      <figcaption id="roomDiagramCaption" style="font-size:12px;color:#888;margin-top:8px;line-height:1.6"></figcaption>
+    </figure>
+  </div>
+
   <div class="card" style="margin-top:16px">
-    <div class="ct">&#128203; Shopping List</div>
-    <div id="shoppingList" style="font-size:13px;color:#888">Add rooms above to generate your shopping list.</div>
+    <div class="ct">&#128203; Materials to Buy</div>
+    <div id="matError" role="alert" class="mat-error"></div>
+    <div id="matTableWrap"></div>
+    <div id="matCost" class="mat-cost"></div>
+    <div id="matDetail" class="mat-detail"></div>
+    <div id="matNote" class="mat-note"></div>
+    <div class="mat-actions">
+      <button id="matPrint" class="mat-btn" type="button">&#128424; Print Materials List</button>
+      <button id="matCopy" class="mat-btn mat-btn-primary" type="button">&#128203; Copy Materials List</button>
+    </div>
+    <div id="matMsg" class="mat-feedback" role="status" aria-live="polite"></div>
   </div>
 
   <div class="tips" style="margin-top:16px">
@@ -128,32 +205,45 @@ input:focus,select:focus{border-color:var(--yellow)}
     <div class="tip"><span style="font-size:18px;flex-shrink:0">&#127760;</span><div><strong>Flat vs eggshell vs satin:</strong> Flat hides imperfections (ceilings, low-traffic). Eggshell is best for most walls. Satin or semi-gloss for bathrooms, kitchens, and trim.</div></div>
   </div>
 
-  <div class="aff">
-    <div class="aff-t"><strong>Ready to buy?</strong> Home Depot and Lowe's both offer free color matching and will mix any paint color in-store.</div>
-    <a href="https://www.homedepot.com/b/Paint/N-5yc1vZar4u" target="_blank" rel="noopener" class="aff-btn">Shop paint at Home Depot &rarr;</a>
+  <div class="resource">
+    <div class="resource-t"><strong>Ready to buy?</strong> Home Depot and Lowe's both offer free color matching and will mix any paint color in-store.</div>
+    <a href="https://www.homedepot.com/b/Paint/N-5yc1vZar4u" target="_blank" rel="noopener" class="resource-btn">Shop paint at Home Depot &rarr;</a>
   </div>
 </div>
 
 <script>
 var rooms = [];
 var roomId = 0;
+var lastCalc = null;
 
 function addRoom() {
   roomId++;
-  rooms.push({id:roomId, name:'Room '+roomId, length:12, width:10, height:9, doors:1, windows:2});
+  rooms.push({id:roomId, name:'Room '+roomId, length:12, width:10, height:9, doors:1, windows:2,
+    raw:{length:'12', width:'10', height:'9', doors:'1', windows:'2'}});
   renderRooms();
   recalc();
 }
 
 function removeRoom(id) {
+  var row = document.getElementById('room-'+id);
+  var hadKeyboardFocus = !!row && row.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
   rooms = rooms.filter(function(r){return r.id!==id;});
   renderRooms();
   recalc();
+  if (hadKeyboardFocus) {
+    var next = document.querySelector('#roomsContainer .room-row input') || document.querySelector('.add-room-btn');
+    if (next) { next.focus(); }
+  }
 }
 
 function updateRoom(id, field, val) {
   var r = rooms.find(function(r){return r.id===id;});
-  if (r) { r[field] = field==='name'?val:(parseFloat(val)||0); recalc(); }
+  if (!r) return;
+  if (field === 'name') { r.name = val; recalc(); return; }
+  if (!r.raw) r.raw = {};
+  r.raw[field] = val;
+  r[field] = parseFloat(val) || 0;
+  recalc();
 }
 
 function renderRooms() {
@@ -161,18 +251,103 @@ function renderRooms() {
   container.innerHTML = rooms.map(function(r) {
     return '<div class="room-row" id="room-'+r.id+'">' +
       '<div class="room-row-header">' +
-        '<input style="background:transparent;border:none;color:#FFE500;font-size:13px;font-weight:700;width:120px;outline:none;padding:0" value="'+r.name+'" onchange="updateRoom('+r.id+',\'name\',this.value)"/>' +
-        '<button class="rm-btn" onclick="removeRoom('+r.id+')">&#10005;</button>' +
+        '<input aria-label="Room name" style="background:transparent;border:none;color:#FFE500;font-size:13px;font-weight:700;width:120px;padding:0" value="'+esc(r.name)+'" onchange="updateRoom('+r.id+',\'name\',this.value)"/>' +
+        '<button class="rm-btn" type="button" aria-label="Remove '+esc(r.name || ('room '+r.id))+'" onclick="removeRoom('+r.id+')">&#10005;</button>' +
       '</div>' +
       '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">' +
-        '<div><label>Length (ft)</label><input type="number" value="'+r.length+'" oninput="updateRoom('+r.id+',\'length\',this.value)"/></div>' +
-        '<div><label>Width (ft)</label><input type="number" value="'+r.width+'" oninput="updateRoom('+r.id+',\'width\',this.value)"/></div>' +
-        '<div><label>Height (ft)</label><input type="number" value="'+r.height+'" oninput="updateRoom('+r.id+',\'height\',this.value)"/></div>' +
-        '<div><label>Doors</label><input type="number" value="'+r.doors+'" min="0" oninput="updateRoom('+r.id+',\'doors\',this.value)"/></div>' +
-        '<div><label>Windows</label><input type="number" value="'+r.windows+'" min="0" oninput="updateRoom('+r.id+',\'windows\',this.value)"/></div>' +
+        '<div><label>Length (ft)</label><input aria-label="Length (ft)" aria-describedby="matError" type="number" value="'+r.length+'" oninput="updateRoom('+r.id+',\'length\',this.value)"/></div>' +
+        '<div><label>Width (ft)</label><input aria-label="Width (ft)" aria-describedby="matError" type="number" value="'+r.width+'" oninput="updateRoom('+r.id+',\'width\',this.value)"/></div>' +
+        '<div><label>Height (ft)</label><input aria-label="Height (ft)" aria-describedby="matError" type="number" value="'+r.height+'" oninput="updateRoom('+r.id+',\'height\',this.value)"/></div>' +
+        '<div><label>Doors</label><input aria-label="Doors" aria-describedby="matError" type="number" value="'+r.doors+'" min="0" oninput="updateRoom('+r.id+',\'doors\',this.value)"/></div>' +
+        '<div><label>Windows</label><input aria-label="Windows" aria-describedby="matError" type="number" value="'+r.windows+'" min="0" oninput="updateRoom('+r.id+',\'windows\',this.value)"/></div>' +
       '</div>' +
     '</div>';
   }).join('');
+}
+
+function dgNum(n) {
+  var r = Math.round(n*10)/10;
+  return r % 1 === 0 ? String(Math.round(r)) : r.toFixed(1);
+}
+
+function renderDiagram(room) {
+  var wrap = document.getElementById('roomDiagram');
+  var svg = document.getElementById('roomDiagramSvg');
+  var cap = document.getElementById('roomDiagramCaption');
+  if (!wrap || !svg || !cap) return;
+
+  var coats = parseInt(document.getElementById('coats').value) || 2;
+  var coverage = parseInt(document.getElementById('coverage').value) || 400;
+
+  if (!room) {
+    wrap.hidden = true;
+    svg.innerHTML = '';
+    cap.textContent = '';
+    return;
+  }
+
+  var L = room.length, W = room.width, H = room.height;
+  var doors = room.doors, windows = room.windows;
+  var perim = 2*(L+W);
+  var gross = perim*H;
+  var open = doors*20 + windows*15;
+  var net = Math.max(0, gross - open);
+  var openShown = Math.min(Math.max(0, open), gross);
+  var gals = net*coats/coverage;
+
+  var planMaxW = 232, planMaxH = 104, planTop = 34;
+  var ps = Math.min(planMaxW/L, planMaxH/W);
+  var pw = L*ps, ph = W*ps;
+  var px = 160 - pw/2, py = planTop + (planMaxH - ph)/2;
+  var sx = 36, sw = 270, sy = 196;
+  var sh = Math.max(30, Math.min(96, sw*H/perim));
+  var sb = sy + sh;
+  var grossY = sb + 18, barY = sb + 72, openLabelY = sb + 38;
+  var netY = sb + 120, galY = sb + 138, galY2 = galY + 14;
+  var withBuffer = gals*1.1;
+  var barW = gross > 0 ? Math.min(sw, sw*openShown/gross) : 0;
+  var midX = sx - 26, midY = sy + sh/2;
+
+  var openParts = [];
+  if (doors > 0) openParts.push(dgNum(doors) + ' door' + (doors===1?'':'s') + ' at 20 sq ft');
+  if (windows > 0) openParts.push(dgNum(windows) + ' window' + (windows===1?'':'s') + ' at 15 sq ft');
+  var openSentence = openParts.length
+    ? 'Openings: ' + openParts.join(' plus ') + ' = ' + dgNum(open) + ' square feet deducted'
+    : 'No door or window area is deducted';
+  var openBarText = openParts.length
+    ? openParts.join(' + ')
+    : 'no doors or windows';
+
+  var roomLabel = room.name || 'Room';
+  if (rooms.length > 1) roomLabel = roomLabel + ', 1 of ' + rooms.length;
+
+  svg.innerHTML =
+    '<title id="pc-dg-title">Room plan with its four walls unfolded into one strip</title>' +
+    '<desc id="pc-dg-desc">Plan of a room ' + dgNum(L) + ' by ' + dgNum(W) + ' feet, ' + dgNum(perim) + ' feet around. Below it the four walls are unfolded into a strip; the gross wall area is ' + dgNum(gross) + ' square feet. ' + openSentence + ', leaving ' + dgNum(net) + ' square feet of paintable wall.</desc>' +
+    '<rect x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" fill="none" stroke="#FFE500" stroke-width="1.6" stroke-dasharray="6 4"/>' +
+    '<text x="160" y="' + (py+ph+16) + '" fill="#FFE500" font-size="13" font-weight="700" text-anchor="middle">' + dgNum(L) + ' ft</text>' +
+    '<text x="' + (px-16) + '" y="' + (py+ph/2) + '" fill="#FFE500" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + (px-16) + ' ' + (py+ph/2) + ')">' + dgNum(W) + ' ft</text>' +
+    '<text x="160" y="' + (py+ph+36) + '" fill="#888" font-size="11" text-anchor="middle">dashed outline = perimeter ' + dgNum(perim) + ' ft</text>' +
+    '<text x="' + (sx+sw) + '" y="' + (sy-10) + '" fill="#FAFAFA" font-size="11" text-anchor="end">the four walls unfolded</text>' +
+    '<rect x="' + sx + '" y="' + sy + '" width="' + sw + '" height="' + sh + '" fill="#141414" stroke="#FFE500" stroke-width="1.4"/>' +
+    '<line x1="' + (sx-14) + '" y1="' + sy + '" x2="' + (sx-14) + '" y2="' + sb + '" stroke="#FFE500" stroke-width="1.2"/>' +
+    '<path d="M' + (sx-17.5) + ' ' + (sy+7) + ' L' + (sx-14) + ' ' + sy + ' L' + (sx-10.5) + ' ' + (sy+7) + '" fill="none" stroke="#FFE500" stroke-width="1.2"/>' +
+    '<path d="M' + (sx-17.5) + ' ' + (sb-7) + ' L' + (sx-14) + ' ' + sb + ' L' + (sx-10.5) + ' ' + (sb-7) + '" fill="none" stroke="#FFE500" stroke-width="1.2"/>' +
+    '<text x="' + midX + '" y="' + midY + '" fill="#FFE500" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-90 ' + midX + ' ' + midY + ')">' + dgNum(H) + ' ft</text>' +
+    '<text x="' + sx + '" y="' + grossY + '" fill="#FAFAFA" font-size="12">' + dgNum(perim) + ' ft &#215; ' + dgNum(H) + ' ft = ' + dgNum(gross) + ' sq ft gross</text>' +
+    (openParts.length
+      ? '<text x="' + sx + '" y="' + openLabelY + '" fill="#FF4D4D" font-size="11">openings deducted:</text>' +
+        '<text x="' + sx + '" y="' + (openLabelY+13) + '" fill="#FF4D4D" font-size="11">' + openBarText + '</text>' +
+        '<text x="' + sx + '" y="' + (openLabelY+26) + '" fill="#FF4D4D" font-size="11">= ' + dgNum(open) + ' sq ft</text>'
+      : '<text x="' + sx + '" y="' + openLabelY + '" fill="#FF4D4D" font-size="11">no doors or windows deducted</text>') +
+    '<rect x="' + sx + '" y="' + barY + '" width="' + sw + '" height="16" fill="#FFE500" fill-opacity="0.85"/>' +
+    (barW > 0 ? '<rect x="' + sx + '" y="' + barY + '" width="' + barW.toFixed(1) + '" height="16" fill="#FF4D4D" fill-opacity="0.9"/>' : '') +
+    '<text x="' + (sx+sw) + '" y="' + netY + '" fill="#FFE500" font-size="13" font-weight="700" text-anchor="end">net ' + dgNum(net) + ' sq ft to paint</text>' +
+    '<text x="' + (sx+sw) + '" y="' + galY + '" fill="#FAFAFA" font-size="11" text-anchor="end">' + coats + ' coat' + (coats!==1?'s':'') + ' at ' + coverage + ' sq ft/gal</text>' +
+    '<text x="' + (sx+sw) + '" y="' + galY2 + '" fill="#FAFAFA" font-size="11" text-anchor="end">&#8776; ' + withBuffer.toFixed(2) + ' gal incl. 10% buffer</text>';
+
+  wrap.hidden = false;
+  cap.textContent = roomLabel + ' \u2014 ' + dgNum(L) + ' by ' + dgNum(W) + ' ft plan, ' + dgNum(perim) + ' ft perimeter at a ' + dgNum(H) + ' ft ceiling = ' + dgNum(gross) + ' sq ft gross. ' + (openParts.length ? openParts.join(' plus ') + ' = ' + dgNum(open) + ' sq ft deducted, ' : 'No door or window area deducted, ') + 'leaving ' + dgNum(net) + ' sq ft to paint: ' + coats + ' coat' + (coats!==1?'s':'') + ' at ' + coverage + ' sq ft per gallon is about ' + withBuffer.toFixed(2) + ' gal including the 10% buffer. The plan is drawn to the room\'s proportions and the wall strip is schematic. Opening positions and widths are not drawn because the calculator collects counts, not locations. Every room is listed in the materials table.';
 }
 
 function recalc() {
@@ -181,6 +356,9 @@ function recalc() {
   var pricePerGal = parseInt(document.getElementById('paintType').value) || 45;
   var totalSqft = 0;
   var roomSummaries = [];
+  var allValid = true;
+  var msgEl = document.getElementById('matMsg');
+  if (msgEl) { msgEl.className = 'mat-feedback'; msgEl.textContent = ''; }
 
   rooms.forEach(function(r) {
     var wallArea = 2*(r.length+r.width)*r.height;
@@ -189,7 +367,15 @@ function recalc() {
     var paintable = Math.max(0, wallArea - doorArea - winArea);
     var gals = paintable * coats / coverage;
     totalSqft += paintable;
-    roomSummaries.push({name:r.name, sqft:Math.round(paintable), gals:gals});
+    if (!roomValid(r)) allValid = false;
+    roomSummaries.push({
+      name: r.name,
+      sqft: Math.round(paintable),
+      gals: gals,
+      dims: r.length + ' x ' + r.width + ' x ' + r.height + ' ft',
+      doors: r.doors,
+      windows: r.windows
+    });
   });
 
   var totalGals = rooms.reduce(function(s,r){
@@ -202,41 +388,295 @@ function recalc() {
   var quarts = Math.round(withBuffer * 4);
   var cost = Math.round(gallons * pricePerGal);
 
+  var showResult = rooms.length > 0 && allValid;
+
+  rooms.forEach(function(r){
+    var row = document.getElementById('room-'+r.id);
+    if (!row) return;
+    var bad = !roomValid(r);
+    var inputs = row.querySelectorAll('input[type=number]');
+    for (var i=0;i<inputs.length;i++){
+      if (bad) { inputs[i].setAttribute('aria-invalid','true'); } else { inputs[i].removeAttribute('aria-invalid'); }
+    }
+  });
+
+  lastCalc = {
+    empty: rooms.length === 0,
+    valid: showResult,
+    coats: coats,
+    coverage: coverage,
+    pricePerGal: pricePerGal,
+    totalSqft: Math.round(totalSqft),
+    gallons: gallons,
+    quarts: quarts,
+    cost: cost,
+    withBuffer: withBuffer,
+    rooms: roomSummaries
+  };
+
+  document.getElementById('roomCount').textContent = rooms.length;
+
+  if (!showResult) {
+    document.getElementById('totalGal').textContent = '—';
+    document.getElementById('totalSqft').textContent = '—';
+    document.getElementById('totalQts').textContent = '—';
+    document.getElementById('estCost').textContent = '—';
+    document.getElementById('totalSub').textContent = rooms.length === 0
+      ? 'Add a room below to calculate'
+      : 'Fix the room length, width, height, door or window counts to see the gallons';
+    renderDiagram(null);
+    renderMaterials();
+    renderPrintSheet(lastCalc);
+    return;
+  }
+
   document.getElementById('totalGal').textContent = gallons;
   document.getElementById('totalSqft').textContent = Math.round(totalSqft);
   document.getElementById('totalQts').textContent = quarts;
   document.getElementById('estCost').textContent = '$'+cost;
-  document.getElementById('roomCount').textContent = rooms.length;
-
-  var fullGallons = Math.floor(withBuffer);
-  var remQuarts = Math.round((withBuffer - fullGallons) * 4);
   document.getElementById('totalSub').textContent =
-    gallons + ' gal needed (incl. 10% buffer) | ' + coats + ' coats | $'+pricePerGal+'/gal estimate';
+    gallons + ' gal needed (incl. 10% buffer) | ' + coats + ' coat' + (coats!==1?'s':'') + ' | $'+pricePerGal+'/gal estimate';
 
-  if (rooms.length === 0) {
-    document.getElementById('totalSub').textContent = 'Add a room below to calculate';
-    document.getElementById('shoppingList').textContent = 'Add rooms above to generate your shopping list.';
+  renderDiagram(rooms[0]);
+  renderMaterials();
+  renderPrintSheet(lastCalc);
+}
+
+function renderMaterials() {
+  var c = lastCalc;
+  var wrap = document.getElementById('matTableWrap');
+  var costEl = document.getElementById('matCost');
+  var detEl = document.getElementById('matDetail');
+  var noteEl = document.getElementById('matNote');
+  var errEl = document.getElementById('matError');
+  var printBtn = document.getElementById('matPrint');
+  var copyBtn = document.getElementById('matCopy');
+
+  if (!c || !c.valid) {
+    wrap.innerHTML = '';
+    costEl.textContent = '';
+    detEl.innerHTML = '';
+    noteEl.textContent = '';
+    errEl.className = 'mat-error show';
+    var errText = (c && c.empty)
+      ? 'Add a room above to build the materials list.'
+      : 'Every room needs a length, width and ceiling height greater than 0, and door or window counts cannot be negative. The materials list stays hidden until those measurements are valid.';
+    if (errEl.textContent !== errText) { errEl.textContent = errText; }
+    printBtn.disabled = true;
+    copyBtn.disabled = true;
     return;
   }
 
-  var list = '<strong style="color:#fff">Your shopping list:</strong><br><br>';
-  list += roomSummaries.map(function(r){
-    var g=Math.ceil(r.gals*1.1);
-    return '&#9679; <strong>'+r.name+'</strong>: '+r.sqft+' sq ft &rarr; '+g+' gallon'+(g!==1?'s':'');
-  }).join('<br>');
-  list += '<br><br><strong style="color:#FFE500">Total: Buy '+gallons+' gallon'+(gallons!==1?'s':'')+
-    (remQuarts>0?' (or '+fullGallons+' gal + '+remQuarts+' qt)':'')+
-    ' &mdash; estimated $'+cost+'</strong>';
-  list += '<br><span style="font-size:12px;color:#555">Prices vary by brand and store. Includes 10% buffer for touch-ups.</span>';
-  document.getElementById('shoppingList').innerHTML = list;
+  errEl.className = 'mat-error';
+  if (errEl.textContent !== '') { errEl.textContent = ''; }
+  printBtn.disabled = false;
+  copyBtn.disabled = false;
+
+  var row = '';
+  row += '<tr><td><strong>Wall paint</strong><span class="mat-sub">' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' &middot; ' + c.coverage + ' sq ft/gal &middot; ' + c.totalSqft + ' sq ft of wall</span></td>';
+  row += '<td><span class="mat-qty">Buy ' + c.gallons + ' gal</span><span class="mat-sub">' + c.withBuffer.toFixed(2) + ' gal calculated, incl. 10% buffer</span></td></tr>';
+  row += '<tr><td><strong>Paint containers</strong><span class="mat-sub">Standard retail sizes: quart, 1 gal can, 5 gal pail</span></td>';
+  row += '<td><span class="mat-qty" style="font-size:13px">' + containersText(c.gallons, false) + '</span><span class="mat-sub">practical purchase estimate</span></td></tr>';
+  wrap.innerHTML = '<table class="mat-table"><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>' + row + '</tbody></table>';
+
+  costEl.textContent = 'Estimated paint cost: $' + c.cost + ' at $' + c.pricePerGal + '/gal for ' + c.gallons + ' gal. Price tiers are rough; check your store.';
+
+  var detail = '<div style="font-size:12px;font-weight:800;color:#ddd;margin:0 0 6px">By room</div>';
+  detail += '<table class="mat-table"><thead><tr><th>Room</th><th>Wall area</th><th>Gallons (calc.)</th></tr></thead><tbody>';
+  detail += c.rooms.map(function(r){
+    return '<tr><td>' + esc(r.name) + '<span class="mat-sub">' + r.dims + ', ' + r.doors + ' door' + (r.doors!==1?'s':'') + ', ' + r.windows + ' window' + (r.windows!==1?'s':'') + '</span></td>' +
+      '<td>' + r.sqft + ' sq ft</td>' +
+      '<td><span class="mat-qty" style="font-size:13px">' + (r.gals*1.1).toFixed(2) + ' gal</span></td></tr>';
+  }).join('');
+  detail += '</tbody></table>';
+  detEl.innerHTML = detail;
+
+  noteEl.innerHTML =
+    'Assumes ' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' at ' + c.coverage + ' sq ft per gallon, with 20 sq ft deducted per door and 15 sq ft per window; a blank door or window count is treated as 0. ' +
+    'Gallons are rounded up once for the whole project and include a 10% buffer for touch-ups and variation between cans, so per-room gallons are calculated requirements rather than separate purchases. ' +
+    'Walls only: ceilings, trim, primer and prep materials are not calculated here, so add them by hand (the guide below explains how). ' +
+    'A 5 gal pail is mixed as a single batch. Estimates only, not a contractor shopping list.';
 }
+
+function renderPrintSheet(c) {
+  var el = document.getElementById('printSheet');
+  var head = '<div class="ps-head"><div class="ps-brand">DIY<span>9</span>lives</div><div class="ps-title">Paint Calculator &mdash; Materials List</div><div class="ps-date">Generated ' + todayLabel() + '</div></div>';
+  if (!c || !c.valid) {
+    el.innerHTML = head + '<div class="ps-empty">No materials list yet. Add a room with a length, width and height greater than zero in the calculator, then print.</div>';
+    return;
+  }
+
+  var roomRows = c.rooms.map(function(r){
+    return '<tr><td>' + esc(r.name) + '</td><td>' + r.dims + '</td><td>' + r.sqft + ' sq ft</td><td>' + (r.gals*1.1).toFixed(2) + ' gal</td></tr>';
+  }).join('');
+
+  var html = head;
+  html += '<div class="ps-block"><h2>Project settings</h2><table><tbody>';
+  html += '<tr><th scope="row">Number of coats</th><td>' + c.coats + '</td></tr>';
+  html += '<tr><th scope="row">Coverage</th><td>' + c.coverage + ' sq ft per gallon</td></tr>';
+  html += '<tr><th scope="row">Paint price tier</th><td>$' + c.pricePerGal + '/gal (estimate)</td></tr>';
+  html += '<tr><th scope="row">Wall area to paint</th><td>' + c.totalSqft + ' sq ft</td></tr>';
+  html += '<tr><th scope="row">Rooms</th><td>' + c.rooms.length + '</td></tr>';
+  html += '</tbody></table></div>';
+  html += '<div class="ps-block"><h2>Room measurements</h2><table><thead><tr><th>Room</th><th>Length x width x height</th><th>Wall area</th><th>Gallons (calc.)</th></tr></thead><tbody>' + roomRows + '</tbody></table></div>';
+  html += '<div class="ps-block"><h2>Materials to buy</h2><table><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>';
+  html += '<tr><th scope="row">Wall paint, ' + c.coats + ' coat' + (c.coats!==1?'s':'') + '</th><td><span class="ps-qty">' + c.gallons + ' gal</span><span class="ps-sub">Rounded up once for the whole project, 10% buffer included</span></td></tr>';
+  html += '<tr><th scope="row">Calculated paint requirement</th><td>' + c.withBuffer.toFixed(2) + ' gal including the 10% buffer</td></tr>';
+  html += '<tr><th scope="row">Paint containers (practical)</th><td>' + esc(containersText(c.gallons, true)) + '</td></tr>';
+  html += '<tr><th scope="row">Estimated paint cost</th><td>$' + c.cost + ' at $' + c.pricePerGal + '/gal</td></tr>';
+  html += '</tbody></table></div>';
+  html += '<div class="ps-block"><h2>Assumptions</h2><ul>';
+  html += '<li>Walls only: 2 x (length + width) x ceiling height per room. Ceilings, trim, doors and window faces are not included.</li>';
+  html += '<li>' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' at ' + c.coverage + ' sq ft per gallon; 20 sq ft deducted per door and 15 sq ft per window; a blank door or window count is treated as 0.</li>';
+  html += '<li>Gallons are rounded up once for the whole project and include a 10% buffer for touch-ups and variation between cans.</li>';
+  html += '</ul><div class="ps-foot">Estimates only, not a contractor shopping list. Coverage, container sizes and prices vary by brand and store. A 5 gal pail is mixed as a single batch. Calculator: diy9lives.com/paint-calculator.html</div></div>';
+  el.innerHTML = html;
+}
+
+function containersText(g, plain) {
+  var x = plain ? ' x ' : ' &times; ';
+  var joiner = plain ? ', or ' : ' &middot; or ';
+  var txt = g + x + '1 gal can' + (g!==1?'s':'');
+  if (g >= 5) {
+    var p = Math.floor(g/5);
+    var rem = g % 5;
+    txt += joiner + p + x + '5 gal pail' + (p!==1?'s':'');
+    if (rem) txt += ' + ' + rem + x + '1 gal';
+  }
+  return txt;
+}
+
+function todayLabel() {
+  var d = new Date();
+  return d.toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+}
+
+function esc(s) {
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function parseNum(v) {
+  var s = String(v==null?'':v).trim();
+  if (s === '') return null;
+  var n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+
+function rawValue(r, field) {
+  if (r.raw && r.raw[field] !== undefined) return r.raw[field];
+  return r[field];
+}
+
+function roomValid(r) {
+  var L = parseNum(rawValue(r,'length'));
+  var W = parseNum(rawValue(r,'width'));
+  var H = parseNum(rawValue(r,'height'));
+  var D = parseNum(rawValue(r,'doors'));
+  var N = parseNum(rawValue(r,'windows'));
+  if (!(L>0) || !(W>0) || !(H>0)) return false;
+  if (D!==null && D<0) return false;
+  if (N!==null && N<0) return false;
+  return true;
+}
+
+function materialsText() {
+  var c = lastCalc;
+  if (!c || !c.valid) return '';
+  var out = [];
+  out.push('DIY9LIVES - Paint Calculator - Materials List');
+  out.push('Generated ' + todayLabel());
+  out.push('');
+  out.push('PROJECT SETTINGS');
+  out.push('Coats: ' + c.coats);
+  out.push('Coverage: ' + c.coverage + ' sq ft per gallon');
+  out.push('Paint price tier: $' + c.pricePerGal + '/gal (estimate)');
+  out.push('Wall area to paint: ' + c.totalSqft + ' sq ft');
+  out.push('Rooms: ' + c.rooms.length);
+  out.push('');
+  out.push('ROOM MEASUREMENTS');
+  c.rooms.forEach(function(r) {
+    out.push('- ' + r.name + ': ' + r.dims + ', ' + r.doors + ' door' + (r.doors!==1?'s':'') + ', ' + r.windows + ' window' + (r.windows!==1?'s':'') + ' -> ' + r.sqft + ' sq ft, ' + (r.gals*1.1).toFixed(2) + ' gal');
+  });
+  out.push('');
+  out.push('MATERIALS TO BUY');
+  out.push('Wall paint: buy ' + c.gallons + ' gal (' + c.withBuffer.toFixed(2) + ' gal calculated, incl. 10% buffer)');
+  out.push('Containers: ' + containersText(c.gallons, true));
+  out.push('Estimated paint cost: $' + c.cost + ' at $' + c.pricePerGal + '/gal');
+  out.push('');
+  out.push('ASSUMPTIONS');
+  out.push('- Walls only: 2 x (length + width) x ceiling height per room. Ceilings, trim, doors and window faces are not included.');
+  out.push('- ' + c.coats + ' coat' + (c.coats!==1?'s':'') + ' at ' + c.coverage + ' sq ft per gallon; 20 sq ft deducted per door and 15 sq ft per window; a blank door or window count is treated as 0.');
+  out.push('- Gallons are rounded up once for the whole project and include a 10% buffer for touch-ups and variation between cans.');
+  out.push('');
+  out.push('Estimates only, not a contractor shopping list. Coverage, container sizes and prices vary by brand and store.');
+  return out.join('\n');
+}
+
+function withTimeout(promise, ms) {
+  return new Promise(function(resolve, reject) {
+    var timer = setTimeout(function(){ reject(new Error('timeout')); }, ms);
+    promise.then(function(v){ clearTimeout(timer); resolve(v); }, function(e){ clearTimeout(timer); reject(e); });
+  });
+}
+
+function copyMaterials() {
+  var msg = document.getElementById('matMsg');
+  var text = materialsText();
+  if (!text) return;
+
+  function ok() {
+    msg.className = 'mat-feedback ok';
+    msg.textContent = 'Materials list copied to the clipboard.';
+  }
+  function fail() {
+    msg.className = 'mat-feedback err';
+    msg.textContent = 'Could not copy automatically. Select the text on the page and press Ctrl+C (Cmd+C on Mac).';
+  }
+  function fallback() {
+    var done = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      done = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {
+      done = false;
+    }
+    if (done) { ok(); } else { fail(); }
+  }
+
+  msg.className = 'mat-feedback';
+  msg.textContent = 'Copying materials list\u2026';
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    withTimeout(navigator.clipboard.writeText(text), 1500).then(ok, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function printMaterials() {
+  if (!lastCalc || !lastCalc.valid) return;
+  renderPrintSheet(lastCalc);
+  window.print();
+}
+
+document.getElementById('matPrint').addEventListener('click', printMaterials);
+document.getElementById('matCopy').addEventListener('click', copyMaterials);
 
 // Add first room by default
 addRoom();
 </script>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>From room measurements to gallons</h2>
-<figure><img src="/img/screens/paint-calculator.webp" width="1000" height="262" loading="lazy" decoding="async" alt="A 12 x 10 ft room with 9 ft ceilings, two doors, one window, two coats at 400 sq ft per gallon."><figcaption>A 12 x 10 ft room with 9 ft ceilings, two doors, one window, two coats at 400 sq ft per gallon. Screenshot captured November 9, 2026 from this page.</figcaption></figure>
-<ol><li>Measure the room's length, width and ceiling height. The wall area is the perimeter times the height, not the floor area.</li><li>Enter the number of doors and windows to subtract. A standard door is about 20 square feet; a window is about 15, and the page labels those allowances.</li><li>Choose the paint quality, number of coats and coverage. Two coats is the default because one coat rarely covers a colour change.</li><li>Read the gallons and the shopping list. Buy the next whole gallon and keep one quart for touch-ups.</li></ol></div>
+<figure><img src="/img/screens/paint-calculator.webp" width="1000" height="1655" loading="lazy" decoding="async" alt="Paint calculator showing 346 sq ft of wall and 2 gallons of paint for a 12 x 10 foot room with 9 ft ceilings, one door and two windows, two coats at 400 sq ft per gallon."><figcaption>A 12 x 10 ft room with 9 ft ceilings, one door and two windows, two coats at 400 sq ft per gallon: 346 sq ft of wall and 2 gallons of paint. Screenshot captured December 3, 2026 from this page.</figcaption></figure>
+<ol><li>Measure the room's length, width and ceiling height. The wall area is the perimeter times the height, not the floor area.</li><li>Enter the number of doors and windows to subtract. A standard door is about 20 square feet; a window is about 15, and the page labels those allowances.</li><li>Choose the paint quality, number of coats and coverage. Two coats is the default because one coat rarely covers a colour change.</li><li>Read the gallons and the materials list. Buy the next whole gallon and keep one quart for touch-ups.</li></ol></div>
 
 <div class="dy9-card"><h2>How to use this calculator</h2>
 <p>Measure the room, not the wall you happen to be facing. You need four numbers per room, and three of them come from a tape measure.</p>
@@ -278,13 +718,14 @@ addRoom();
 <ul>
 <li><a href="https://www.epa.gov/lead/renovation-repair-and-painting-program" target="_blank" rel="noopener">EPA Renovation, Repair and Painting program</a>. Work that disturbs paint in pre-1978 housing. This calculator does not know the year your house was built.</li>
 </ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>. The 20 and 15 square foot door and window allowances are this page's averages for standard openings, not a code requirement.</p></div>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 3, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>. The 20 and 15 square foot door and window allowances are this page's averages for standard openings, not a code requirement.</p></div>
 
 <div class="dy9-card"><h2>What the paint estimate cannot see</h2>
 <p>Coverage depends on the surface and the product. Bare drywall, patched areas, porous masonry and exterior siding absorb more than a primed interior wall; deep colour changes may need an extra coat. The calculator uses a stated coverage rate and subtracts standard door and window areas. Buy one extra quart for touch-ups, and keep the label with the colour code.</p></div>
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/home-project-quantities.html">Home project quantities</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/concrete-calculator.html">Concrete Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/how-much-paint-do-i-need.html">How much paint for a room</a></li><li><a href="/drywall-calculator.html">Drywall Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

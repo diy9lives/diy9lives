@@ -11,7 +11,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:900px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:40px}
@@ -24,33 +24,90 @@ h1{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.03em;line-he
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .field{margin-bottom:14px}
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
-input,select{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
+input,select{display:block;width:100%;min-height:44px;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;transition:border-color 0.2s}
 input:focus,select:focus{border-color:var(--yellow)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+input:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+.mat-btn-primary:focus-visible,.resource-btn:focus-visible{outline:3px solid var(--white);outline-offset:2px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px}
 .result-label{font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
-.result-val{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.result-sub{font-size:13px;color:#666;margin-top:8px}
+.result-val{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
+.result-sub{font-size:13px;color:#999;margin-top:8px}
+.result-hint{font-size:12px;color:#999;margin-top:10px;line-height:1.5}
+.mat-table{width:100%;border-collapse:collapse;font-size:14px}
+.mat-table thead th{text-align:left;padding:6px 0;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);font-weight:700}
+.mat-table thead th:last-child{padding-left:12px}
+.mat-table tbody th{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid #1c1c1c;vertical-align:top;font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.05em;width:32%}
+.mat-table tbody td{padding:12px 0;border-bottom:1px solid #1c1c1c;vertical-align:top}
+.mat-table tbody tr:last-child th,.mat-table tbody tr:last-child td{border-bottom:none}
+.mat-qty{display:block;font-size:16px;font-weight:800;color:var(--white);line-height:1.35}
+.mat-sub{display:block;font-size:12px;color:#888;line-height:1.55;margin-top:4px}
+.mat-cost{font-size:13px;color:#aaa;line-height:1.6;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.mat-cost strong{color:var(--yellow)}
+.mat-note{font-size:12px;color:#999;line-height:1.6;margin-top:10px}
+.mat-error{font-size:13px;color:var(--coral);line-height:1.55;margin-top:10px}
+.mat-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.mat-btn{appearance:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:#111;color:var(--white)}
+.mat-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.mat-btn-primary{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.mat-btn-primary:hover{color:var(--black);filter:brightness(0.94)}
+.mat-btn:disabled{cursor:not-allowed;opacity:0.42}
+.mat-btn:disabled:hover{border-color:var(--border);color:var(--white)}
+.mat-btn-primary:disabled:hover{color:var(--black);border-color:var(--yellow);filter:none}
+.mat-feedback{font-size:12px;line-height:1.5;margin-top:10px;min-height:16px;color:var(--green)}
+.mat-feedback.err{color:var(--coral)}
+#printSheet{display:none}
+@media(max-width:680px){.mat-table thead{display:none}.mat-table tbody,.mat-table tr{display:block}.mat-table tbody th{display:block;width:auto;padding:14px 0 0;border-bottom:none}.mat-table tbody td{display:block;padding:2px 0 14px}}
 .breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bk-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
-.bk-v{font-size:16px;font-weight:800}
+.bk-v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.mat-table tbody,.dy9-info table,.mat-cost{font-variant-numeric:tabular-nums}
 .tips{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
 .tip{display:flex;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;color:#888;line-height:1.5}
 .tip:last-child{margin:0;padding:0;border:none}
 .tip-icon{font-size:18px;flex-shrink:0}
 .tip strong{color:var(--white)}
-.aff{background:linear-gradient(135deg,#1a0533,#0d1333);border:1px solid #7c3aed44;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
-.aff-t{font-size:13px;color:#c4b5fd}.aff-t strong{color:#fff}
-.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.resource{background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
+.resource-t{font-size:13px;color:#b3b3b3}.resource-t strong{color:#fff}
+.resource-btn{padding:9px 18px;border-radius:8px;background:#1c1c1c;color:#FAFAFA;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;min-height:44px;box-shadow:inset 0 0 0 1px #333}
 .table{width:100%;border-collapse:collapse;font-size:13px}
 .table th{text-align:left;padding:8px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border)}
 .table td{padding:8px;border-bottom:1px solid #1a1a1a}
 .table tr:last-child td{border:none}
 .green{color:var(--green)}.red{color:var(--coral)}.yellow{color:var(--yellow)}
 @media(max-width:680px){.grid2,.grid3{grid-template-columns:1fr}.breakdown{grid-template-columns:1fr 1fr}}
+@page{size:letter portrait;margin:0.6in}
+@media print{
+html,body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45;min-height:0}
+body>*{display:none!important}
+#printSheet{display:block!important;max-width:100%;margin:0;padding:0;background:#fff;color:#111;font-family:system-ui,-apple-system,sans-serif;font-size:11pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet .ps-head{border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:16px}
+#printSheet .ps-brand{font-size:16pt;font-weight:900;letter-spacing:-0.02em;color:#111}
+#printSheet .ps-brand span{background:#FFE500;padding:0 3px;border-radius:3px;color:#111}
+#printSheet .ps-title{font-size:13pt;font-weight:800;margin-top:6px;color:#111}
+#printSheet .ps-date{font-size:9pt;color:#333;margin-top:4px}
+#printSheet .ps-block{font-size:10pt;color:#222;line-height:1.5;margin-bottom:8px}
+#printSheet .ps-block h2,#printSheet h2{font-size:8.5pt;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#111;margin:0 0 6px;padding:0;border:0;page-break-after:avoid;break-after:avoid}
+#printSheet .ps-block ul,#printSheet ul{margin:0;padding-left:18px}
+#printSheet .ps-block li,#printSheet li{margin-bottom:3px;page-break-inside:avoid;break-inside:avoid}
+#printSheet table{width:100%;border-collapse:collapse;font-size:10pt}
+#printSheet thead{display:table-header-group}
+#printSheet tr{page-break-inside:avoid;break-inside:avoid}
+#printSheet thead th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1.5px solid #111;padding:6px 8px;color:#111;font-weight:800}
+#printSheet tbody th{text-align:left;font-weight:700;border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;width:32%;font-size:10pt;color:#111}
+#printSheet tbody td{border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;color:#111}
+#printSheet .ps-qty{display:block;font-weight:800}
+#printSheet .ps-sub{display:block;font-size:9pt;color:#333;margin-top:2px}
+#printSheet .ps-cost{font-size:9pt;font-weight:700;margin-top:8px}
+#printSheet .ps-empty{font-size:11pt;font-weight:700;color:#111}
+#printSheet .ps-foot{font-size:8pt;color:#333;line-height:1.45;border-top:1px solid #999;padding-top:8px;margin-top:10px}
+#printSheet .ps-block:last-child{margin-bottom:0;padding-bottom:0}
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
-<style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul,.dy9-info ol{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info figure{margin:0 0 14px}.dy9-info figure img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px}.dy9-info figcaption{font-size:12px;color:#777;line-height:1.6;margin-top:8px}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
+<style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul,.dy9-info ol{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-flex;align-items:center;min-height:44px;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info figure{margin:0 0 14px}.dy9-info figure img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px}.dy9-info figcaption{font-size:12px;color:#9a9a9a;line-height:1.6;margin-top:8px}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
 <link rel="canonical" href="https://www.diy9lives.com/drywall-calculator.html"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -70,15 +127,20 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta name="twitter:title" content="Drywall Calculator — How Many Sheets, Mud and Tape | DIY9lives"/>
 <meta name="twitter:description" content="How many sheets, how much mud, and how much tape a room actually needs."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Drywall Calculator","url":"https://www.diy9lives.com/drywall-calculator.html","description":"Work out how many sheets of drywall a room needs, plus joint compound, tape and screws, from the room dimensions and the sheet size you can actually buy.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Drywall Calculator","item":"https://www.diy9lives.com/drywall-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/drywall-calculator.html","mainEntity":[{"@type":"Question","name":"How many screws do I need per sheet of drywall?","acceptedAnswer":{"@type":"Answer","text":"About 32 screws for a 4 by 8 sheet when studs are 16 inches apart and screws go every 12 inches: three rows of 8 down the 8-foot side. A 4 by 12 sheet takes about 48. Buy by weight, roughly one pound per 200 square feet, and keep a box of the next length up."}},{"@type":"Question","name":"Can I hang drywall horizontally instead of vertically?","acceptedAnswer":{"@type":"Answer","text":"Yes, and for walls it is usually better. Horizontal sheets put the long factory edge at the top and bottom and spread joints away from the corners, which is where cracks start. It also means fewer vertical butt joints, which are the slowest ones to finish."}},{"@type":"Question","name":"How much joint compound does a room use?","acceptedAnswer":{"@type":"Answer","text":"A ready-mixed estimate is about 4.5 gallons per 1,000 square feet of board for taping plus three coats. Small rooms almost always need one bucket regardless of the arithmetic, because you cannot buy half a bucket and you will want a second coat on the butt joints."}},{"@type":"Question","name":"Should I add waste to the sheet count?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ten percent is a sensible default for a plain rectangular room. Add more for a room with many openings, a diagonal or angled wall, or a ceiling full of recessed lights, because every cut-off piece has to be big enough to be useful."}},{"@type":"Question","name":"Does this calculator work for ceilings and garages?","acceptedAnswer":{"@type":"Answer","text":"It does if you tell it the room dimensions and include the ceiling. Use a sheet long enough to span the ceiling in one direction where you can, and check local rules for garages: many areas require a fire-rated board between a garage and the house."}}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-12-03","name":"Drywall Calculator","url":"https://www.diy9lives.com/drywall-calculator.html","description":"Work out how many sheets of drywall a room needs, plus joint compound, tape and screws, from the room dimensions and the sheet size you can actually buy.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Drywall Calculator","item":"https://www.diy9lives.com/drywall-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/drywall-calculator.html","mainEntity":[{"@type":"Question","name":"How many screws do I need per sheet of drywall?","acceptedAnswer":{"@type":"Answer","text":"About 32 screws for a 4 by 8 sheet when studs are 16 inches apart and screws go every 12 inches: three rows of 8 down the 8-foot side. A 4 by 12 sheet takes about 48. Buy by weight, roughly one pound per 200 square feet, and keep a box of the next length up."}},{"@type":"Question","name":"Can I hang drywall horizontally instead of vertically?","acceptedAnswer":{"@type":"Answer","text":"Yes, and for walls it is usually better. Horizontal sheets put the long factory edge at the top and bottom and spread joints away from the corners, which is where cracks start. It also means fewer vertical butt joints, which are the slowest ones to finish."}},{"@type":"Question","name":"How much joint compound does a room use?","acceptedAnswer":{"@type":"Answer","text":"A ready-mixed estimate is about 4.5 gallons per 1,000 square feet of board for taping plus three coats. Small rooms almost always need one bucket regardless of the arithmetic, because you cannot buy half a bucket and you will want a second coat on the butt joints."}},{"@type":"Question","name":"Should I add waste to the sheet count?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ten percent is a sensible default for a plain rectangular room. Add more for a room with many openings, a diagonal or angled wall, or a ceiling full of recessed lights, because every cut-off piece has to be big enough to be useful."}},{"@type":"Question","name":"Does this calculator work for ceilings and garages?","acceptedAnswer":{"@type":"Answer","text":"It does if you tell it the room dimensions and include the ceiling. Use a sheet long enough to span the ceiling in one direction where you can, and check local rules for garages: many areas require a fire-rated board between a garage and the house."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50">
+<a class="skip" href="#main">Skip to main content</a>
+<section id="printSheet"></section>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero">
 <div class="ey">Drywall Calculator</div>
@@ -90,6 +152,7 @@ input:focus,select:focus{border-color:var(--yellow)}
   <div class="result-label">Sheets of Drywall</div>
   <div class="result-val" id="dSheets">19</div>
   <div class="result-sub" id="dSub">4 &times; 8 ft sheets, including 10% waste</div>
+  <div class="result-hint">These results use the starting values shown below. Change the measurements to calculate your room.</div>
   <div class="breakdown">
     <div class="bk"><div class="bk-l">Board Area</div><div class="bk-v" id="dArea">586 sq ft</div></div>
     <div class="bk"><div class="bk-l">Joint Compound</div><div class="bk-v" id="dMud">3 gal</div></div>
@@ -99,16 +162,16 @@ input:focus,select:focus{border-color:var(--yellow)}
 </div>
 
 <div class="card">
-  <div class="card-title">&#128207; The Room</div>
+  <h2 class="card-title">&#128207; The Room</h2>
   <div class="grid3">
-    <div class="field"><label>Length (ft)</label><input type="number" id="dLen" value="12" min="1" step="0.5" oninput="calcDrywall()"/></div>
-    <div class="field"><label>Width (ft)</label><input type="number" id="dWid" value="14" min="1" step="0.5" oninput="calcDrywall()"/></div>
-    <div class="field"><label>Wall height (ft)</label><input type="number" id="dHgt" value="8" min="1" step="0.5" oninput="calcDrywall()"/></div>
+    <div class="field"><label for="dLen">Length (ft)</label><input type="number" id="dLen" value="12" min="1" step="0.5" aria-describedby="dMatError" oninput="calcDrywall()"/></div>
+    <div class="field"><label for="dWid">Width (ft)</label><input type="number" id="dWid" value="14" min="1" step="0.5" aria-describedby="dMatError" oninput="calcDrywall()"/></div>
+    <div class="field"><label for="dHgt">Wall height (ft)</label><input type="number" id="dHgt" value="8" min="1" step="0.5" aria-describedby="dMatError" oninput="calcDrywall()"/></div>
   </div>
   <div class="grid3">
-    <div class="field"><label>Doors</label><input type="number" id="dDoors" value="1" min="0" step="1" oninput="calcDrywall()"/></div>
-    <div class="field"><label>Windows</label><input type="number" id="dWins" value="2" min="0" step="1" oninput="calcDrywall()"/></div>
-    <div class="field"><label>Ceiling included?</label>
+    <div class="field"><label for="dDoors">Doors</label><input type="number" id="dDoors" value="1" min="0" step="1" aria-describedby="dMatError" oninput="calcDrywall()"/></div>
+    <div class="field"><label for="dWins">Windows</label><input type="number" id="dWins" value="2" min="0" step="1" aria-describedby="dMatError" oninput="calcDrywall()"/></div>
+    <div class="field"><label for="dCeil">Ceiling included?</label>
       <select id="dCeil" onchange="calcDrywall()">
         <option value="1" selected>Yes, walls and ceiling</option>
         <option value="0">Walls only</option>
@@ -116,7 +179,7 @@ input:focus,select:focus{border-color:var(--yellow)}
     </div>
   </div>
   <div class="grid3">
-    <div class="field"><label>Sheet size</label>
+    <div class="field"><label for="dSheet">Sheet size</label>
       <select id="dSheet" onchange="calcDrywall()">
         <option value="32" selected>4 &times; 8 ft (32 sq ft)</option>
         <option value="36">4 &times; 9 ft (36 sq ft)</option>
@@ -124,46 +187,175 @@ input:focus,select:focus{border-color:var(--yellow)}
         <option value="48">4 &times; 12 ft (48 sq ft)</option>
       </select>
     </div>
-    <div class="field"><label>Waste allowance</label>
+    <div class="field"><label for="dWaste">Waste allowance</label>
       <select id="dWaste" onchange="calcDrywall()">
         <option value="5">5% (simple, square room)</option>
         <option value="10" selected>10% (normal)</option>
         <option value="15">15% (angled, many openings)</option>
       </select>
     </div>
-    <div class="field"><label>Price per sheet ($)</label><input type="number" id="dPrice" value="16" min="0" step="0.5" oninput="calcDrywall()"/></div>
+    <div class="field"><label for="dPrice">Price per sheet ($)</label><input type="number" id="dPrice" value="16" min="0" step="0.5" aria-describedby="dMatError" oninput="calcDrywall()"/></div>
   </div>
 </div>
 
 <div class="card" id="dCostCard">
-  <div class="card-title">&#128176; What to Buy</div>
-  <div id="dBuy" style="font-size:14px;line-height:1.9;color:#aaa"></div>
+  <h2 class="card-title">&#128176; Materials to Buy</h2>
+  <table class="mat-table">
+    <thead><tr><th scope="col">Material</th><th scope="col">Quantity</th></tr></thead>
+    <tbody id="dMatBody"></tbody>
+  </table>
+  <div class="mat-cost" id="dCostLine"></div>
+  <p class="mat-note">Joint compound, tape and screw quantities are estimates from the board area above. They are a starting point for a shopping list, not a guaranteed complete contractor order. A blank door or window count is treated as 0; negative counts are rejected.</p>
+  <div class="mat-error" id="dMatError" role="alert" hidden></div>
+  <div class="mat-actions">
+    <button type="button" class="mat-btn mat-btn-primary" id="dPrintBtn" onclick="printMaterials()">Print Materials List</button>
+    <button type="button" class="mat-btn" id="dCopyBtn" onclick="copyMaterials()">Copy Materials List</button>
+  </div>
+  <div class="mat-feedback" id="dCopyMsg" role="status" aria-live="polite"></div>
 </div>
 
 <div class="tips">
-  <div style="font-size:14px;font-weight:800;margin-bottom:14px">Before you order</div>
+  <h2 style="font-size:14px;font-weight:800;margin-bottom:14px">Before you order</h2>
   <div class="tip"><span class="tip-icon">&#128208;</span><div><strong>Sheet size decides the joint count.</strong> A 12-foot sheet costs more and wastes less, because it replaces a butt joint with a taped factory edge. On a 12-foot wall it is usually the cheaper board.</div></div>
   <div class="tip"><span class="tip-icon">&#128260;</span><div><strong>Buy by the pallet if you can.</strong> Board is priced per sheet but shipped and handled in bundles. Damaged corners come out of your waste allowance, not the supplier's.</div></div>
   <div class="tip"><span class="tip-icon">&#128295;</span><div><strong>Mud is the line people underbuy.</strong> The mud is cheap next to the trip back to the store, and a half-used bucket keeps for months if it is sealed.</div></div>
 </div>
 <script>
+var lastCalc=null;
 function round1(n){return Math.round(n*10)/10;}
+function setInval(id,bad){var el=document.getElementById(id);if(el){if(bad){el.setAttribute('aria-invalid','true');}else{el.removeAttribute('aria-invalid');}}}
+function todayLabel(){return new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function materialsText(){
+  var c=lastCalc;
+  var t='DIY9LIVES — Drywall Calculator: Materials List\n';
+  t+='Generated '+todayLabel()+'\n\n';
+  t+='Room: '+c.len+' × '+c.wid+' ft, '+c.hgt+' ft wall height\n';
+  t+='Openings: '+c.openLine+'\n';
+  t+='Ceiling: '+c.ceilLine+'\n';
+  t+='Sheet size: '+c.sheetLabel+' · waste allowance: '+c.waste+'%\n';
+  t+='Price per sheet: '+(c.priceKnown?'$'+c.price.toFixed(2):'not entered')+'\n';
+  t+='Net area: '+Math.round(c.net)+' sq ft · board area with waste: '+Math.round(c.area)+' sq ft\n\n';
+  t+='MATERIALS TO BUY\n';
+  t+='Drywall sheets: '+c.sheets+' sheet'+(c.sheets===1?'':'s')+' ('+c.sheetLabel+', '+Math.round(c.area)+' sq ft of board including '+c.waste+'% waste)\n';
+  t+='Joint compound: '+round1(c.mud)+' gal estimated — buy '+c.mudBuy+' × 4.5 gal bucket'+(c.mudBuy===1?'':'s')+' ('+round1(c.mudBuy*4.5)+' gal)\n';
+  t+='Drywall tape: '+Math.ceil(c.tapeFt)+' lin ft estimated — buy '+c.tapeRolls+' × 500 ft roll'+(c.tapeRolls===1?'':'s')+' ('+(c.tapeRolls*500)+' ft)\n';
+  t+='Drywall screws: '+c.screwsLb+' lb estimated (1-1/4 inch coarse thread, about 1 lb per 200 sq ft of board)\n\n';
+  t+=(c.priceKnown
+    ? 'Board only at $'+c.price.toFixed(2)+' a sheet: $'+c.boardCost.toFixed(2)+'\n'
+    : 'Board cost not entered — add a price per sheet to estimate it. The quantities above do not depend on the price.\n');
+  t+='Joint compound, tape and screw quantities are estimates from the board area. This is not a guaranteed complete contractor shopping list.\n';
+  return t;
+}
+function copyMaterials(){
+  var msg=document.getElementById('dCopyMsg');
+  if(!lastCalc){
+    msg.className='mat-feedback err';
+    msg.textContent='Nothing to copy yet — enter a room length, width and height greater than zero.';
+    return;
+  }
+  var text=materialsText();
+  var reported=false;
+  var timer=null;
+  function ok(){if(reported){return;}reported=true;if(timer){clearTimeout(timer);}msg.className='mat-feedback';msg.textContent='Materials list copied to the clipboard.';}
+  function fail(){if(reported){return;}reported=true;if(timer){clearTimeout(timer);}msg.className='mat-feedback err';msg.textContent='Could not copy automatically. Select the materials list and copy it by hand.';}
+  function fallback(){
+    if(reported){return;}
+    var done=false;
+    var ta=document.createElement('textarea');
+    ta.value=text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';
+    ta.style.top='0';
+    ta.style.left='-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try{done=document.execCommand('copy');}catch(e){done=false;}
+    document.body.removeChild(ta);
+    if(done){ok();}else{fail();}
+  }
+  msg.className='mat-feedback';
+  msg.textContent='Copying materials list…';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    timer=setTimeout(function(){if(!reported){fallback();}},2000);
+    navigator.clipboard.writeText(text).then(function(){if(!reported){ok();}},function(){if(!reported){fallback();}});
+  }else{
+    fallback();
+  }
+}
+function printMaterials(){
+  var msg=document.getElementById('dCopyMsg');
+  if(!lastCalc){
+    msg.className='mat-feedback err';
+    msg.textContent='Nothing to print yet — enter a room length, width and height greater than zero.';
+    return;
+  }
+  var psDate=document.getElementById('psDate');
+  if(psDate){psDate.textContent='Generated '+todayLabel();}
+  window.print();
+}
 function calcDrywall(){
-  var len=parseFloat(document.getElementById('dLen').value)||0;
-  var wid=parseFloat(document.getElementById('dWid').value)||0;
-  var hgt=parseFloat(document.getElementById('dHgt').value)||0;
-  var doors=parseFloat(document.getElementById('dDoors').value)||0;
-  var wins=parseFloat(document.getElementById('dWins').value)||0;
+  var lenV=parseFloat(document.getElementById('dLen').value);
+  var widV=parseFloat(document.getElementById('dWid').value);
+  var hgtV=parseFloat(document.getElementById('dHgt').value);
+  var doorsRaw=String(document.getElementById('dDoors').value).trim();
+  var winsRaw=String(document.getElementById('dWins').value).trim();
+  var priceRaw=String(document.getElementById('dPrice').value).trim();
+  var doorsBlank=doorsRaw==='';
+  var winsBlank=winsRaw==='';
+  var priceKnown=priceRaw!=='';
+  var doorsV=doorsBlank?0:parseFloat(doorsRaw);
+  var winsV=winsBlank?0:parseFloat(winsRaw);
+  var price=priceKnown?parseFloat(priceRaw):0;
   var ceilOn=document.getElementById('dCeil').value==='1';
   var sheetSf=parseFloat(document.getElementById('dSheet').value);
   var waste=parseFloat(document.getElementById('dWaste').value);
-  var price=parseFloat(document.getElementById('dPrice').value)||0;
+  var sheetLabel=document.getElementById('dSheet').selectedOptions[0].textContent.replace(/\s*\(\d+ sq ft\)/,'');
+  var valid=isFinite(lenV)&&lenV>0&&isFinite(widV)&&widV>0&&isFinite(hgtV)&&hgtV>0&&isFinite(sheetSf)&&sheetSf>0&&isFinite(waste)&&
+    (doorsBlank||(isFinite(doorsV)&&doorsV>=0))&&
+    (winsBlank||(isFinite(winsV)&&winsV>=0))&&
+    (!priceKnown||(isFinite(price)&&price>=0));
 
-  var perimeter=2*(len+wid);
-  var wallRaw=perimeter*hgt;
+  var errEl=document.getElementById('dMatError');
+  var msgEl=document.getElementById('dCopyMsg');
+  var printBtn=document.getElementById('dPrintBtn');
+  var copyBtn=document.getElementById('dCopyBtn');
+
+  if(!valid){
+    lastCalc=null;
+    ['dSheets','dArea','dMud','dTape','dScrews'].forEach(function(id){document.getElementById(id).textContent='—';});
+    document.getElementById('dSub').textContent='Enter the room measurements to see the sheet count';
+    document.getElementById('dMatBody').innerHTML='<tr><td colspan="2"><span class="mat-qty">No materials list yet</span><span class="mat-sub">Enter a room length, width and height greater than zero to calculate what to buy.</span></td></tr>';
+    document.getElementById('dCostLine').textContent='';
+    errEl.hidden=false;
+    var problems=[];
+    if(!isFinite(lenV)||!(lenV>0)||!isFinite(widV)||!(widV>0)||!isFinite(hgtV)||!(hgtV>0)){problems.push('length, width and height must all be greater than zero');}
+    if(!doorsBlank&&!(isFinite(doorsV)&&doorsV>=0)){problems.push('the door count cannot be negative');}
+    if(!winsBlank&&!(isFinite(winsV)&&winsV>=0)){problems.push('the window count cannot be negative');}
+    if(priceKnown&&!(isFinite(price)&&price>=0)){problems.push('the price per sheet cannot be negative');}
+    if(!problems.length){problems.push('length, width and height must all be greater than zero');}
+    setInval('dLen',!(isFinite(lenV)&&lenV>0));
+    setInval('dWid',!(isFinite(widV)&&widV>0));
+    setInval('dHgt',!(isFinite(hgtV)&&hgtV>0));
+    setInval('dDoors',!doorsBlank&&!(isFinite(doorsV)&&doorsV>=0));
+    setInval('dWins',!winsBlank&&!(isFinite(winsV)&&winsV>=0));
+    setInval('dPrice',priceKnown&&!(isFinite(price)&&price>=0));
+    var errText='Fix the measurements first: '+problems.join('; ')+'.';
+    if(errEl.textContent!==errText){errEl.textContent=errText;}
+    printBtn.disabled=true;
+    copyBtn.disabled=true;
+    msgEl.className='mat-feedback';
+    msgEl.textContent='';
+    document.getElementById('printSheet').innerHTML='<div class="ps-head"><div class="ps-brand">DIY<span>9</span>lives</div><div class="ps-title">Drywall Calculator — Materials List</div><div class="ps-date">Generated '+todayLabel()+'</div></div><div class="ps-empty">No materials list yet. Enter the room length, width and height in the calculator, then print.</div>';
+    return;
+  }
+
+  var doors=doorsBlank?0:Math.max(0,doorsV);
+  var wins=winsBlank?0:Math.max(0,winsV);
+  var perimeter=2*(lenV+widV);
+  var wallRaw=perimeter*hgtV;
   var openings=doors*21+wins*15;
   var walls=Math.max(0,wallRaw-openings);
-  var ceiling=ceilOn?len*wid:0;
+  var ceiling=ceilOn?lenV*widV:0;
   var net=walls+ceiling;
   var area=net*(1+waste/100);
 
@@ -173,34 +365,71 @@ function calcDrywall(){
   var tapeFt=area*500/1000;
   var tapeRolls=tapeFt<=0?0:Math.ceil(tapeFt/500);
   var screwsLb=area<=0?0:Math.ceil(area/200);
-  var boardCost=sheets*price;
+  var boardCost=priceKnown?sheets*price:0;
 
   document.getElementById('dSheets').textContent=sheets;
-  document.getElementById('dSub').textContent=
-    document.getElementById('dSheet').selectedOptions[0].textContent.replace(/\s*\(\d+ sq ft\)/,'')+
-    ' sheets, including '+waste+'% waste';
+  document.getElementById('dSub').textContent=sheetLabel+' sheets, including '+waste+'% waste';
   document.getElementById('dArea').textContent=Math.round(area)+' sq ft';
   document.getElementById('dMud').textContent=round1(mud)+' gal';
   document.getElementById('dTape').textContent=tapeRolls+' roll'+(tapeRolls===1?'':'s');
   document.getElementById('dScrews').textContent=screwsLb+' lb';
 
-  var lines='';
-  lines+='Board: <strong style="color:#FFE500">'+sheets+' sheets</strong> at '+sheetSf+' sq ft each = '+(sheets*sheetSf)+' sq ft of board<br>';
-  lines+='Joint compound: <strong style="color:#FFE500">'+round1(mud)+' gallons</strong>'+
-    (mudBuy===1?' (one 4.5 gallon bucket covers it)':' (buy '+mudBuy+' buckets)')+'<br>';
-  lines+='Tape: <strong style="color:#FFE500">'+Math.ceil(tapeFt)+' linear ft</strong>, so '+tapeRolls+' roll'+(tapeRolls===1?'':'s')+' of 500 ft<br>';
-  lines+='Screws: <strong style="color:#FFE500">'+screwsLb+' lb</strong> of 1-1/4 inch coarse-thread<br>';
-  lines+='<span style="display:block;margin-top:8px;padding-top:10px;border-top:1px solid #222">Board cost at $'+price.toFixed(2)+' a sheet: <strong style="color:#FFE500">$'+boardCost.toFixed(2)+'</strong></span>';
-  lines+='<span style="display:block;font-size:12px;color:#666;margin-top:6px">Net area '+Math.round(net)+' sq ft after '+Math.round(openings)+' sq ft of openings. Materials use the area including waste.</span>';
-  document.getElementById('dBuy').innerHTML=lines;
+  var openLine=doors+' door'+(doors===1?'':'s')+', '+wins+' window'+(wins===1?'':'s')+' (21 sq ft per door, 15 sq ft per window deducted)'+((doorsBlank||winsBlank)?'; a blank count is treated as 0':'');
+  var ceilLine=ceilOn?'Included, '+Math.round(ceiling)+' sq ft':'Not included, walls only';
+
+  var rows='';
+  rows+='<tr><th scope="row">Drywall sheets</th><td><span class="mat-qty">'+sheets+' sheet'+(sheets===1?'':'s')+'</span><span class="mat-sub">'+sheetLabel+' sheets · calculated from '+Math.round(area)+' sq ft of board including '+waste+'% waste</span></td></tr>';
+  rows+='<tr><th scope="row">Joint compound</th><td><span class="mat-qty">'+round1(mud)+' gal estimated</span><span class="mat-sub">Buy '+mudBuy+' &times; 4.5 gal bucket'+(mudBuy===1?'':'s')+' ('+round1(mudBuy*4.5)+' gal), taping plus three coats</span></td></tr>';
+  rows+='<tr><th scope="row">Drywall tape</th><td><span class="mat-qty">'+Math.ceil(tapeFt)+' lin ft estimated</span><span class="mat-sub">Buy '+tapeRolls+' &times; 500 ft roll'+(tapeRolls===1?'':'s')+' ('+(tapeRolls*500)+' ft)</span></td></tr>';
+  rows+='<tr><th scope="row">Drywall screws</th><td><span class="mat-qty">'+screwsLb+' lb estimated</span><span class="mat-sub">1-1/4 inch coarse thread, about 1 lb per 200 sq ft of board</span></td></tr>';
+  document.getElementById('dMatBody').innerHTML=rows;
+
+  document.getElementById('dCostLine').innerHTML=(priceKnown
+    ? 'Board cost at $'+price.toFixed(2)+' a sheet: <strong>$'+boardCost.toFixed(2)+'</strong> for board only, not mud, tape or screws.'
+    : '<strong>Board cost not entered.</strong> Add a price per sheet to estimate it; the quantities above do not depend on the price.')
+    +' Net area '+Math.round(net)+' sq ft after '+Math.round(openings)+' sq ft of openings.';
+
+  errEl.hidden=true;
+  if(errEl.textContent!==''){errEl.textContent='';}
+  ['dLen','dWid','dHgt','dDoors','dWins','dPrice'].forEach(function(id){setInval(id,false);});
+  printBtn.disabled=false;
+  copyBtn.disabled=false;
+  msgEl.className='mat-feedback';
+  msgEl.textContent='';
+
+  lastCalc={len:lenV,wid:widV,hgt:hgtV,openLine:openLine,ceilLine:ceilLine,sheetLabel:sheetLabel,waste:waste,price:price,priceKnown:priceKnown,net:net,area:area,openings:openings,sheets:sheets,mud:mud,mudBuy:mudBuy,tapeFt:tapeFt,tapeRolls:tapeRolls,screwsLb:screwsLb,boardCost:boardCost};
+
+  var ps='';
+  ps+='<div class="ps-head"><div class="ps-brand">DIY<span>9</span>lives</div><div class="ps-title">Drywall Calculator — Materials List</div><div class="ps-date" id="psDate">Generated '+todayLabel()+'</div></div>';
+  ps+='<div class="ps-block"><h2>Room and settings</h2><ul>';
+  ps+='<li>Room: '+lenV+' &times; '+widV+' ft, '+hgtV+' ft wall height</li>';
+  ps+='<li>Openings: '+openLine+'</li>';
+  ps+='<li>Ceiling: '+ceilLine+'</li>';
+  ps+='<li>Sheet size: '+sheetLabel+' · waste allowance: '+waste+'% · price per sheet: '+(priceKnown?'$'+price.toFixed(2):'not entered')+'</li>';
+  ps+='<li>Net area '+Math.round(net)+' sq ft · board area with waste '+Math.round(area)+' sq ft</li>';
+  ps+='</ul></div>';
+  ps+='<div class="ps-block"><h2>Materials to buy</h2><table><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>';
+  ps+='<tr><th scope="row">Drywall sheets</th><td><span class="ps-qty">'+sheets+' sheet'+(sheets===1?'':'s')+'</span><span class="ps-sub">'+sheetLabel+' sheets · '+Math.round(area)+' sq ft of board including '+waste+'% waste</span></td></tr>';
+  ps+='<tr><th scope="row">Joint compound</th><td><span class="ps-qty">'+round1(mud)+' gal estimated</span><span class="ps-sub">Buy '+mudBuy+' &times; 4.5 gal bucket'+(mudBuy===1?'':'s')+' ('+round1(mudBuy*4.5)+' gal)</span></td></tr>';
+  ps+='<tr><th scope="row">Drywall tape</th><td><span class="ps-qty">'+Math.ceil(tapeFt)+' lin ft estimated</span><span class="ps-sub">Buy '+tapeRolls+' &times; 500 ft roll'+(tapeRolls===1?'':'s')+' ('+(tapeRolls*500)+' ft)</span></td></tr>';
+  ps+='<tr><th scope="row">Drywall screws</th><td><span class="ps-qty">'+screwsLb+' lb estimated</span><span class="ps-sub">1-1/4 inch coarse thread, about 1 lb per 200 sq ft of board</span></td></tr>';
+  ps+='</tbody></table><div class="ps-cost">'+(priceKnown?'Board only at $'+price.toFixed(2)+' a sheet: $'+boardCost.toFixed(2):'Board cost not entered — add a price per sheet to estimate it. The quantities above do not depend on the price.')+'</div></div>';
+  ps+='<div class="ps-block"><h2>Assumptions</h2><ul>';
+  ps+='<li>Wall area is the room perimeter times wall height; each door deducts 21 sq ft and each window 15 sq ft.</li>';
+  ps+='<li>Joint compound is estimated at 4.5 gallons per 1,000 sq ft of board for taping plus three coats, sold in 4.5 gallon buckets.</li>';
+  ps+='<li>Tape is estimated at 500 ft per 1,000 sq ft of board, sold in 500 ft rolls.</li>';
+  ps+='<li>Screws are estimated by weight at about 1 lb per 200 sq ft of board, not counted one by one.</li>';
+  ps+='<li>Sheet count rounds up to whole sheets; check the sheet and bucket sizes your supplier stocks before ordering.</li>';
+  ps+='</ul><div class="ps-foot">Estimates only. Joint compound, tape and screw quantities are calculated from the board area and are not a guaranteed complete contractor shopping list.</div></div>';
+  document.getElementById('printSheet').innerHTML=ps;
 }
 calcDrywall();
 </script>
-<div class="aff"><div class="aff-t"><strong>Buying a pallet?</strong> Local lumber yards usually beat box stores on 12-foot board and will deliver it.</div><a href="https://www.gypsum.org/" target="_blank" rel="noopener" class="aff-btn">Install guidance &rarr;</a></div>
+<div class="resource"><div class="resource-t"><strong>Buying a pallet?</strong> Local lumber yards usually beat box stores on 12-foot board and will deliver it.</div><a href="https://www.gypsum.org/" target="_blank" rel="noopener" class="resource-btn">Install guidance &rarr;</a></div>
 </div>
 <section class="dy9-info">
 <div class="dy9-card dy9-shot"><h2>How to use it</h2>
-<figure><img src="/img/screens/drywall-calculator.webp" width="1000" height="888" loading="lazy" decoding="async" alt="Drywall calculator showing 19 sheets for a 12 by 14 foot room with an 8 foot ceiling, one door and two windows, plus 2.6 gallons of joint compound, 1 roll of tape and 3 pounds of screws."><figcaption>A 12 &times; 14 ft room with an 8 ft ceiling, one door and two windows: 19 sheets of 4 &times; 8 board, 2.6 gallons of compound, 1 roll of tape. Screenshot captured November 26, 2026 from this page.</figcaption></figure>
+<figure><img src="/img/screens/drywall-calculator.webp" width="1000" height="1748" loading="lazy" decoding="async" alt="Drywall calculator showing 19 sheets and 586 sq ft of board for a 12 by 14 foot room with an 8 foot ceiling, one door and two windows, plus 2.6 gallons of joint compound, 1 roll of tape and 3 pounds of screws."><figcaption>A 12 &times; 14 ft room with an 8 ft ceiling, one door and two windows: 586 sq ft of 4 &times; 8 board with 10% waste, 19 sheets, 2.6 gallons of compound, 1 roll of tape. Screenshot captured December 3, 2026 from this page.</figcaption></figure>
 <ol><li>Measure the room's length, width and ceiling height. Measure floor to ceiling in the middle of the room, not in a corner where the drywall might be out of level.</li><li>Count doors and windows. The calculator deducts 21 sq ft per door and 15 sq ft per window, which is a standard opening rather than your exact one.</li><li>Choose whether the ceiling is part of the job. A ceiling adds length times width and usually changes the sheet length you want.</li><li>Pick the sheet size you can actually buy and carry. A 4 &times; 12 sheet weighs about 70 pounds and will not fit in most cars.</li><li>Read the sheet count first, then the materials list under it. The cost line is board only: mud, tape and screws are priced separately.</li></ol></div>
 
 <div class="dy9-card"><h2>Common mistakes</h2>
@@ -222,7 +451,7 @@ calcDrywall();
 <tr><td>With 10% waste</td><td>586 sq ft</td></tr>
 <tr><td>4 &times; 8 sheets needed</td><td>19</td></tr>
 <tr><td>Joint compound</td><td>2.6 gal (buy a 4.5 gal bucket)</td></tr>
-<tr><td>Tape</td><td>293 ft (one 500 ft roll)</td></tr>
+<tr><td>Tape</td><td>294 ft (one 500 ft roll)</td></tr>
 <tr><td>Screws</td><td>3 lb</td></tr>
 </table>
 <p>Nineteen sheets at $16 is $304 of board. The mud, tape and screws add roughly $60 against that, which is why a board-only estimate feels optimistic at the register. If the same room used 4 &times; 12 sheets at 48 sq ft, the count falls to 13, and the difference is not only price: it is two fewer butt joints per wall to finish.</p></div>
@@ -237,9 +466,10 @@ calcDrywall();
 <li><a href="https://www.gypsum.org/" target="_blank" rel="noopener">Gypsum Association</a>. Installation standards, board thicknesses, and where fire-rated assemblies are required.</li>
 <li><a href="https://www.usg.com/" target="_blank" rel="noopener">USG technical guides</a>. Published joint compound and tape coverage per 1,000 sq ft, and the fastener spacing diagrams.</li>
 </ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 26, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 3, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: paint, flooring, concrete</h2><ul class="dy9-rel"><li><a href="/paint-calculator.html">Paint Calculator</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/concrete-calculator.html">Concrete Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/home-project-quantities.html">Quantities for a weekend project</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

@@ -11,7 +11,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -35,7 +35,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:46px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:1.1}
-.rs{font-size:13px;color:#777;margin-top:8px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:8px}
 .bkd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .bkd.c3{grid-template-columns:repeat(3,1fr)}
 .bkd.c4{grid-template-columns:repeat(4,1fr)}
@@ -75,21 +75,26 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="About DIY9lives — Free Tools for People Who Fix Things Themselves"/>
 <meta name="twitter:description" content="About DIY9lives: free calculators and converters with no login or paywall. Learn why the site exists, where the numbers come from, and how it is funded."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 
 <div class="hero"><div class="ey">About</div><h1>Free tools for people<br>who fix things themselves</h1><p class="sub">No login. No paywall. No BS.</p></div>
@@ -108,7 +113,7 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <p>Dozens of free tools, with more added regularly &mdash; from a mortgage calculator and a tire size calculator to a concrete calculator, a recipe scaler, and a VIN decoder. Everything is free to use with no account and no email required.</p>
 
 <h2>How the tools work</h2>
-<p>Almost every calculation runs right in your browser, so what you type isn't sent to us or stored anywhere. A few tools do reach out to a public service to do their job (for example, the VIN decoder looks up vehicle specs from the U.S. NHTSA database, and the currency converter pulls daily exchange rates). The <a href="/privacy.html">Privacy Policy</a> spells this out.</p>
+<p>Most calculations run entirely in your browser, and this site does not store what you enter. Three tools use an outside service: the VIN decoder sends the VIN to the U.S. NHTSA database, the currency converter requests daily rates and sends the selected base currency but not the amount, and the QR generator loads its library from a CDN while keeping the QR content local. Google Analytics and Google AdSense load on every page. The <a href="/privacy.html">Privacy Policy</a> names each service and links its privacy information.</p>
 
 <h2>Where the numbers come from</h2>
 <ul>
@@ -137,11 +142,12 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <h2>Help shape what gets built next</h2>
 <p>Missing a tool? Found a bug? Something confusing? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdeiTstSH216Kn4kQ_NOQjAt8MamcWDsOe1pTFXKTlSsaDKUg/viewform" target="_blank" rel="noopener">Tell David here</a> or email <a href="mailto:diy9lives@gmail.com">diy9lives@gmail.com</a>. Most of what's on this site started as somebody's request.</p>
 
-<p style="font-size:12px;color:#888;margin-top:22px;padding-top:14px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> See the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+<p style="font-size:12px;color:#888;margin-top:22px;padding-top:14px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 7, 2026.</strong> See the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
 </div>
 
 </div>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 
 </body>
 </html>

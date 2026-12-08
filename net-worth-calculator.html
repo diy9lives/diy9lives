@@ -14,7 +14,7 @@ gtag('config', 'G-0D6KZ606DX');
 <title>Net Worth Calculator — Assets Minus Liabilities</title>
 <meta name="description" content="Free net worth calculator. Add up your assets and liabilities to see your total net worth. No login, nothing saved.">
 <style>
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;}
 a{color:inherit;text-decoration:none;}
@@ -71,21 +71,25 @@ footer a{color:var(--yellow);}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Net Worth Calculator — Free &amp; Private | DIY9lives"/>
 <meta name="twitter:description" content="Free net worth calculator. Add up your assets and liabilities to see your total net worth. No login, nothing saved."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Net Worth Calculator","url":"https://www.diy9lives.com/net-worth-calculator.html","description":"Free net worth calculator. Add up your assets and liabilities to see your total net worth. No login, nothing saved.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Net Worth Calculator","item":"https://www.diy9lives.com/net-worth-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 </head>
 <body>
-<nav><a class="logo" href="/">DIY<span>9</span>lives</a><a class="nav-cta" href="/">All tools &rarr;</a></nav>
-<main>
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Net Worth Calculator</span></nav>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary"><a class="logo" href="/">DIY<span>9</span>lives</a><a class="nav-cta" href="/">All tools &rarr;</a></nav>
+<main id="main">
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Net Worth Calculator</span></nav>
 <h1>Net Worth <em>Calculator</em></h1>
 <p class="sub">Add up what you own and subtract what you owe. Nothing here is saved or sent anywhere &mdash; it's just quick local math.</p>
 
@@ -94,21 +98,21 @@ footer a{color:var(--yellow);}
 <div class="two-col">
 <div>
 <div class="col-title assets">Assets (what you own)</div>
-<div class="row"><label>Cash &amp; savings</label><input type="number" id="aCash" value="5000" oninput="calc()"/></div>
-<div class="row"><label>Investments / brokerage</label><input type="number" id="aInvest" value="15000" oninput="calc()"/></div>
-<div class="row"><label>Retirement accounts (401k/IRA)</label><input type="number" id="aRetire" value="25000" oninput="calc()"/></div>
-<div class="row"><label>Real estate value</label><input type="number" id="aRealEstate" value="0" oninput="calc()"/></div>
-<div class="row"><label>Vehicle value</label><input type="number" id="aVehicle" value="8000" oninput="calc()"/></div>
-<div class="row"><label>Other assets</label><input type="number" id="aOther" value="0" oninput="calc()"/></div>
+<div class="row"><label for="aCash">Cash &amp; savings</label><input type="number" id="aCash" value="5000" oninput="calc()"/></div>
+<div class="row"><label for="aInvest">Investments / brokerage</label><input type="number" id="aInvest" value="15000" oninput="calc()"/></div>
+<div class="row"><label for="aRetire">Retirement accounts (401k/IRA)</label><input type="number" id="aRetire" value="25000" oninput="calc()"/></div>
+<div class="row"><label for="aRealEstate">Real estate value</label><input type="number" id="aRealEstate" value="0" oninput="calc()"/></div>
+<div class="row"><label for="aVehicle">Vehicle value</label><input type="number" id="aVehicle" value="8000" oninput="calc()"/></div>
+<div class="row"><label for="aOther">Other assets</label><input type="number" id="aOther" value="0" oninput="calc()"/></div>
 <div class="col-total"><span>Total assets</span><span id="totalAssets" style="color:var(--green)">$0</span></div>
 </div>
 <div>
 <div class="col-title liab">Liabilities (what you owe)</div>
-<div class="row"><label>Mortgage balance</label><input type="number" id="lMortgage" value="0" oninput="calc()"/></div>
-<div class="row"><label>Auto loans</label><input type="number" id="lAuto" value="6000" oninput="calc()"/></div>
-<div class="row"><label>Student loans</label><input type="number" id="lStudent" value="18000" oninput="calc()"/></div>
-<div class="row"><label>Credit card debt</label><input type="number" id="lCredit" value="2000" oninput="calc()"/></div>
-<div class="row"><label>Other debts</label><input type="number" id="lOther" value="0" oninput="calc()"/></div>
+<div class="row"><label for="lMortgage">Mortgage balance</label><input type="number" id="lMortgage" value="0" oninput="calc()"/></div>
+<div class="row"><label for="lAuto">Auto loans</label><input type="number" id="lAuto" value="6000" oninput="calc()"/></div>
+<div class="row"><label for="lStudent">Student loans</label><input type="number" id="lStudent" value="18000" oninput="calc()"/></div>
+<div class="row"><label for="lCredit">Credit card debt</label><input type="number" id="lCredit" value="2000" oninput="calc()"/></div>
+<div class="row"><label for="lOther">Other debts</label><input type="number" id="lOther" value="0" oninput="calc()"/></div>
 <div class="col-total"><span>Total liabilities</span><span id="totalLiab" style="color:var(--coral)">$0</span></div>
 </div>
 </div>
@@ -181,7 +185,7 @@ footer a{color:var(--yellow);}
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/debt-payoff-planner.html">Debt Payoff Planner</a></li><li><a href="/retirement-calculator.html">Retirement Calculator</a></li><li><a href="/guides/four-percent-withdrawal-rate.html">The 4% rule</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 function fmtMoney(n){ return (n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString(); }
 function calc(){

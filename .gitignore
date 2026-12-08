@@ -1,0 +1,33 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tool and editor metadata
+.freebuff/
+.cloud-attachments/
+.vercel/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated or temporary artifacts
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+deploy-out/
+diy9lives-deploy-*/
+dist/
+build/
+tmp/
+
+# Internal QA evidence: kept locally, never published or committed
+qa-p18/
+qa-p19/
+qa-p26/

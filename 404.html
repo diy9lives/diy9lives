@@ -15,25 +15,28 @@
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50}
 .logo{font-size:20px;font-weight:900;color:#fff;text-decoration:none}.logo span{color:var(--yellow)}
-nav a.nav{color:#666;text-decoration:none;font-size:13px;margin-left:14px}
+nav a.nav{color:#9a9a9a;text-decoration:none;font-size:13px;margin-left:14px}
 main{max-width:760px;margin:0 auto;padding:56px 22px 60px;text-align:center}
 .ey{display:inline-block;background:var(--yellow);color:var(--black);font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:5px 14px;border-radius:99px;margin-bottom:14px}
 h1{font-size:clamp(28px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-height:1.05;margin-bottom:12px}
 p.sub{color:var(--muted);font-size:15px;max-width:520px;margin:0 auto 26px}
-h2{font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#777;margin:26px 0 12px;text-align:left}
+h2{font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#9a9a9a;margin:26px 0 12px;text-align:left}
 .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
 @media(max-width:620px){.links{grid-template-columns:1fr}}
 .links a{display:block;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;color:#ddd;text-decoration:none;font-size:14px}
 .links a:hover{border-color:#444}
 .links a b{display:block;color:#fff;font-size:15px;margin-bottom:3px}
 .links a span{color:#888;font-size:13px}
-footer{max-width:760px;margin:0 auto;padding:26px 22px 40px;border-top:1px solid var(--border);text-align:center;font-size:13px;color:#666}
+footer{max-width:760px;margin:0 auto;padding:26px 22px 40px;border-top:1px solid var(--border);text-align:center;font-size:13px;color:#9a9a9a}
 footer a{color:#888;text-decoration:none;margin:0 8px}
-</style>
+
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 </head>
 <body>
-<nav><a class="logo" href="/">DIY<span>9</span>lives</a><span><a class="nav" href="/guides.html">Guides</a><a class="nav" href="/">All tools</a></span></nav>
-<main>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary"><a class="logo" href="/">DIY<span>9</span>lives</a><span><a class="nav" href="/guides.html">Guides</a><a class="nav" href="/">All tools</a></span></nav>
+<main id="main">
 <div class="ey">404</div>
 <h1>That page isn't here.</h1>
 <p class="sub">The link may be old, or the address may have a typo. Everything on the site is reachable from the list below.</p>

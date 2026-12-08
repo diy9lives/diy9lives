@@ -10,7 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -27,7 +27,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
 .tabbtn.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
 .field{margin-bottom:14px}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
-#qrbox{display:flex;justify-content:center;padding:16px;background:#fff;border-radius:12px;margin:0 auto 16px;max-width:270px}
+#qrbox{display:flex;justify-content:center;padding:16px;background:#fff;border-radius:12px;margin:0 auto 16px;max-width:270px;height:auto!important}
+#qrbox img,#qrbox canvas{max-width:100%;height:auto}
+@media(max-width:600px){#qrbox{max-width:100%}}
 .btn{width:100%;padding:13px;border-radius:10px;border:none;background:var(--yellow);color:#000;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;margin-top:8px;transition:all 0.2s}
 .btn:hover{background:#f5dc00;transform:translateY(-1px)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -37,6 +39,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
 .tip strong{color:var(--white)}
 .ti{font-size:18px;flex-shrink:0}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}</style>
@@ -52,47 +57,52 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="QR Code Generator — Free PNG, No Watermark"/>
 <meta name="twitter:description" content="Generate a free QR code for any URL, text, or Wi-Fi login. No login, no watermark, download as PNG instantly."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"QR Code Generator","url":"https://www.diy9lives.com/qr-code-generator.html","description":"Generate a free QR code for any URL, text, or Wi-Fi login. No login, no watermark, download as PNG instantly.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"QR Code Generator","item":"https://www.diy9lives.com/qr-code-generator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/qr-code-generator.html","mainEntity":[{"@type":"Question","name":"Do QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"Not the ones made here. The content is encoded directly, so the code works for as long as the thing it points to exists. Codes from subscription services that redirect through their own domain stop working when you stop paying."}},{"@type":"Question","name":"Can I change the link after printing?","acceptedAnswer":{"@type":"Answer","text":"Only if you used a redirect service. A static code like this one is fixed at the moment it is generated."}},{"@type":"Question","name":"Why will my phone not scan it?","acceptedAnswer":{"@type":"Answer","text":"Usually contrast or size. Dark code on a light background, printed large enough, with white space around it, is what scanners need. A dark-mode background or a low-contrast colour pair defeats most cameras."}},{"@type":"Question","name":"Should I use a logo in the middle?","acceptedAnswer":{"@type":"Answer","text":"Small, and only at the higher error-correction settings. The middle is the part most likely to be damaged and the part a logo covers."}},{"@type":"Question","name":"Is a Wi-Fi code secure?","acceptedAnswer":{"@type":"Answer","text":"It hands the password to anyone who can see it. Print it for a guest network, never for the one your own devices use."}}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-12-07","name":"QR Code Generator","url":"https://www.diy9lives.com/qr-code-generator.html","description":"Generate a free QR code for any URL, text, or Wi-Fi login. No login, no watermark, download as PNG instantly.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"QR Code Generator","item":"https://www.diy9lives.com/qr-code-generator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/qr-code-generator.html","mainEntity":[{"@type":"Question","name":"Do QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"Not the ones made here. The content is encoded directly, so the code works for as long as the thing it points to exists. Codes from subscription services that redirect through their own domain stop working when you stop paying."}},{"@type":"Question","name":"Can I change the link after printing?","acceptedAnswer":{"@type":"Answer","text":"Only if you used a redirect service. A static code like this one is fixed at the moment it is generated."}},{"@type":"Question","name":"Why will my phone not scan it?","acceptedAnswer":{"@type":"Answer","text":"Usually contrast or size. Dark code on a light background, printed large enough, with white space around it, is what scanners need. A dark-mode background or a low-contrast colour pair defeats most cameras."}},{"@type":"Question","name":"Should I use a logo in the middle?","acceptedAnswer":{"@type":"Answer","text":"Small, and only at the higher error-correction settings. The middle is the part most likely to be damaged and the part a logo covers."}},{"@type":"Question","name":"Is a Wi-Fi code secure?","acceptedAnswer":{"@type":"Answer","text":"It hands the password to anyone who can see it. Print it for a guest network, never for the one your own devices use."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
-<div class="hero"><div class="ey">QR Code Generator</div><h1>Turn anything into<br>a scannable QR code</h1><p class="sub">Links, plain text, or Wi-Fi logins. Generated instantly in your browser &mdash; nothing is sent anywhere.</p></div>
+<div class="hero"><div class="ey">QR Code Generator</div><h1>Turn anything into<br>a scannable QR code</h1><p class="sub">Links, plain text, or Wi-Fi logins. Generated in your browser, and your content stays on your device.</p></div>
 
 <div class="card">
-  <div class="tabs">
-    <button class="tabbtn active" id="tab-url" onclick="setMode('url')">Website URL</button>
-    <button class="tabbtn" id="tab-text" onclick="setMode('text')">Plain Text</button>
-    <button class="tabbtn" id="tab-wifi" onclick="setMode('wifi')">Wi-Fi</button>
+  <div class="tabs" role="group" aria-label="QR code content type">
+    <button class="tabbtn active" id="tab-url" aria-pressed="true" onclick="setMode('url')">Website URL</button>
+    <button class="tabbtn" id="tab-text" aria-pressed="false" onclick="setMode('text')">Plain Text</button>
+    <button class="tabbtn" id="tab-wifi" aria-pressed="false" onclick="setMode('wifi')">Wi-Fi</button>
   </div>
 
   <div id="mode-url">
-    <div class="field"><label>Website URL</label><input type="text" id="urlInput" value="https://" oninput="genQR()"/></div>
+    <div class="field"><label for="urlInput">Website URL</label><input type="text" id="urlInput" value="https://" oninput="genQR()"/></div>
   </div>
   <div id="mode-text" style="display:none">
-    <div class="field"><label>Text</label><textarea id="textInput" rows="3" oninput="genQR()" placeholder="Type anything..."></textarea></div>
+    <div class="field"><label for="textInput">Text</label><textarea id="textInput" rows="3" oninput="genQR()" placeholder="Type anything..."></textarea></div>
   </div>
   <div id="mode-wifi" style="display:none">
     <div class="grid2">
-      <div class="field"><label>Network Name (SSID)</label><input type="text" id="wifiSsid" oninput="genQR()" placeholder="MyHomeWiFi"/></div>
-      <div class="field"><label>Password</label><input type="text" id="wifiPass" oninput="genQR()" placeholder="password123"/></div>
+      <div class="field"><label for="wifiSsid">Network Name (SSID)</label><input type="text" id="wifiSsid" oninput="genQR()" placeholder="MyHomeWiFi"/></div>
+      <div class="field"><label for="wifiPass">Password</label><input type="text" id="wifiPass" oninput="genQR()" placeholder="password123"/></div>
     </div>
-    <div class="field"><label>Security</label><select id="wifiSec" onchange="genQR()"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">None (open network)</option></select></div>
+    <div class="field"><label for="wifiSec">Security</label><select id="wifiSec" onchange="genQR()"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">None (open network)</option></select></div>
   </div>
 
-  <div class="field" style="margin-top:4px"><label>Size</label>
+  <div class="field" style="margin-top:4px"><label for="sizeSel">Size</label>
     <select id="sizeSel" onchange="genQR()">
       <option value="200">Small (200px)</option>
       <option value="300" selected>Medium (300px)</option>
@@ -105,10 +115,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
   <div id="qrbox"></div>
   <button class="btn" onclick="downloadQR()">&#11015; Download PNG</button>
 </div>
+<p style="font-size:12px;color:#9a9a9a;line-height:1.6;margin:0 0 18px">The library comes from cdnjs, a Cloudflare CDN. Cloudflare sees the request and your IP address, not the content you type. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" style="color:#FFE500">Cloudflare privacy policy</a>.</p>
 
 <div class="tips">
   <div style="font-size:14px;font-weight:800;margin-bottom:14px">How this works</div>
-  <div class="tip"><span class="ti">&#128274;</span><div><strong>100% client-side.</strong> The QR code is generated entirely in your browser. Nothing you type is ever sent to a server.</div></div>
+  <div class="tip"><span class="ti">&#128274;</span><div><strong>Your content stays local.</strong> The QR code is generated in your browser from the text you type. The page does load its QR library from a CDN; that request does not include your content.</div></div>
   <div class="tip"><span class="ti">&#128241;</span><div><strong>Wi-Fi QR codes</strong> let guests join your network by scanning &mdash; no typing a password out loud or spelling it over text.</div></div>
   <div class="tip"><span class="ti">&#8734;</span><div><strong>QR codes don't expire.</strong> Once generated, the code works forever as long as the underlying link or data stays valid.</div></div>
 </div>
@@ -121,6 +132,7 @@ function setMode(m){
   ["url","text","wifi"].forEach(function(k){
     document.getElementById("mode-"+k).style.display = k===m?"block":"none";
     document.getElementById("tab-"+k).classList.toggle("active",k===m);
+    document.getElementById("tab-"+k).setAttribute("aria-pressed",k===m?"true":"false");
   });
   genQR();
 }
@@ -177,6 +189,103 @@ window.addEventListener("load",genQR);
 </table>
 <p>The code encodes a short structured string rather than a link: the security type, the network name and the password, separated by semicolons. A phone camera that recognises the format offers to join the network without anyone typing the password. Print it at no smaller than about an inch square for a table card; a code squeezed to fit a business card is the most common reason a scan fails.</p></div>
 
+<figure class="viz-fig">
+<svg viewBox="0 0 280 268" role="img" aria-labelledby="qr-figure-title qr-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="qr-figure-title">The margin is part of the code</title>
+<desc id="qr-figure-desc">A cropped symbol next to one that keeps four light modules of margin on every side. The left code has no quiet zone for a scanner to find; the right one does. Level M recovers about 15 percent of a damaged pattern.</desc>
+<text x="8" y="18" font-size="14" font-weight="700" fill="#FAFAFA">The margin is part of the code</text>
+<text x="8" y="36" font-size="13" fill="#9a9a9a">Four white modules on every side</text>
+<rect x="8" y="64" width="110" height="110" fill="#f2f2f2"/>
+<rect x="8" y="64" width="36.7" height="36.7" fill="#111"/>
+<rect x="15.3" y="71.3" width="22" height="22" fill="#f2f2f2"/>
+<rect x="22.7" y="78.7" width="7.3" height="7.3" fill="#111"/>
+<rect x="81.3" y="64" width="36.7" height="36.7" fill="#111"/>
+<rect x="88.7" y="71.3" width="22" height="22" fill="#f2f2f2"/>
+<rect x="95.9" y="78.7" width="7.3" height="7.3" fill="#111"/>
+<rect x="8" y="137.3" width="36.7" height="36.7" fill="#111"/>
+<rect x="15.3" y="144.7" width="22" height="22" fill="#f2f2f2"/>
+<rect x="22.7" y="152" width="7.3" height="7.3" fill="#111"/>
+<rect x="49.9" y="105.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="60.4" y="105.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="70.9" y="105.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="55.1" y="111.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="65.6" y="111.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="76.1" y="111.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="49.9" y="116.4" width="5.2" height="5.2" fill="#111"/>
+<rect x="60.4" y="116.4" width="5.2" height="5.2" fill="#111"/>
+<rect x="70.9" y="116.4" width="5.2" height="5.2" fill="#111"/>
+<rect x="55.1" y="121.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="65.6" y="121.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="76.1" y="121.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="49.9" y="126.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="60.4" y="126.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="70.9" y="126.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="55.1" y="132.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="65.6" y="132.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="76.1" y="132.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="49.9" y="142.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="60.4" y="142.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="70.9" y="142.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="55.1" y="147.8" width="5.2" height="5.2" fill="#111"/>
+<rect x="65.6" y="147.8" width="5.2" height="5.2" fill="#111"/>
+<rect x="76.1" y="147.8" width="5.2" height="5.2" fill="#111"/>
+<rect x="49.9" y="153.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="60.4" y="153.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="70.9" y="153.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="55.1" y="158.3" width="5.2" height="5.2" fill="#111"/>
+<rect x="65.6" y="158.3" width="5.2" height="5.2" fill="#111"/>
+<rect x="76.1" y="158.3" width="5.2" height="5.2" fill="#111"/>
+<rect x="8" y="64" width="110" height="110" fill="none" stroke="#FF4D4D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="146" y="52" width="134" height="134" fill="#f2f2f2"/>
+<rect x="158" y="64" width="36.7" height="36.7" fill="#111"/>
+<rect x="165.3" y="71.3" width="22" height="22" fill="#f2f2f2"/>
+<rect x="172.7" y="78.7" width="7.3" height="7.3" fill="#111"/>
+<rect x="231.3" y="64" width="36.7" height="36.7" fill="#111"/>
+<rect x="238.7" y="71.3" width="22" height="22" fill="#f2f2f2"/>
+<rect x="245.9" y="78.7" width="7.3" height="7.3" fill="#111"/>
+<rect x="158" y="137.3" width="36.7" height="36.7" fill="#111"/>
+<rect x="165.3" y="144.7" width="22" height="22" fill="#f2f2f2"/>
+<rect x="172.7" y="152" width="7.3" height="7.3" fill="#111"/>
+<rect x="199.9" y="105.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="210.4" y="105.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="220.9" y="105.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="205.1" y="111.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="215.6" y="111.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="226.1" y="111.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="199.9" y="116.4" width="5.2" height="5.2" fill="#111"/>
+<rect x="210.4" y="116.4" width="5.2" height="5.2" fill="#111"/>
+<rect x="220.9" y="116.4" width="5.2" height="5.2" fill="#111"/>
+<rect x="205.1" y="121.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="215.6" y="121.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="226.1" y="121.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="199.9" y="126.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="210.4" y="126.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="220.9" y="126.9" width="5.2" height="5.2" fill="#111"/>
+<rect x="205.1" y="132.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="215.6" y="132.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="226.1" y="132.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="199.9" y="142.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="210.4" y="142.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="220.9" y="142.6" width="5.2" height="5.2" fill="#111"/>
+<rect x="205.1" y="147.8" width="5.2" height="5.2" fill="#111"/>
+<rect x="215.6" y="147.8" width="5.2" height="5.2" fill="#111"/>
+<rect x="226.1" y="147.8" width="5.2" height="5.2" fill="#111"/>
+<rect x="199.9" y="153.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="210.4" y="153.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="220.9" y="153.1" width="5.2" height="5.2" fill="#111"/>
+<rect x="205.1" y="158.3" width="5.2" height="5.2" fill="#111"/>
+<rect x="215.6" y="158.3" width="5.2" height="5.2" fill="#111"/>
+<rect x="226.1" y="158.3" width="5.2" height="5.2" fill="#111"/>
+<rect x="146" y="52" width="134" height="134" fill="none" stroke="#FFE500" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="8" y="202" font-size="13" font-weight="700" fill="#FF4D4D">No margin</text>
+<text x="8" y="220" font-size="13" fill="#9a9a9a">fails at the edge</text>
+<text x="146" y="202" font-size="13" font-weight="700" fill="#FFE500">4-module margin</text>
+<text x="146" y="220" font-size="13" fill="#9a9a9a">the quiet zone</text>
+<text x="8" y="244" font-size="13" fill="#9a9a9a">Level M: about 15% damage tolerance.</text>
+<text x="8" y="262" font-size="13" fill="#9a9a9a">Test the print with your own phone.</text>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">Both codes carry the same content, a Wi-Fi login like the Caf&#233; Guest example above. The left code is cropped to its modules, which is the most common reason a scan fails; the right one keeps the four-module quiet zone the QR specification calls for. Level M, the setting this page uses, can still be read when about 15% of the pattern is damaged. A QR code carries data only: it does not verify where a destination points.</figcaption>
+</figure>
 <div class="dy9-card"><h2>Why some codes fail to scan</h2>
 <p>A QR code is a grid of squares with an error-correction level baked in. This page uses level M, which is the middle setting and can still be read when part of the pattern is damaged or covered. That tolerance is why a code with a logo in the middle still works, and why a slightly smudged print is usually fine.</p>
 <p>Density and size trade against each other. More characters means more modules in the same square, so each module is smaller and harder for a camera to resolve at a distance. A long URL printed small is the classic failure. If a code must be scanned from far away, shorten the URL first and print the code larger.</p>
@@ -202,9 +311,10 @@ window.addEventListener("load",genQR);
 <h3>Should I use a logo in the middle?</h3><p>Small, and only at the higher error-correction settings. The middle is the part most likely to be damaged and the part a logo covers.</p>
 <h3>Is a Wi-Fi code secure?</h3><p>It hands the password to anyone who can see it. Print it for a guest network, never for the one your own devices use.</p></div>
 <div class="dy9-card"><h2>Error correction and the QR standard</h2><p>QR Code is a registered trademark and a real specification. Denso Wave’s own site is the inventor’s description.</p><ul><li><a href="https://www.qrcode.com/en/about/" target="_blank" rel="noopener">Denso Wave, about QR Code</a>. What the code is. Level M’s roughly 15% recovery is part of the QR specification this generator selects.</li></ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 26, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 7, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: word counter, unit price, invoice</h2><ul class="dy9-rel"><li><a href="/password-checker.html">Password Checker</a></li><li><a href="/vin-decoder.html">VIN Decoder</a></li><li><a href="/unit-converter.html">Unit Converter</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

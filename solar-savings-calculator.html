@@ -14,7 +14,7 @@ gtag('config', 'G-0D6KZ606DX');
 <title>Solar Savings Calculator — System Size and Payback</title>
 <meta name="description" content="Free solar savings calculator. Estimate system size, upfront cost, payback period, and 25-year savings based on your electric bill.">
 <style>
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;}
 a{color:inherit;text-decoration:none;}
@@ -71,32 +71,36 @@ footer a{color:var(--green);}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Solar Panel Savings Calculator — Payback Period &amp; ROI | DIY9lives"/>
 <meta name="twitter:description" content="Free solar savings calculator. Estimate system size, upfront cost, payback period, and 25-year savings based on your electric bill."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Solar Panel Savings Calculator","url":"https://www.diy9lives.com/solar-savings-calculator.html","description":"Free solar savings calculator. Estimate system size, upfront cost, payback period, and 25-year savings based on your electric bill.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Solar Panel Savings Calculator","item":"https://www.diy9lives.com/solar-savings-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/solar-savings-calculator.html","mainEntity":[{"@type":"Question","name":"Why does the incentive box start at zero?","acceptedAnswer":{"@type":"Answer","text":"Because a credit you cannot claim should not improve the payback. Enter a percentage only for an incentive you have confirmed you qualify for, and check whether it is a credit, a rebate, or a performance payment."}},{"@type":"Question","name":"Is the federal credit still available?","acceptedAnswer":{"@type":"Answer","text":"For homeowner-owned systems placed in service after December 31, 2025, the residential clean energy credit does not apply. State and utility programs vary. Check the IRS page and your state energy office rather than an installer's summary."}},{"@type":"Question","name":"What are peak sun hours?","acceptedAnswer":{"@type":"Answer","text":"A way of expressing daily solar energy as the number of hours at full strength the sun would need to deliver it. Four to five is typical for much of the continental United States; the southwest runs higher and the northeast lower."}},{"@type":"Question","name":"Does the calculator account for net metering?","acceptedAnswer":{"@type":"Answer","text":"Only implicitly. It assumes year-one savings equal your bill. A favorable net-metering rule can help, and a poor one that buys exports at a low rate will reduce the real savings."}},{"@type":"Question","name":"What about a lease or a power purchase agreement?","acceptedAnswer":{"@type":"Answer","text":"Then you do not own the system and the federal tax credit is not yours. A lease payment is a different calculation, and the incentive field should stay at zero."}},{"@type":"Question","name":"How long do the panels last?","acceptedAnswer":{"@type":"Answer","text":"Modules commonly carry production warranties of 25 years, and inverters often need replacing sooner. This page's 25-year window is a planning horizon, not a lifespan guarantee."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 </head>
 <body>
-<nav><a class="logo" href="/">DIY<span>9</span>lives</a><a class="nav-cta" href="/">All tools &rarr;</a></nav>
-<main>
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Solar Panel Savings Calculator</span></nav>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary"><a class="logo" href="/">DIY<span>9</span>lives</a><a class="nav-cta" href="/">All tools &rarr;</a></nav>
+<main id="main">
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Solar Panel Savings Calculator</span></nav>
 <h1>Solar Panel Savings <em>Calculator</em></h1>
 <p class="sub">Enter your electric bill and location details to estimate system size, upfront cost, payback period, and 25-year savings. Add any incentives you qualify for.</p>
 
 <div class="card">
 <h2>Your electricity use <span class="badge">Free</span></h2>
 <div class="grid2">
-<div class="field"><label>Average monthly electric bill ($)</label><input type="number" id="inBill" value="150" oninput="calc()"/></div>
-<div class="field"><label>Your cost per kWh ($)</label><input type="number" id="inKwh" value="0.16" step="0.01" oninput="calc()"/></div>
+<div class="field"><label for="inBill">Average monthly electric bill ($)</label><input type="number" id="inBill" value="150" oninput="calc()"/></div>
+<div class="field"><label for="inKwh">Your cost per kWh ($)</label><input type="number" id="inKwh" value="0.16" step="0.01" oninput="calc()"/></div>
 </div>
 <div class="field" style="margin-top:14px;">
-<label>Peak sun hours per day (your region)</label>
+<label for="inSun">Peak sun hours per day (your region)</label>
 <select id="inSun" onchange="calc()">
 <option value="3.5">Low sun (Northeast, Pacific NW) &mdash; ~3.5 hrs</option>
 <option value="4.5" selected>Moderate sun (Midwest, Mid-Atlantic) &mdash; ~4.5 hrs</option>
@@ -108,11 +112,11 @@ footer a{color:var(--green);}
 <div class="card">
 <h2>System &amp; incentive assumptions</h2>
 <div class="grid2">
-<div class="field"><label>Installed cost per watt ($)</label><input type="number" id="inCostW" value="2.80" step="0.05" oninput="calc()"/></div>
-<div class="field"><label>Incentive / tax credit (%)</label><input type="number" id="inCredit" value="0" oninput="calc()"/></div>
+<div class="field"><label for="inCostW">Installed cost per watt ($)</label><input type="number" id="inCostW" value="2.80" step="0.05" oninput="calc()"/></div>
+<div class="field"><label for="inCredit">Incentive / tax credit (%)</label><input type="number" id="inCredit" value="0" oninput="calc()"/></div>
 </div>
 <p class="hint" style="margin-top:10px;">The 30% federal homeowner solar credit ended for systems installed after December 31, 2025, so this starts at 0%. Enter a percentage only if you have a system placed in service by then, a carried-forward credit, or another incentive (state, local, or utility) you want to include.</p>
-<div class="field" style="margin-top:14px;"><label>Expected annual utility rate increase (%)</label><input type="number" id="inInfl" value="3" step="0.1" oninput="calc()"/></div>
+<div class="field" style="margin-top:14px;"><label for="inInfl">Expected annual utility rate increase (%)</label><input type="number" id="inInfl" value="3" step="0.1" oninput="calc()"/></div>
 </div>
 
 <div class="result-hero">
@@ -186,7 +190,7 @@ footer a{color:var(--green);}
 <p>Sun hours and production losses are simplified here. These are the sources to check before signing anything.</p>
 <ul>
 <li><a href="https://www.energy.gov/energysaver/solar-energy-homeowners" target="_blank" rel="noopener">Department of Energy, solar energy for homeowners</a>. How to shop an installer and what a lease does to the credits.</li>
-<li><a href="https://pvwatts.nrel.gov/" target="_blank" rel="noopener">NREL PVWatts calculator</a>. Site-specific production from an address, tilt, and azimuth.</li>
+<li><a href="https://pvwatts.nlr.gov/pvwatts.php" target="_blank" rel="noopener">NREL PVWatts calculator</a>. Site-specific production from an address, tilt, and azimuth.</li>
 <li><a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a" target="_blank" rel="noopener">EIA, average retail price of electricity</a>. State average rates when the cents-per-kWh line is hard to find on your bill.</li>
 <li><a href="https://www.irs.gov/credits-deductions/residential-clean-energy-credit" target="_blank" rel="noopener">IRS, residential clean energy credit</a>. What the credit covered and the cutoff for systems placed in service after 2025.</li>
 </ul>
@@ -194,7 +198,7 @@ footer a{color:var(--green);}
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/solar-payback.html">Solar payback</a></li><li><a href="/ev-vs-gas-cost-calculator.html">EV vs. Gas Cost Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/btu-calculator.html">AC Size (BTU) Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 function fmtMoney(n){ return '$'+Math.round(n).toLocaleString(); }
 function calc(){

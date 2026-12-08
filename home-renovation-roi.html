@@ -11,7 +11,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:900px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:40px}
@@ -28,7 +28,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px}
 .result-label{font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .result-val{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.result-sub{font-size:13px;color:#666;margin-top:8px}
+.result-sub{font-size:13px;color:#9a9a9a;margin-top:8px}
 .breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bk-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -38,9 +38,10 @@ input:focus,select:focus{border-color:var(--yellow)}
 .tip:last-child{margin:0;padding:0;border:none}
 .tip-icon{font-size:18px;flex-shrink:0}
 .tip strong{color:var(--white)}
-.aff{background:linear-gradient(135deg,#1a0533,#0d1333);border:1px solid #7c3aed44;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
-.aff-t{font-size:13px;color:#c4b5fd}.aff-t strong{color:#fff}
-.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.resource{background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
+.resource-t{font-size:13px;color:#b3b3b3}.resource-t strong{color:#fff}
+.resource-btn{padding:9px 18px;border-radius:8px;background:#1c1c1c;color:#FAFAFA;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:inset 0 0 0 1px #333}
+.resource-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 .slider{width:100%;accent-color:var(--yellow);margin-top:6px}
 .sl-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .range-val{color:var(--yellow);font-weight:700}
@@ -65,33 +66,37 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Home Renovation ROI Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate return on investment for any home improvement project. See which renovations add the most value at resale."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Home Renovation ROI Calculator","url":"https://www.diy9lives.com/home-renovation-roi.html","description":"Calculate return on investment for any home improvement project. See which renovations add the most value at resale.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Home Renovation ROI Calculator","item":"https://www.diy9lives.com/home-renovation-roi.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/home-renovation-roi.html","mainEntity":[{"@type":"Question","name":"Where do the return rates come from?","acceptedAnswer":{"@type":"Answer","text":"They are national averages built into the tool, by project type. They are a starting point, not a local appraisal; ask an agent who sells in your area for the number that applies to you."}},{"@type":"Question","name":"Is any renovation a guaranteed profit?","acceptedAnswer":{"@type":"Answer","text":"No. Even the highest-returning projects usually recover less than their cost. The exceptions are repairs that fix a defect a buyer would otherwise discount."}},{"@type":"Question","name":"Should I renovate before selling?","acceptedAnswer":{"@type":"Answer","text":"Only if something is actively putting buyers off. Cosmetic work and repairs usually pay for themselves in time on market; a full kitchen rarely pays back in cash."}},{"@type":"Question","name":"Does the calculator account for added square footage?","acceptedAnswer":{"@type":"Answer","text":"Only through the rate you choose. An addition changes the house, so use the custom field with a local estimate rather than a national average."}},{"@type":"Question","name":"What about permits and inspections?","acceptedAnswer":{"@type":"Answer","text":"They are part of the cost you enter. Unpermitted work is a discount at resale, not a saving."}}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-12-07","name":"Home Renovation ROI Calculator","url":"https://www.diy9lives.com/home-renovation-roi.html","description":"Calculate return on investment for any home improvement project. See which renovations add the most value at resale.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Home Renovation ROI Calculator","item":"https://www.diy9lives.com/home-renovation-roi.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/home-renovation-roi.html","mainEntity":[{"@type":"Question","name":"Where do the return rates come from?","acceptedAnswer":{"@type":"Answer","text":"They are national averages built into the tool, by project type. They are a starting point, not a local appraisal; ask an agent who sells in your area for the number that applies to you."}},{"@type":"Question","name":"Is any renovation a guaranteed profit?","acceptedAnswer":{"@type":"Answer","text":"No. Even the highest-returning projects usually recover less than their cost. The exceptions are repairs that fix a defect a buyer would otherwise discount."}},{"@type":"Question","name":"Should I renovate before selling?","acceptedAnswer":{"@type":"Answer","text":"Only if something is actively putting buyers off. Cosmetic work and repairs usually pay for themselves in time on market; a full kitchen rarely pays back in cash."}},{"@type":"Question","name":"Does the calculator account for added square footage?","acceptedAnswer":{"@type":"Answer","text":"Only through the rate you choose. An addition changes the house, so use the custom field with a local estimate rather than a national average."}},{"@type":"Question","name":"What about permits and inspections?","acceptedAnswer":{"@type":"Answer","text":"They are part of the cost you enter. Unpermitted work is a discount at resale, not a saving."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero">
 <div class="ey">Home Renovation ROI</div>
 <h1>Which renovations actually<br>pay off at resale?</h1>
-<p class="sub">Enter your project and cost. See exactly how much value it adds based on national average return rates.</p>
+<p class="sub">Enter your project and cost. See how much value it may add, using conservative planning factors rather than current national averages.</p>
 </div>
 
 <div class="result-big">
   <div class="result-label">Estimated ROI at Resale</div>
   <div class="result-val" id="rROI">0%</div>
-  <div class="result-sub" id="rSub">Based on national average return rates</div>
+  <div class="result-sub" id="rSub">Based on conservative planning factors</div>
   <div class="breakdown">
     <div class="bk"><div class="bk-l">Cost</div><div class="bk-v" id="rCost">$0</div></div>
     <div class="bk"><div class="bk-l">Value Added</div><div class="bk-v green" id="rVal">$0</div></div>
@@ -100,7 +105,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 </div>
 <div class="card">
   <div class="card-title">&#127968; Renovation Details</div>
-  <div class="field"><label>Project type</label>
+  <div class="field"><label for="rType">Project type</label>
     <select id="rType" onchange="calcReno()">
       <option value="0.74">Kitchen remodel (mid-range)</option>
       <option value="0.58">Kitchen remodel (major)</option>
@@ -119,16 +124,16 @@ input:focus,select:focus{border-color:var(--yellow)}
     </select>
   </div>
   <div class="grid2">
-    <div class="field"><label>Estimated project cost ($)</label><input type="number" id="rCostIn" value="25000" oninput="calcReno()"/></div>
-    <div class="field"><label>Custom ROI % (if custom)</label><input type="number" id="rCustom" value="65" oninput="calcReno()"/></div>
-    <div class="field"><label>Home current value ($)</label><input type="number" id="rHomeVal" value="400000" oninput="calcReno()"/></div>
-    <div class="field"><label>Years until you sell</label><input type="number" id="rYears" value="5" min="1" oninput="calcReno()"/></div>
+    <div class="field"><label for="rCostIn">Estimated project cost ($)</label><input type="number" id="rCostIn" value="25000" oninput="calcReno()"/></div>
+    <div class="field"><label for="rCustom">Custom ROI % (if custom)</label><input type="number" id="rCustom" value="65" oninput="calcReno()"/></div>
+    <div class="field"><label for="rHomeVal">Home current value ($)</label><input type="number" id="rHomeVal" value="400000" oninput="calcReno()"/></div>
+    <div class="field"><label for="rYears">Years until you sell</label><input type="number" id="rYears" value="5" min="1" oninput="calcReno()"/></div>
   </div>
 </div>
 <div class="tips">
   <div style="font-size:14px;font-weight:800;margin-bottom:14px">Home improvement ROI facts</div>
-  <div class="tip"><span class="tip-icon">&#127968;</span><div><strong>Kitchen and bathrooms drive the most value.</strong> Buyers pay a premium for updated kitchens. A mid-range kitchen remodel returns ~74 cents per dollar spent.</div></div>
-  <div class="tip"><span class="tip-icon">&#128165;</span><div><strong>Curb appeal is underrated.</strong> Garage doors, entry doors, and landscaping consistently return 80-100%+ because buyers form opinions in the first 30 seconds.</div></div>
+  <div class="tip"><span class="tip-icon">&#127968;</span><div><strong>Kitchen and bathrooms drive the most value.</strong> Buyers pay a premium for updated kitchens. In this conservative set a mid-range kitchen returns ~74 cents per dollar; the 2025 Cost vs. Value report puts a minor midrange kitchen at 112.9%.</div></div>
+  <div class="tip"><span class="tip-icon">&#128165;</span><div><strong>Curb appeal is underrated.</strong> Garage doors and entry doors dominate the current national data: the 2025 Cost vs. Value report puts garage-door replacement at 267.7% and a steel entry door at 216.4%, because buyers form opinions in the first 30 seconds.</div></div>
   <div class="tip"><span class="tip-icon">&#9888;</span><div><strong>Over-improving is real.</strong> If your renovated home would be worth more than the nicest homes on the block, you will never recover the full cost. Know your neighborhood ceiling.</div></div>
 </div>
 <script>
@@ -143,7 +148,7 @@ function calcReno(){
   var net=valueAdded-cost;
   var roiPct2=((valueAdded/cost-1)*100);
   document.getElementById('rROI').textContent=Math.round(roiPct*100)+'%';
-  document.getElementById('rSub').textContent='Returns '+fmt(valueAdded)+' of your '+fmt(cost)+' investment at resale | Home will be worth ~'+fmt(homeVal+valueAdded);
+  document.getElementById('rSub').textContent='Planning factor: returns '+fmt(valueAdded)+' of your '+fmt(cost)+' investment at resale | Home will be worth ~'+fmt(homeVal+valueAdded);
   document.getElementById('rCost').textContent=fmt(cost);
   document.getElementById('rVal').textContent=fmt(valueAdded);
   var netEl=document.getElementById('rNet');
@@ -152,7 +157,7 @@ function calcReno(){
 }
 calcReno();
 </script>
-<div class="aff"><div class="aff-t"><strong>Planning a renovation?</strong> Houzz connects you with local contractors and lets you browse millions of design ideas.</div><a href="https://www.houzz.com" target="_blank" rel="noopener" class="aff-btn">Learn more &rarr;</a></div>
+<div class="resource"><div class="resource-t"><strong>Planning a renovation?</strong> Houzz connects you with local contractors and lets you browse millions of design ideas.</div><a href="https://www.houzz.com" target="_blank" rel="noopener" class="resource-btn">Learn more &rarr;</a></div>
 </div>
 <section class="dy9-info">
 <div class="dy9-card dy9-shot"><h2>How to use it</h2>
@@ -164,16 +169,16 @@ calcReno();
 
 <div class="dy9-card"><h2>Pick the project and the cost</h2>
 <p>Pick the project type, enter what you expect to spend, and set your home's current value. The calculator applies a return rate to your cost and shows how much value the project is estimated to add at resale, plus the gap between that and what you spent.</p>
-<p>The custom option exists because the built-in rates are national averages. If you have a local estimate from an agent, use it: a kitchen in a slow market and a kitchen in a bidding war are not the same project.</p></div>
+<p>The custom option exists because the built-in rates are conservative planning factors, not current national averages. If you have a local estimate from an agent, use it: a kitchen in a slow market and a kitchen in a bidding war are not the same project.</p></div>
 
 <div class="dy9-card"><h2>Worked example: a $25,000 kitchen</h2>
 <p>A $25,000 mid-range kitchen remodel against a $400,000 house:</p>
-<table><tr><th>Project</th><th>Return rate</th><th>Value added</th><th>Net</th></tr>
+<table><tr><th>Project</th><th>Planning factor</th><th>Value added</th><th>Net</th></tr>
 <tr><td>Mid-range kitchen</td><td>74%</td><td>$18,500</td><td>&minus;$6,500</td></tr>
 <tr><td>Steel entry door</td><td>85%</td><td>$21,250</td><td>&minus;$3,750</td></tr>
 <tr><td>Garage door</td><td>91%</td><td>$22,750</td><td>&minus;$2,250</td></tr>
 </table>
-<p>Every row is negative, and that is the honest result rather than a flaw. A remodel recovers most of its cost, not all of it, and the projects that recover the highest share are the ones that are cheap and visible from the street. A garage door is not exciting; it is also the closest thing on this list to a break-even.</p></div>
+<p>Every row is negative in this conservative set, and that is the point of a planning factor rather than a promise. The 2025 Cost vs. Value report is more optimistic for several exterior projects and less optimistic for others; use its national table and a local agent's estimate before you treat any of these figures as a forecast.</p></div>
 
 <div class="dy9-card"><h2>What the return does not include</h2>
 <p>A return rate below 100% means you are spending money you will not get back at sale, which is normal. The value of a renovation is not only the resale figure: you also get to live in the new kitchen for however many years you stay. Divide the net loss by the years you expect to remain and you get an annual cost for the upgrade, which is a more honest way to think about a 65% return than a single lump sum.</p>
@@ -181,15 +186,20 @@ calcReno();
 <p>Market conditions move the rates more than the project does. In a hot market, well-executed work sells; in a cold one, buyers discount anything unusual, and an over-personalised renovation can be worth less than the same money in a plain, well-maintained room. The safest renovations are the ones that fix something broken or bring a house up to the standard of its street.</p></div>
 
 <div class="dy9-card"><h2>Renovation ROI questions</h2>
-<h3>Where do the return rates come from?</h3><p>They are national averages built into the tool, by project type. They are a starting point, not a local appraisal; ask an agent who sells in your area for the number that applies to you.</p>
+<h3>Where do the return rates come from?</h3><p>They are conservative planning factors built into the tool, not current national averages. The 2025 Cost vs. Value report is linked below for current national figures; ask an agent who sells in your area for the number that applies to you.</p>
 <h3>Is any renovation a guaranteed profit?</h3><p>No. Even the highest-returning projects usually recover less than their cost. The exceptions are repairs that fix a defect a buyer would otherwise discount.</p>
 <h3>Should I renovate before selling?</h3><p>Only if something is actively putting buyers off. Cosmetic work and repairs usually pay for themselves in time on market; a full kitchen rarely pays back in cash.</p>
 <h3>Does the calculator account for added square footage?</h3><p>Only through the rate you choose. An addition changes the house, so use the custom field with a local estimate rather than a national average.</p>
 <h3>What about permits and inspections?</h3><p>They are part of the cost you enter. Unpermitted work is a discount at resale, not a saving.</p></div>
-<div class="dy9-card"><h2>Cost versus value sources</h2><p>The percentages live in the menu of this page. They are planning factors, not an appraisal.</p><ul><li><a href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener">CFPB, Owning a home</a>. Useful when the remodel is part of buying or selling, not a substitute for a local cost study.</li></ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 26, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
+<div class="dy9-card"><h2>Cost versus value sources</h2><p>The percentages in the menu are conservative planning factors, not current national averages. The 2025 Cost vs. Value report is the current national benchmark; use it, and a local agent's estimate, for a real decision.</p><ul>
+<li><a href="https://www.jlconline.com/cost-vs-value/2025/national" target="_blank" rel="noopener">JLC/Zonda 2025 Cost vs. Value report, national averages</a>. 28 projects across 119 U.S. markets, with job cost, resale value and cost recouped.</li>
+<li><a href="https://www.jlconline.com/cost-vs-value/2025/methodology" target="_blank" rel="noopener">2025 Cost vs. Value methodology</a>. How the estimates are collected and what they do not cover.</li>
+<li><a href="https://www.consumerfinance.gov/owning-a-home/" target="_blank" rel="noopener">CFPB, Owning a home</a>. Useful when the remodel is part of buying or selling, not a substitute for a local cost study.</li>
+</ul>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 7, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: home affordability, paint, flooring</h2><ul class="dy9-rel"><li><a href="/paint-calculator.html">Paint Calculator</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/true-cost-of-ownership-calculator.html">True Cost of Ownership</a></li><li><a href="/guides/which-home-upgrades-pay-back.html">Which home upgrades pay back</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

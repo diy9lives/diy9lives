@@ -12,7 +12,7 @@
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#666;--border:#222}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#9a9a9a;--border:#222}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -30,6 +30,8 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 .prose table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}
 .prose th,.prose td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}
 .prose th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 </style>
 
 <link rel="canonical" href="https://www.diy9lives.com/guides/household-money.html"/>
@@ -39,21 +41,29 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <meta property="og:description" content="A mortgage, a house you can afford, a debt payoff, and a retirement balance, with the numbers the calculators actually produce."/>
 <meta property="og:url" content="https://www.diy9lives.com/guides/household-money.html"/>
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Household money math &mdash; DIY9lives"/>
 <meta name="twitter:description" content="A mortgage, a house you can afford, a debt payoff, and a retirement balance, with the numbers the calculators actually produce."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Household money math", "url": "https://www.diy9lives.com/guides/household-money.html", "mainEntityOfPage": "https://www.diy9lives.com/guides/household-money.html", "author": {"@type": "Person", "name": "David Liu", "jobTitle": "Founder, DIY9lives", "url": "https://www.diy9lives.com/about.html"}, "publisher": {"@type": "Organization", "name": "DIY9lives", "url": "https://www.diy9lives.com/"}, "dateModified": "2026-11-02"}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero"><div class="ey">Guide</div><h1>Household money,<br>worked through</h1><p class="sub">Four calculators, four different questions. Don’t make one of them answer the others.</p></div>
 <div class="card prose">
@@ -62,6 +72,33 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 
 <p>The money tools on this site each answer one question. Mixing them up is how a mortgage payment gets treated as a budget, or a debt slogan gets treated as a plan. Here is a set of inputs you can type yourself, and what the result is for.</p>
 
+<figure class="viz-fig">
+<svg viewBox="0 0 280 284" role="img" aria-labelledby="cash-figure-title cash-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="cash-figure-title">A month of household cash</title>
+<desc id="cash-figure-desc">An illustrative month with 4,800 dollars of take-home pay, split into 1,950 of fixed costs, 680 of variable costs, 180 set aside for irregular bills, and 500 paid to savings. What remains is 1,490 of unassigned cash.</desc>
+<text x="8" y="18" font-size="14" font-weight="700" fill="#FAFAFA">A month of household cash</text>
+<text x="8" y="36" font-size="14" fill="#9a9a9a">Illustrative, not your budget</text>
+<text x="8" y="60" font-size="14" font-weight="700" fill="#FAFAFA">Take-home pay</text>
+<text x="272" y="60" text-anchor="end" font-size="14" font-weight="700" fill="#FFE500">$4,800</text>
+<rect x="8" y="66" width="264" height="18" rx="3" fill="#FFE500"/>
+<text x="8" y="98" font-size="14" font-weight="700" fill="#FAFAFA">Fixed costs</text>
+<text x="272" y="98" text-anchor="end" font-size="14" font-weight="700" fill="#FF4D4D">&#8722;$1,950</text>
+<rect x="8" y="104" width="107.3" height="18" rx="3" fill="#FF4D4D"/>
+<text x="8" y="136" font-size="14" font-weight="700" fill="#FAFAFA">Variable costs</text>
+<text x="272" y="136" text-anchor="end" font-size="14" font-weight="700" fill="#FF4D4D">&#8722;$680</text>
+<rect x="8" y="142" width="37.4" height="18" rx="3" fill="#FF4D4D"/>
+<text x="8" y="174" font-size="14" font-weight="700" fill="#FAFAFA">Irregular expenses</text>
+<text x="272" y="174" text-anchor="end" font-size="14" font-weight="700" fill="#FF4D4D">&#8722;$180</text>
+<rect x="8" y="180" width="9.9" height="18" rx="3" fill="#FF4D4D"/>
+<text x="8" y="212" font-size="14" font-weight="700" fill="#FAFAFA">Savings</text>
+<text x="272" y="212" text-anchor="end" font-size="14" font-weight="700" fill="#00C851">&#8722;$500</text>
+<rect x="8" y="218" width="27.5" height="18" rx="3" fill="#00C851"/>
+<text x="8" y="250" font-size="14" font-weight="700" fill="#FAFAFA">Cash left</text>
+<text x="272" y="250" text-anchor="end" font-size="14" font-weight="700" fill="#FFE500">$1,490</text>
+<rect x="8" y="256" width="82" height="18" rx="3" fill="#FFE500"/>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">An illustrative month, not a budget to copy. The $4,800 of take-home pay splits into $1,950 of fixed costs such as a mortgage payment and insurance, $680 of variable costs such as groceries and fuel, $180 set aside for irregular bills such as car repairs, and $500 paid to savings before anything else. The $1,490 left is unassigned cash, not a bill the month already has: swap in your own take-home and fixed costs and the same subtraction shows what the month actually leaves.</figcaption>
+</figure>
 <h2>What the house costs per month</h2>
 <p>The <a href="/mortgage-calculator.html">mortgage calculator</a> uses the standard fixed payment. A $400,000 house with $80,000 down is a $320,000 loan. At 6.5% for 30 years the principal and interest is $2,022.62, and the interest over the full term is about $408,000. The same loan at 6.25% for 15 years is $2,744 a month and about $174,000 of interest. You pay about $720 more each month and avoid about $234,000 of interest. Tax and insurance sit on top and do not shrink the loan. On this house, $4,800 of tax and $1,200 of insurance add $500 a month, so the 30-year housing payment is about $2,523 before HOA dues or mortgage insurance.</p>
 <p>Enter the rate, not the APR. The <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-mortgage-interest-rate-en-135/" target="_blank" rel="noopener">CFPB explains the difference</a>. Private mortgage insurance, which the <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/" target="_blank" rel="noopener">CFPB also explains</a>, is missing if you put less than 20% down. Add the lender’s quote yourself.</p>
@@ -85,6 +122,7 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <p style="font-size:12px;color:#888;margin-top:18px;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Estimates only. Not tax, legal, financial, or professional advice. See the <a href="/terms.html">terms</a>.</p>
 </div>
 </div>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

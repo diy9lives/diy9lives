@@ -5,13 +5,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>EV vs Gas Cost Calculator — Payback on the Premium</title>
-<meta name="description" content="Compare yearly fuel costs of an electric car and a gas car using your mileage and local prices, and see the payback time on a higher sticker price. Free, no login."/>
+<meta name="description" content="Compare yearly fuel costs for an electric and a gas car from your mileage and local prices, and see the payback on the price premium."/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0D6KZ606DX");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -26,16 +26,18 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
 input,select,textarea{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
 input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
+input:disabled{opacity:.55;cursor:not-allowed;background:#0d0d0d}
 .check{display:flex;align-items:center;gap:10px;margin-top:14px}
 .check input{width:18px;height:18px;accent-color:#FFE500;display:inline-block;padding:0}
 .check label{margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:#ccc;font-weight:600}
+.free-hint{font-size:12px;color:#9a9a9a;margin:8px 0 0 28px;line-height:1.5}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .tabbtn{flex:1;background:#111;border:1px solid var(--border);color:#888;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
 .tabbtn.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:46px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:1.1}
-.rs{font-size:13px;color:#777;margin-top:8px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:8px}
 .bkd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .bkd.c3{grid-template-columns:repeat(3,1fr)}
 .bkd.c4{grid-template-columns:repeat(4,1fr)}
@@ -71,27 +73,32 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta property="og:title" content="Free EV vs. Gas Cost Calculator — Is an Electric Car Cheaper? | DIY9lives"/>
-<meta property="og:description" content="Compare yearly fuel costs of an electric car and a gas car using your mileage and local prices, and see the payback time on a higher sticker price. Free, no login."/>
+<meta property="og:description" content="Compare yearly fuel costs for an electric and a gas car from your mileage and local prices, and see the payback on the price premium."/>
 <meta property="og:url" content="https://www.diy9lives.com/ev-vs-gas-cost-calculator.html"/>
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free EV vs. Gas Cost Calculator — Is an Electric Car Cheaper? | DIY9lives"/>
-<meta name="twitter:description" content="Compare yearly fuel costs of an electric car and a gas car using your mileage and local prices, and see the payback time on a higher sticker price. Free, no login."/>
+<meta name="twitter:description" content="Compare yearly fuel costs for an electric and a gas car from your mileage and local prices, and see the payback on the price premium."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"EV vs. Gas Cost Calculator","url":"https://www.diy9lives.com/ev-vs-gas-cost-calculator.html","description":"Compare yearly fuel costs of an electric car and a gas car using your mileage and local prices, and see the payback time on a higher sticker price. Free, no login.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"EV vs. Gas Cost Calculator","item":"https://www.diy9lives.com/ev-vs-gas-cost-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/ev-vs-gas-cost-calculator.html","mainEntity":[{"@type":"Question","name":"What is a realistic kWh per 100 miles?","acceptedAnswer":{"@type":"Answer","text":"Around 25 to 35 for most efficient cars, higher in cold weather and at sustained highway speed. Use the figure from the car's own sticker as a start."}},{"@type":"Question","name":"Does the calculator include home charger installation?","acceptedAnswer":{"@type":"Answer","text":"No. Add it to the premium if you need one installed, since it is a real cost of choosing the EV."}},{"@type":"Question","name":"Why does public charging hurt the maths so much?","acceptedAnswer":{"@type":"Answer","text":"Because it is often two to three times the residential rate. A third of your miles on fast charging can halve the saving."}},{"@type":"Question","name":"Are EVs cheaper to maintain?","acceptedAnswer":{"@type":"Answer","text":"Usually less in routine service and more in Tyres and body repair. It depends on the car, so ask an owner or a mechanic rather than trusting a rule."}},{"@type":"Question","name":"Should I compare total cost of ownership instead?","acceptedAnswer":{"@type":"Answer","text":"Yes if you are buying. Fuel is one line; depreciation and insurance are usually larger, and the ownership calculator covers them."}}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"EV vs. Gas Cost Calculator","url":"https://www.diy9lives.com/ev-vs-gas-cost-calculator.html","description":"Compare yearly fuel costs for an electric and a gas car from your mileage and local prices, and see the payback on the price premium.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"EV vs. Gas Cost Calculator","item":"https://www.diy9lives.com/ev-vs-gas-cost-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/ev-vs-gas-cost-calculator.html","mainEntity":[{"@type":"Question","name":"What is a realistic kWh per 100 miles?","acceptedAnswer":{"@type":"Answer","text":"Around 25 to 35 for most efficient cars, higher in cold weather and at sustained highway speed. Use the figure from the car's own sticker as a start."}},{"@type":"Question","name":"Does the calculator include home charger installation?","acceptedAnswer":{"@type":"Answer","text":"No. Add it to the premium if you need one installed, since it is a real cost of choosing the EV."}},{"@type":"Question","name":"Why does public charging hurt the maths so much?","acceptedAnswer":{"@type":"Answer","text":"Because it is often two to three times the residential rate. A third of your miles on fast charging can halve the saving."}},{"@type":"Question","name":"Are EVs cheaper to maintain?","acceptedAnswer":{"@type":"Answer","text":"Usually less in routine service and more in Tyres and body repair. It depends on the car, so ask an owner or a mechanic rather than trusting a rule."}},{"@type":"Question","name":"Should I compare total cost of ownership instead?","acceptedAnswer":{"@type":"Answer","text":"Yes if you are buying. Fuel is one line; depreciation and insurance are usually larger, and the ownership calculator covers them."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 
 <div class="hero"><div class="ey">EV vs. Gas Cost Calculator</div><h1>Would an electric car<br>actually save you money?</h1><p class="sub">Compare yearly fuel costs using your own mileage and local prices, and see how long a higher sticker price takes to pay back.</p></div>
@@ -99,27 +106,29 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <div class="card">
   <div class="ct">&#9981; Gas car</div>
   <div class="grid3">
-    <div><label>Miles per year</label><input type="number" id="miles" value="12000" oninput="calc()"/></div>
-    <div><label>Gas price ($/gal)</label><input type="number" id="gas" value="3.50" step="0.01" oninput="calc()"/></div>
-    <div><label>Car MPG</label><input type="number" id="mpg" value="30" oninput="calc()"/></div>
+    <div><label for="miles">Miles per year</label><input type="number" id="miles" value="12000" oninput="calc()"/></div>
+    <div><label for="gas">Gas price ($/gal)</label><input type="number" id="gas" value="3.50" step="0.01" oninput="calc()"/></div>
+    <div><label for="mpg">Car MPG</label><input type="number" id="mpg" value="30" oninput="calc()"/></div>
   </div>
 </div>
 
 <div class="card">
   <div class="ct">&#9889; Electric car</div>
   <div class="grid3 gap">
-    <div><label>Home electricity ($/kWh)</label><input type="number" id="elec" value="0.17" step="0.01" oninput="calc()"/></div>
-    <div><label>kWh per 100 miles</label><input type="number" id="kwh" value="30" oninput="calc()"/></div>
-    <div><label>Price premium vs. gas car ($)</label><input type="number" id="premium" value="5000" oninput="calc()"/></div>
+    <div><label for="elec">Home electricity ($/kWh)</label><input type="number" id="elec" value="0.17" step="0.01" oninput="calc()"/></div>
+    <div><label for="kwh">kWh per 100 miles</label><input type="number" id="kwh" value="30" oninput="calc()"/></div>
+    <div><label for="premium">Price premium vs. gas car ($)</label><input type="number" id="premium" value="5000" oninput="calc()"/></div>
   </div>
   <div class="grid2">
-    <div><label>Share of charging at public fast chargers (%)</label><input type="number" id="pubShare" value="0" oninput="calc()"/></div>
-    <div><label>Public charging price ($/kWh)</label><input type="number" id="pubPrice" value="0.45" step="0.01" oninput="calc()"/></div>
+    <div><label for="pubShare">Share of charging at public fast chargers (%)</label><input type="number" id="pubShare" value="0" oninput="calc()"/></div>
+    <div><label for="pubPrice">Public charging price ($/kWh)</label><input type="number" id="pubPrice" value="0.45" step="0.01" oninput="calc()"/></div>
   </div>
+  <div class="check"><input type="checkbox" id="freeCharge" onchange="calc()"/><label for="freeCharge">My home charging is free &mdash; solar I own, or power included in rent</label></div>
+  <p class="free-hint">Ticking this counts home charging at $0/kWh: the home price you entered is ignored and the field is disabled until you untick it.</p>
 </div>
 
 <div class="result-big">
-  <div class="rl">Estimated yearly savings with an EV</div>
+  <div class="rl" id="saveLabel">Estimated yearly savings with an EV</div>
   <div class="rv" id="saveVal">--</div>
   <div class="rs" id="saveSub">--</div>
   <div class="bkd c4">
@@ -148,7 +157,10 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 
 <div class="dy9-card"><h2>Setting up both cars honestly</h2>
 <p>Enter your yearly miles, the local gas price, and the MPG of the gas car you are comparing against. Then put in your home electricity rate and the EV's efficiency in kilowatt-hours per 100 miles, which is how window stickers state it. If you charge away from home, set the share and the public charging price.</p>
-<p>The price premium field is what turns fuel savings into a decision. Put in the difference between the two cars' purchase prices, not the full price of the EV.</p></div>
+<p>If home charging really is free &mdash; solar you own, or power included in rent &mdash; tick the free-charging box instead of leaving the price blank or typing 0. With the box unticked, a blank or zero home price counts as a missing input, and the page shows no EV cost, saving or payback until you resolve it.</p>
+<p>The price premium field is what turns fuel savings into a decision. Put in the difference between the two cars' purchase prices, not the full price of the EV.</p>
+<p>The public share is the other half of the same 100%: 0% means your charging is all at home, 100% means it is all at public fast chargers. Only the prices for the sources you actually use are required, so a missing public price does not block an all-home comparison, and a missing home price does not block an all-public one.</p>
+<p>Ticking the free-charging box disables the home price field, because the calculation uses <strong>$0/kWh</strong> instead. Unticking it brings the field and its validation back. Free home charging never makes public charging free: while the public share is above 0, the public price is still required and still charged normally.</p></div>
 
 <div class="dy9-card"><h2>Worked example: 12,000 miles a year</h2>
 <p>12,000 miles a year, gas at $3.50, a 30 MPG car, electricity at 17 cents a kWh, an EV using 30 kWh per 100 miles, all charging at home, and a $5,000 premium:</p>
@@ -175,29 +187,103 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: gas cost, total cost, depreciation</h2><ul class="dy9-rel"><li><a href="/gas-calculator.html">Gas Cost Calculator</a></li><li><a href="/true-cost-of-ownership-calculator.html">True Cost of Ownership</a></li><li><a href="/road-trip-cost-calculator.html">Road Trip Cost Calculator</a></li><li><a href="/guides/what-a-car-costs-per-year.html">What a car costs per year</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 function num(id){ return parseFloat(document.getElementById(id).value)||0; }
 function money(n){ return '$'+Math.round(n).toLocaleString(); }
 function calc(){
-  var miles=num('miles');
-  var gas=num('gas');
-  var mpg=num('mpg')||1;
-  var elec=num('elec');
-  var kwh100=num('kwh');
+  var freeCharge=document.getElementById('freeCharge').checked;
+  var elecInput=document.getElementById('elec');
+  var milesText=String(document.getElementById('miles').value).trim();
+  var gasText=String(document.getElementById('gas').value).trim();
+  var mpgText=String(document.getElementById('mpg').value).trim();
+  var elecText=String(elecInput.value).trim();
+  var kwhText=String(document.getElementById('kwh').value).trim();
+  var shareText=String(document.getElementById('pubShare').value).trim();
+  var pubPriceText=String(document.getElementById('pubPrice').value).trim();
+  // Ticking free charging counts home charging at $0/kWh, so the home price is
+  // disabled while it is ticked: an entered rate can never be quietly used, and
+  // unticking it brings the field and its validation back.
+  elecInput.disabled=freeCharge;
   var premium=num('premium');
-  var share=Math.min(100,Math.max(0,num('pubShare')))/100;
+  var saveEl=document.getElementById('saveVal');
+  var saveSub=document.getElementById('saveSub');
+  var saveLabel=document.getElementById('saveLabel');
+  function stop(msg){
+    document.getElementById('gasYear').textContent='—';
+    document.getElementById('evYear').textContent='—';
+    document.getElementById('gasMile').textContent='—';
+    document.getElementById('evMile').textContent='—';
+    saveLabel.textContent='Estimated yearly savings with an EV';
+    saveEl.textContent='—';
+    saveEl.className='rv';
+    saveSub.textContent=msg;
+  }
+  var miles=num('miles');
+  if(milesText==='' || !Number.isFinite(miles) || !(miles>0)){
+    stop('Enter the miles you drive a year, above zero. A blank, zero or negative mileage leaves no yearly fuel cost to compare.');
+    return;
+  }
+  var gas=num('gas');
+  if(gasText==='' || !Number.isFinite(gas) || !(gas>0)){
+    stop('Enter the gas price per gallon, above zero. A blank, zero or negative price cannot price the gas car.');
+    return;
+  }
+  var mpg=num('mpg');
+  if(mpgText==='' || !Number.isFinite(mpg) || !(mpg>0)){
+    stop('Enter the gas car\u2019s MPG, above zero. At 0 MPG the yearly fuel cost cannot be calculated, so no savings or payback can be shown.');
+    return;
+  }
+  var sharePct=num('pubShare');
+  if(shareText==='' || !Number.isFinite(sharePct) || !(sharePct>=0 && sharePct<=100)){
+    stop('Enter the share of your charging that is public, from 0 to 100. Enter 0 if all your charging is at home.');
+    return;
+  }
+  var share=sharePct/100;
+  var elec=num('elec');
+  if(share<1 && !freeCharge){
+    if(elecText==='' || !Number.isFinite(elec)){
+      stop('Enter your home electricity price per kWh, or tick \u201cMy home charging is free\u201d if home charging costs you nothing. No EV cost or saving is shown until the price is known.');
+      return;
+    }
+    if(elec<0){
+      stop('Enter a home electricity price above zero. A negative price is not a rate, so no fuel cost, saving or payback can be shown.');
+      return;
+    }
+    if(elec===0){
+      stop('A home price of zero only applies when charging is genuinely free. Tick \u201cMy home charging is free\u201d to confirm it, or enter the rate you actually pay.');
+      return;
+    }
+  }
   var pubPrice=num('pubPrice');
+  if(share>0 && (pubPriceText==='' || !Number.isFinite(pubPrice) || !(pubPrice>0))){
+    stop('Enter the public fast-charging price per kWh, above zero, because '+Math.round(share*100)+'% of your charging is public. No EV cost or saving is shown until that price is known.');
+    return;
+  }
+  var kwh100=num('kwh');
+  if(kwhText==='' || !Number.isFinite(kwh100) || !(kwh100>0)){
+    stop('Enter the EV\u2019s kWh per 100 miles, above zero. A blank, zero or negative figure cannot size how much energy the EV uses.');
+    return;
+  }
+  var homeRate=freeCharge?0:elec;
   var gasYear=miles/mpg*gas;
-  var blended=(1-share)*elec+share*pubPrice;
+  var blended=(1-share)*homeRate+share*pubPrice;
   var evYear=miles*(kwh100/100)*blended;
   var save=gasYear-evYear;
+  var freeNote='';
+  if(freeCharge){
+    freeNote = elec>0
+      ? ' Home charging is counted at $0/kWh because the free-charging box is ticked, so the home price you entered is ignored and the field is disabled.'
+      : ' Home charging is counted at $0/kWh, as you selected, and the home price field is disabled until you untick the box.';
+    if(share>0) freeNote+=' Public charging is still charged at the public rate.';
+  }
   document.getElementById('gasYear').textContent=money(gasYear);
   document.getElementById('evYear').textContent=money(evYear);
   document.getElementById('gasMile').textContent='$'+(miles>0?gasYear/miles:0).toFixed(2);
   document.getElementById('evMile').textContent='$'+(miles>0?evYear/miles:0).toFixed(2);
-  var saveEl=document.getElementById('saveVal');
-  if(save>0){
+  if(save>0.5){
+    saveLabel.textContent='Estimated yearly savings with an EV';
     saveEl.textContent=money(save);
     saveEl.className='rv green';
     var msg;
@@ -207,11 +293,19 @@ function calc(){
     } else {
       msg='Over 5 years that is about '+money(save*5)+' in fuel savings';
     }
-    document.getElementById('saveSub').textContent=msg;
-  } else {
-    saveEl.textContent=money(Math.abs(save));
+    saveSub.textContent=msg+'.'+freeNote;
+  } else if(save<-0.5){
+    saveLabel.textContent='Extra yearly fuel cost with the EV';
+    saveEl.textContent=money(-save);
     saveEl.className='rv';
-    document.getElementById('saveSub').textContent='At these prices the EV costs more per year to fuel than the gas car';
+    var extraMsg='At these prices the EV costs '+money(-save)+' a year more to fuel than the gas car';
+    if(premium>0) extraMsg+=', so a '+money(premium)+' price premium never pays back on fuel alone';
+    saveSub.textContent=extraMsg+'.'+freeNote;
+  } else {
+    saveLabel.textContent='Fuel cost difference';
+    saveEl.textContent='$0';
+    saveEl.className='rv';
+    saveSub.textContent='At these prices the two cars cost about the same to fuel each year.'+freeNote;
   }
 }
 calc();

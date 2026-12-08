@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0D6KZ606DX");</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -27,7 +27,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.rs{font-size:13px;color:#666;margin-top:6px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:6px}
 .bkd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bkl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -48,6 +48,9 @@ input:focus,select:focus{border-color:var(--yellow)}
 .green{color:var(--green)}.red{color:var(--coral)}.yellow{color:var(--yellow)}
 .big-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.grid2,.grid3,.bkd,.big-grid{grid-template-columns:1fr}}
+input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}</style>
@@ -63,22 +66,27 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free BMI Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate your Body Mass Index instantly. See your BMI category and healthy weight range. Free, no login."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"BMI Calculator","url":"https://www.diy9lives.com/bmi-calculator.html","description":"Calculate your Body Mass Index instantly. See your BMI category and healthy weight range. Free, no login.","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"BMI Calculator","item":"https://www.diy9lives.com/bmi-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/bmi-calculator.html","mainEntity":[{"@type":"Question","name":"Does BMI work for athletes?","acceptedAnswer":{"@type":"Answer","text":"Poorly. Muscle is denser than fat, so a muscular person can be classified as overweight at a low body-fat percentage."}},{"@type":"Question","name":"Is BMI different for men and women?","acceptedAnswer":{"@type":"Answer","text":"The formula and the bands are the same. Body composition differs, which is one reason the number is less informative for individuals than for groups."}},{"@type":"Question","name":"What about children?","acceptedAnswer":{"@type":"Answer","text":"Children are assessed on age-and-sex percentiles rather than fixed cut-offs, so this calculator does not apply to them."}},{"@type":"Question","name":"What is a healthy waist measurement?","acceptedAnswer":{"@type":"Answer","text":"A common guide is under 40 inches for men and under 35 for women, though the exact thresholds vary by guidance body. Waist adds information BMI cannot."}},{"@type":"Question","name":"Should I try to hit a specific BMI?","acceptedAnswer":{"@type":"Answer","text":"A range is more useful than a target number. Small, sustained changes in weight and activity do more than chasing a decimal."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero"><div class="ey">BMI Calculator</div><h1>What is your BMI?</h1><p class="sub">Enter your height and weight. Instantly see your Body Mass Index and healthy weight range.</p></div>
 
@@ -96,14 +104,14 @@ input:focus,select:focus{border-color:var(--yellow)}
   <div class="ct">&#128202; Your Details</div>
   <div style="display:flex;gap:10px;margin-bottom:14px">
     <button onclick="setUnit('imperial')" id="btnI" style="flex:1;padding:9px;border-radius:8px;border:2px solid #FFE500;background:#FFE50010;color:#FFE500;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px">Imperial (lbs/in)</button>
-    <button onclick="setUnit('metric')" id="btnM" style="flex:1;padding:9px;border-radius:8px;border:1px solid #222;background:transparent;color:#666;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px">Metric (kg/cm)</button>
+    <button onclick="setUnit('metric')" id="btnM" style="flex:1;padding:9px;border-radius:8px;border:1px solid #222;background:transparent;color:#9a9a9a;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px">Metric (kg/cm)</button>
   </div>
   <div class="grid2">
-    <div id="heightWrap"><label>Height</label><input type="number" id="heightIn" placeholder="70 (inches)" oninput="calcBMI()"/></div>
-    <div><label id="weightLabel">Weight (lbs)</label><input type="number" id="weightIn" placeholder="160" oninput="calcBMI()"/></div>
+    <div id="heightWrap"><label for="heightIn">Height</label><input type="number" id="heightIn" placeholder="70 (inches)" oninput="calcBMI()"/></div>
+    <div><label for="weightIn" id="weightLabel">Weight (lbs)</label><input type="number" id="weightIn" placeholder="160" oninput="calcBMI()"/></div>
   </div>
   <div style="margin-top:14px">
-    <label>Age (for context)</label>
+    <label for="ageIn">Age (for context)</label>
     <input type="number" id="ageIn" placeholder="30" oninput="calcBMI()"/>
   </div>
 </div>
@@ -120,6 +128,65 @@ input:focus,select:focus{border-color:var(--yellow)}
     <div style="color:#FF4D4D;font-weight:700">Obese II<br>&gt;35</div>
   </div>
 </div>
+<div class="card">
+  <div class="ct">&#128207; The same 180 lb at three heights</div>
+  <figure class="viz-fig">
+    <svg viewBox="0 0 280 276" role="img" aria-labelledby="bmi-figure-title bmi-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+      <title id="bmi-figure-title">BMI bands, with the same 180 lb placed at three heights</title>
+      <desc id="bmi-figure-desc">A five-band BMI scale: under 18.5, 18.5 to 25, 25 to 30, 30 to 35, and 35 and over. Three bars below it place 180 lb at 5 feet 4 inches, BMI 30.9 in obese class I; at 5 feet 9 inches, BMI 26.6 in overweight; and at 6 feet 1 inch, BMI 23.7 in normal weight. Height is squared in the formula, so the same weight reads two bands lower at the taller height.</desc>
+      <text x="8" y="18" font-size="15" font-weight="700" fill="#FAFAFA">BMI = weight &#247; height&#178;</text>
+      <text x="8" y="38" font-size="14" fill="#9a9a9a">Height is squared, so 180 lb is</text>
+      <text x="8" y="56" font-size="14" fill="#9a9a9a">two bands lower at 6 ft 1 in.</text>
+      <rect x="8" y="66" width="52.8" height="40" fill="#3b82f6"/>
+      <rect x="60.8" y="66" width="52.8" height="40" fill="#22c55e"/>
+      <rect x="113.6" y="66" width="52.8" height="40" fill="#FFE500"/>
+      <rect x="166.4" y="66" width="52.8" height="40" fill="#f97316"/>
+      <rect x="219.2" y="66" width="52.8" height="40" fill="#FF4D4D"/>
+      <text x="34.4" y="82" text-anchor="middle" font-size="14" fill="#0a0a0a">Under</text>
+      <text x="34.4" y="98" text-anchor="middle" font-size="14" fill="#0a0a0a">weight</text>
+      <text x="87.2" y="82" text-anchor="middle" font-size="14" fill="#0a0a0a">Normal</text>
+      <text x="87.2" y="98" text-anchor="middle" font-size="14" fill="#0a0a0a">weight</text>
+      <text x="140" y="82" text-anchor="middle" font-size="14" fill="#0a0a0a">Over</text>
+      <text x="140" y="98" text-anchor="middle" font-size="14" fill="#0a0a0a">weight</text>
+      <text x="192.8" y="82" text-anchor="middle" font-size="14" fill="#0a0a0a">Obese</text>
+      <text x="192.8" y="98" text-anchor="middle" font-size="14" fill="#0a0a0a">class I</text>
+      <text x="245.6" y="82" text-anchor="middle" font-size="14" fill="#0a0a0a">Obese</text>
+      <text x="245.6" y="98" text-anchor="middle" font-size="14" fill="#0a0a0a">II+</text>
+      <text x="34.4" y="124" text-anchor="middle" font-size="14" fill="#FAFAFA">&lt; 18.5</text>
+      <text x="87.2" y="124" text-anchor="middle" font-size="14" fill="#FAFAFA">18.5&#8211;25</text>
+      <text x="140" y="124" text-anchor="middle" font-size="14" fill="#FAFAFA">25&#8211;30</text>
+      <text x="192.8" y="124" text-anchor="middle" font-size="14" fill="#FAFAFA">30&#8211;35</text>
+      <text x="245.6" y="124" text-anchor="middle" font-size="14" fill="#FAFAFA">35+</text>
+      <g>
+        <rect x="116" y="150" width="16.2" height="6" fill="#3b82f6"/><rect x="132.2" y="150" width="30.2" height="6" fill="#22c55e"/><rect x="162.4" y="150" width="23.2" height="6" fill="#FFE500"/><rect x="185.6" y="150" width="23.2" height="6" fill="#f97316"/><rect x="208.8" y="150" width="23.2" height="6" fill="#FF4D4D"/>
+        <rect x="116" y="196" width="16.2" height="6" fill="#3b82f6"/><rect x="132.2" y="196" width="30.2" height="6" fill="#22c55e"/><rect x="162.4" y="196" width="23.2" height="6" fill="#FFE500"/><rect x="185.6" y="196" width="23.2" height="6" fill="#f97316"/><rect x="208.8" y="196" width="23.2" height="6" fill="#FF4D4D"/>
+        <rect x="116" y="242" width="16.2" height="6" fill="#3b82f6"/><rect x="132.2" y="242" width="30.2" height="6" fill="#22c55e"/><rect x="162.4" y="242" width="23.2" height="6" fill="#FFE500"/><rect x="185.6" y="242" width="23.2" height="6" fill="#f97316"/><rect x="208.8" y="242" width="23.2" height="6" fill="#FF4D4D"/>
+      </g>
+      <g stroke="#0a0a0a" stroke-width="1.2">
+        <line x1="132.2" y1="149" x2="132.2" y2="157"/><line x1="162.4" y1="149" x2="162.4" y2="157"/><line x1="185.6" y1="149" x2="185.6" y2="157"/><line x1="208.8" y1="149" x2="208.8" y2="157"/>
+        <line x1="132.2" y1="195" x2="132.2" y2="203"/><line x1="162.4" y1="195" x2="162.4" y2="203"/><line x1="185.6" y1="195" x2="185.6" y2="203"/><line x1="208.8" y1="195" x2="208.8" y2="203"/>
+        <line x1="132.2" y1="241" x2="132.2" y2="249"/><line x1="162.4" y1="241" x2="162.4" y2="249"/><line x1="185.6" y1="241" x2="185.6" y2="249"/><line x1="208.8" y1="241" x2="208.8" y2="249"/>
+      </g>
+      <text x="8" y="140" font-size="14.5" font-weight="700" fill="#FAFAFA">5 ft 4 in</text>
+      <text x="8" y="158" font-size="14" fill="#9a9a9a">Obese class I</text>
+      <circle cx="189.8" cy="153" r="6" fill="#FAFAFA" stroke="#0a0a0a" stroke-width="2"/>
+      <text x="272" y="158" text-anchor="end" font-size="15" font-weight="700" fill="#FFE500">30.9</text>
+      <text x="8" y="186" font-size="14.5" font-weight="700" fill="#FAFAFA">5 ft 9 in</text>
+      <text x="8" y="204" font-size="14" fill="#9a9a9a">Overweight</text>
+      <circle cx="169.8" cy="199" r="6" fill="#FAFAFA" stroke="#0a0a0a" stroke-width="2"/>
+      <text x="272" y="204" text-anchor="end" font-size="15" font-weight="700" fill="#FFE500">26.6</text>
+      <text x="8" y="232" font-size="14.5" font-weight="700" fill="#FAFAFA">6 ft 1 in</text>
+      <text x="8" y="250" font-size="14" fill="#9a9a9a">Normal weight</text>
+      <circle cx="156.8" cy="245" r="6" fill="#FAFAFA" stroke="#0a0a0a" stroke-width="2"/>
+      <text x="272" y="250" text-anchor="end" font-size="15" font-weight="700" fill="#FFE500">23.7</text>
+    </svg>
+    <figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">The same 180 lb at all three heights, from the table above. Height is squared in the formula, which is why the 5 ft 4 in line and the 6 ft 1 in line end up two bands apart.</figcaption>
+  </figure>
+</div>
+<div class="card">
+  <div class="ct">&#129504; BMI is a band, not a diagnosis</div>
+  <p style="font-size:14px;line-height:1.75;color:#aaa;margin:0">At 5 ft 9 in, a BMI of 24.9 and a BMI of 25.0 are less than a pound apart and carry different labels. The number is a threshold reading, not a measurement of health: read it as the band you are in and the range you would need to reach, then set it beside your waist and a clinician's view before deciding anything.</p>
+</div>
 <div class="tips">
   <div style="font-size:14px;font-weight:800;margin-bottom:14px">Understanding BMI</div>
   <div class="tip"><span class="ti">&#9888;</span><div><strong>BMI has limitations.</strong> It does not account for muscle mass, bone density, or fat distribution. Athletes often show "overweight" BMI. Use it as a starting point, not a diagnosis.</div></div>
@@ -131,10 +198,10 @@ var unit = "imperial";
 function setUnit(u) {
   unit = u;
   document.getElementById("btnI").style.borderColor = u==="imperial"?"#FFE500":"#222";
-  document.getElementById("btnI").style.color = u==="imperial"?"#FFE500":"#666";
+  document.getElementById("btnI").style.color = u==="imperial"?"#FFE500":"#9a9a9a";
   document.getElementById("btnI").style.background = u==="imperial"?"#FFE50010":"transparent";
   document.getElementById("btnM").style.borderColor = u==="metric"?"#FFE500":"#222";
-  document.getElementById("btnM").style.color = u==="metric"?"#FFE500":"#666";
+  document.getElementById("btnM").style.color = u==="metric"?"#FFE500":"#9a9a9a";
   document.getElementById("btnM").style.background = u==="metric"?"#FFE50010":"transparent";
   document.getElementById("heightWrap").querySelector("input").placeholder = u==="imperial"?"70 (inches)":"178 (cm)";
   document.getElementById("weightLabel").textContent = "Weight (" + (u==="imperial"?"lbs":"kg") + ")";
@@ -218,8 +285,9 @@ function calcBMI() {
 <div class="dy9-card"><h2>What BMI cannot see</h2>
 <p>BMI is a ratio of weight to height. It does not distinguish muscle from fat, where the fat sits, or how fit someone is. A muscular athlete can read as overweight; an older adult can read as normal with low muscle mass. Use it as one screening number alongside waist measurement and a clinician's assessment, not as a diagnosis.</p></div>
 
-<div class="dy9-card"><h2>Related: calories, macros, body math</h2><ul class="dy9-rel"><li><a href="/calorie-calculator.html">Calorie Calculator</a></li><li><a href="/macro-split-calculator.html">Macro Split Calculator</a></li></ul></div>
+<div class="dy9-card"><h2>Related: calories, macros, body math</h2><ul class="dy9-rel"><li><a href="/calorie-calculator.html">Calorie Calculator</a></li><li><a href="/macro-split-calculator.html">Macro Split Calculator</a></li><li><a href="/sleep-calculator.html">Sleep Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

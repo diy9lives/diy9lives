@@ -5,13 +5,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Mortgage Calculator — Payment, Interest and Amortization</title>
-<meta name="description" content="Calculate your monthly mortgage payment including tax and insurance. See full amortization schedule. Free."/>
+<meta name="description" content="Calculate your monthly mortgage payment with tax and insurance, plus the full amortization schedule year by year and month by month. Free."/>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:900px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:40px}
@@ -23,16 +23,16 @@ h1{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.03em;line-he
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{margin-bottom:14px}
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
-input,select{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
-input:focus,select:focus{border-color:var(--yellow)}
+input,select{display:block;width:100%;min-height:44px;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
+input:focus,select:focus{border-color:var(--yellow)}a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}input:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}.am-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:-2px}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px}
 .result-label{font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
-.result-val{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.result-sub{font-size:13px;color:#666;margin-top:8px}
+.result-val{font-size:min(56px,12.5vw);font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1;font-variant-numeric:tabular-nums}
+.result-sub{font-size:13px;color:#9a9a9a;margin-top:8px}
 .breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bk-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
-.bk-v{font-size:16px;font-weight:800}
+.bk-v{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 .tips{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:20px}
 .tip{display:flex;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:13px;color:#888;line-height:1.5}
 .tip:last-child{margin:0;padding:0;border:none}
@@ -40,19 +40,32 @@ input:focus,select:focus{border-color:var(--yellow)}
 .tip strong{color:var(--white)}
 .aff{background:linear-gradient(135deg,#1a0533,#0d1333);border:1px solid #7c3aed44;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
 .aff-t{font-size:13px;color:#c4b5fd}.aff-t strong{color:#fff}
-.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;min-height:44px}
 .slider{width:100%;accent-color:var(--yellow);margin-top:6px}
 .sl-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .range-val{color:var(--yellow);font-weight:700}
-.table{width:100%;border-collapse:collapse;font-size:13px}
+.table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 .table th{text-align:left;padding:8px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border)}
 .table td{padding:8px;border-bottom:1px solid #1a1a1a}
 .table tr:last-child td{border:none}
+.am-meta{font-size:12px;color:#888;margin:-8px 0 14px;line-height:1.6}
+.am-scroll{overflow-x:auto}
+.am-btn{background:none;border:none;color:var(--yellow);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:3px 0;min-height:24px;display:inline-flex;align-items:center;gap:5px;text-align:left}
+.am-btn:hover{text-decoration:underline}
+.am-chev{font-size:9px;display:inline-block;transition:transform 0.15s}
+.am-btn[aria-expanded="true"] .am-chev{transform:rotate(180deg)}
+nav a,footer a{display:inline-flex;align-items:center;min-height:24px}
+.calc-error{display:none;background:#1a0a0a;border:1px solid #ff4d4d55;color:#ff9a9a;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.6;margin-top:10px}
+.calc-error.show{display:block}
+.am-mo>td{padding:0 0 10px;border:none}
+.am-mm{font-size:12px;background:#0d0d0d;border-radius:8px}
+.am-mm th{font-size:9px}
+.am-count{font-size:11px;color:#9a9a9a;white-space:nowrap}
 .green{color:var(--green)}.red{color:var(--coral)}.yellow{color:var(--yellow)}
-@media(max-width:680px){.grid2{grid-template-columns:1fr}.breakdown{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.grid2{grid-template-columns:1fr}.breakdown{grid-template-columns:1fr 1fr}.am-table{min-width:560px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
-<style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
+<style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-flex;align-items:center;min-height:44px;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
 <link rel="canonical" href="https://www.diy9lives.com/mortgage-calculator.html"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -60,29 +73,33 @@ input:focus,select:focus{border-color:var(--yellow)}
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta property="og:title" content="Free Mortgage Calculator — DIY9lives"/>
-<meta property="og:description" content="Calculate your monthly mortgage payment including tax and insurance. See full amortization schedule. Free."/>
+<meta property="og:description" content="Calculate your monthly mortgage payment with tax and insurance, plus the full amortization schedule year by year and month by month. Free."/>
 <meta property="og:url" content="https://www.diy9lives.com/mortgage-calculator.html"/>
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Mortgage Calculator — DIY9lives"/>
-<meta name="twitter:description" content="Calculate your monthly mortgage payment including tax and insurance. See full amortization schedule. Free."/>
+<meta name="twitter:description" content="Calculate your monthly mortgage payment with tax and insurance, plus the full amortization schedule year by year and month by month. Free."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Mortgage Calculator","url":"https://www.diy9lives.com/mortgage-calculator.html","description":"Calculate your monthly mortgage payment including tax and insurance. See full amortization schedule. Free.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Mortgage Calculator","item":"https://www.diy9lives.com/mortgage-calculator.html"}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-12-03","name":"Mortgage Calculator","url":"https://www.diy9lives.com/mortgage-calculator.html","description":"Calculate your monthly mortgage payment with tax and insurance, plus the full amortization schedule year by year and month by month. Free.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Mortgage Calculator","item":"https://www.diy9lives.com/mortgage-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Mortgage Calculator</span></nav>
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Mortgage Calculator</span></nav>
 <div class="hero">
 <div class="ey">Mortgage Calculator</div>
 <h1>Know your real<br>monthly payment.</h1>
@@ -102,17 +119,21 @@ input:focus,select:focus{border-color:var(--yellow)}
 <div class="card">
   <div class="card-title">&#127968; Loan Details</div>
   <div class="grid2">
-    <div class="field"><label>Home price ($)</label><input type="number" id="mPrice" value="350000" oninput="calcMortgage()"/></div>
-    <div class="field"><label>Down payment ($)</label><input type="number" id="mDown" value="70000" oninput="calcMortgage()"/></div>
-    <div class="field"><label>Annual interest rate (%)</label><input type="number" id="mRate" value="7.0" step="0.1" oninput="calcMortgage()"/></div>
-    <div class="field"><label>Loan term (years)</label><select id="mTerm" onchange="calcMortgage()"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div>
-    <div class="field"><label>Property tax ($/yr)</label><input type="number" id="mTax" value="3500" oninput="calcMortgage()"/></div>
-    <div class="field"><label>Home insurance ($/yr)</label><input type="number" id="mIns" value="1200" oninput="calcMortgage()"/></div>
+    <div class="field"><label for="mPrice">Home price ($)</label><input type="number" id="mPrice" value="350000" oninput="calcMortgage()"/></div>
+    <div class="field"><label for="mDown">Down payment ($)</label><input type="number" id="mDown" value="70000" oninput="calcMortgage()"/></div>
+    <div class="field"><label for="mRate">Annual interest rate (%)</label><input type="number" id="mRate" value="7.0" step="0.1" oninput="calcMortgage()"/></div>
+    <div class="field"><label for="mTerm">Loan term (years)</label><select id="mTerm" onchange="calcMortgage()"><option value="30" selected>30 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option></select></div>
+    <div class="field"><label for="mTax">Property tax ($/yr)</label><input type="number" id="mTax" value="3500" oninput="calcMortgage()"/></div>
+    <div class="field"><label for="mIns">Home insurance ($/yr)</label><input type="number" id="mIns" value="1200" oninput="calcMortgage()"/></div>
   </div>
+  <p id="mError" class="calc-error" role="alert"></p>
 </div>
 <div class="card" id="amCard">
-  <div class="card-title">&#128200; Amortization (first 12 months)</div>
-  <table class="table" id="amTable"><thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="amBody"></tbody></table>
+  <div class="card-title">&#128200; Amortization schedule</div>
+  <p class="am-meta" id="amMeta">Building the schedule...</p>
+  <div class="am-scroll">
+  <table class="table am-table" id="amTable"><thead><tr><th>Year</th><th>Beginning balance</th><th>Principal paid</th><th>Interest paid</th><th>Ending balance</th><th>Payments</th></tr></thead><tbody id="amBody"></tbody></table>
+  </div>
 </div>
 <div class="tips">
   <div style="font-size:14px;font-weight:800;margin-bottom:14px">Mortgage tips that save real money</div>
@@ -122,13 +143,119 @@ input:focus,select:focus{border-color:var(--yellow)}
 </div>
 <script>
 function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function money(c){return '$'+(c/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+function buildSchedule(principalDollars, annualRatePct, payments){
+  var P=Math.max(0,Math.round(principalDollars*100));
+  var r=annualRatePct/100/12;
+  var n=Math.max(1,Math.round(payments));
+  var pmtC=0;
+  if(P>0){ pmtC=r>0?Math.round(P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)):Math.round(P/n); if(pmtC<1) pmtC=1; }
+  var bal=P, rows=[], paidTotal=0, intTotal=0;
+  for(var i=1;i<=n&&bal>0;i++){
+    var interest=r>0?Math.round(bal*r):0;
+    var prin=pmtC-interest;
+    if(prin<0) prin=0;
+    if(i===n||prin>=bal||prin<=0) prin=bal;
+    var pay=interest+prin;
+    rows.push({i:i,start:bal,payment:pay,principal:prin,interest:interest,end:bal-prin});
+    paidTotal+=pay; intTotal+=interest; bal-=prin;
+  }
+  return {rows:rows,paidTotal:paidTotal/100,intTotal:intTotal/100,pmt:pmtC/100};
+}
+function renderSchedule(sched,term,tax,ins){
+  var tbody=document.getElementById('amBody');
+  var meta=document.getElementById('amMeta');
+  var m=sched.rows, i, j;
+  if(!m.length){ tbody.innerHTML=''; meta.textContent='Enter a home price above the down payment to see a schedule.'; return; }
+  var years=[];
+  for(i=0;i<m.length;i+=12) years.push(m.slice(i,i+12));
+  var html='';
+  for(i=0;i<years.length;i++){
+    var g=years[i], p=0, q=0;
+    for(j=0;j<g.length;j++){ p+=g[j].principal; q+=g[j].interest; }
+    var id='amY'+(i+1);
+    html+='<tr class="am-yr"><td><button type="button" class="am-btn" aria-expanded="false" aria-controls="'+id+'"><span class="am-chev">&#9662;</span> Year '+(i+1)+'</button></td>';
+    html+='<td>'+money(g[0].start)+'</td><td class="green">'+money(p)+'</td><td class="red">'+money(q)+'</td><td>'+money(g[g.length-1].end)+'</td><td class="am-count">'+g.length+'</td></tr>';
+    html+='<tr class="am-mo" id="'+id+'" hidden><td colspan="6"><table class="table am-mm"><thead><tr><th>Month</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody>';
+    for(j=0;j<g.length;j++){
+      html+='<tr><td>'+g[j].i+'</td><td>'+money(g[j].payment)+'</td><td class="green">'+money(g[j].principal)+'</td><td class="red">'+money(g[j].interest)+'</td><td>'+money(g[j].end)+'</td></tr>';
+    }
+    html+='</tbody></table></td></tr>';
+  }
+  tbody.innerHTML=html;
+  var btns=tbody.querySelectorAll('.am-btn');
+  for(i=0;i<btns.length;i++){
+    btns[i].addEventListener('click',function(){
+      var row=document.getElementById(this.getAttribute('aria-controls'));
+      var open=this.getAttribute('aria-expanded')==='true';
+      this.setAttribute('aria-expanded',open?'false':'true');
+      row.hidden=open;
+    });
+  }
+  meta.textContent='Payments scheduled: '+m.length+' of '+(term*12)+' \u00b7 scheduled interest '+fmt(sched.intTotal)+' \u00b7 scheduled P&I '+fmt(sched.paidTotal)+' \u00b7 with the tax and insurance you entered '+fmt(sched.paidTotal+tax*term+ins*term)+' \u00b7 last payment '+money(m[m.length-1].payment)+'. Open a year for its monthly rows.';
+}
+function setMortgageError(message, invalidIds){
+  var err=document.getElementById('mError');
+  var fields=['mPrice','mDown','mRate','mTax','mIns','mTerm'];
+  var i, el;
+  for(i=0;i<fields.length;i++){
+    el=document.getElementById(fields[i]);
+    if(el){ el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+  }
+  for(i=0;i<invalidIds.length;i++){
+    el=document.getElementById(invalidIds[i]);
+    if(el){ el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby','mError'); }
+  }
+  if(!err) return;
+  if(message){
+    if(err.textContent!==message) err.textContent=message;
+    err.className='calc-error show';
+  } else {
+    if(err.textContent!=='') err.textContent='';
+    err.className='calc-error';
+  }
+}
 function calcMortgage(){
-  var price=parseFloat(document.getElementById('mPrice').value)||0;
-  var down=parseFloat(document.getElementById('mDown').value)||0;
-  var rate=parseFloat(document.getElementById('mRate').value)||0;
+  var priceEl=document.getElementById('mPrice');
+  var downEl=document.getElementById('mDown');
+  var rateEl=document.getElementById('mRate');
+  var taxEl=document.getElementById('mTax');
+  var insEl=document.getElementById('mIns');
+  var priceRaw=priceEl.value.trim();
+  var downRaw=downEl.value.trim();
+  var rateRaw=rateEl.value.trim();
+  var taxRaw=taxEl.value.trim();
+  var insRaw=insEl.value.trim();
+  var price=parseFloat(priceRaw);
+  var down=downRaw===''?0:parseFloat(downRaw);
+  var rate=rateRaw===''?0:parseFloat(rateRaw);
+  var tax=taxRaw===''?0:parseFloat(taxRaw);
+  var ins=insRaw===''?0:parseFloat(insRaw);
   var term=parseInt(document.getElementById('mTerm').value)||30;
-  var tax=parseFloat(document.getElementById('mTax').value)||0;
-  var ins=parseFloat(document.getElementById('mIns').value)||0;
+  var priceOk=priceRaw!==''&&isFinite(price)&&price>0;
+  var downOk=isFinite(down)&&down>=0;
+  var rateOk=isFinite(rate)&&rate>=0;
+  var taxOk=isFinite(tax)&&tax>=0;
+  var insOk=isFinite(ins)&&ins>=0;
+  var errors=[], invalid=[];
+  if(!priceOk){ errors.push('Enter a home price greater than $0.'); invalid.push('mPrice'); }
+  if(!downOk){ errors.push('Down payment cannot be negative.'); invalid.push('mDown'); }
+  if(priceOk&&downOk&&down>price){ errors.push('Down payment cannot be more than the home price.'); invalid.push('mDown'); }
+  if(!rateOk){ errors.push('Annual interest rate cannot be negative.'); invalid.push('mRate'); }
+  if(!taxOk){ errors.push('Property tax cannot be negative.'); invalid.push('mTax'); }
+  if(!insOk){ errors.push('Home insurance cannot be negative.'); invalid.push('mIns'); }
+  if(errors.length){
+    setMortgageError(errors.join(' '), invalid);
+    document.getElementById('mPayment').textContent='\u2014';
+    document.getElementById('mSub').textContent='Fix the highlighted fields to calculate';
+    document.getElementById('mPrin').textContent='\u2014';
+    document.getElementById('mInt').textContent='\u2014';
+    document.getElementById('mTotal').textContent='\u2014';
+    document.getElementById('amBody').innerHTML='';
+    document.getElementById('amMeta').textContent='Fix the highlighted fields to see a schedule.';
+    return;
+  }
+  setMortgageError('', []);
   var principal=price-down;
   var r=rate/100/12;
   var n=term*12;
@@ -136,25 +263,17 @@ function calcMortgage(){
   var taxMo=tax/12;
   var insMo=ins/12;
   var total=pmt+taxMo+insMo;
-  var totalPaid=pmt*n+tax*term+ins*term;
-  var totalInt=pmt*n-principal;
+  var sched=buildSchedule(principal,rate,n);
   document.getElementById('mPayment').textContent=fmt(total)+'/mo';
-  document.getElementById('mSub').textContent='P&I: '+fmt(pmt)+' + Tax: '+fmt(taxMo)+' + Insurance: '+fmt(insMo)+' | Down: '+Math.round(down/price*100)+'%';
+  document.getElementById('mSub').textContent='P&I: '+fmt(pmt)+' + Tax: '+fmt(taxMo)+' + Insurance: '+fmt(insMo)+' | Down: '+(price>0?Math.round(down/price*100):0)+'%';
   document.getElementById('mPrin').textContent=fmt(principal);
-  document.getElementById('mInt').textContent=fmt(totalInt);
-  document.getElementById('mTotal').textContent=fmt(totalPaid);
-  var bal=principal, rows='';
-  for(var i=1;i<=12;i++){
-    var intPmt=bal*r;
-    var prinPmt=pmt-intPmt;
-    bal-=prinPmt;
-    rows+='<tr><td>'+i+'</td><td>'+fmt(pmt)+'</td><td class="green">'+fmt(prinPmt)+'</td><td class="red">'+fmt(intPmt)+'</td><td>'+fmt(Math.max(0,bal))+'</td></tr>';
-  }
-  document.getElementById('amBody').innerHTML=rows;
+  document.getElementById('mInt').textContent=fmt(sched.intTotal);
+  document.getElementById('mTotal').textContent=fmt(sched.paidTotal+tax*term+ins*term);
+  renderSchedule(sched,term,tax,ins);
 }
 calcMortgage();
 </script>
-<div class="aff"><div class="aff-t"><strong>Ready to buy?</strong> LendingTree lets you compare mortgage rates from multiple lenders in minutes.</div><a href="https://www.lendingtree.com" target="_blank" rel="noopener" class="aff-btn">Learn more &rarr;</a></div>
+<div class="aff"><p class="aff-note" style="flex:1 1 100%;margin:0 0 4px;font-size:12px;color:#c4b5fd;line-height:1.5">Affiliate disclosure: this is an affiliate link. If you buy or sign up through it, DIY9lives may earn a commission at no extra cost to you.</p><div class="aff-t"><strong>Ready to buy?</strong> LendingTree lets you compare mortgage rates from multiple lenders in minutes.</div><a href="https://www.lendingtree.com" target="_blank" rel="noopener sponsored" class="aff-btn">Learn more &rarr;</a></div>
 </div>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>Where the monthly payment comes from</h2>
 <figure><img src="/img/screens/mortgage-calculator.webp" width="1000" height="303" loading="lazy" decoding="async" alt="$350,000 home, 20% down, 7% for 30 years, $3,500 property tax and $1,200 insurance per year."><figcaption>$350,000 home, 20% down, 7% for 30 years, $3,500 property tax and $1,200 insurance per year. Screenshot captured November 9, 2026 from this page.</figcaption></figure>
@@ -167,7 +286,7 @@ calcMortgage();
 <li>Enter the interest rate as the note rate from the Loan Estimate, not the APR. APR folds in lender fees, and this formula does not amortize fees.</li>
 <li>Choose the term. Thirty years and fifteen years with the same rate produce very different monthly payments and very different total interest.</li>
 <li>Add property tax and homeowners insurance as yearly amounts. Both are divided by 12 and added, so the headline becomes a full housing payment rather than just principal and interest.</li>
-<li>Read the first-year table. It splits each payment into interest and principal, which is the clearest picture of how a fixed-rate loan behaves.</li>
+<li>Open a year in the schedule to see its monthly rows. Each month splits the payment into interest and principal, and the year row above it shows what those twelve payments did to the balance.</li>
 </ol></div>
 
 <div class="dy9-card"><h2>A worked example: $356,250 with 20% down</h2>
@@ -177,7 +296,7 @@ calcMortgage();
 
 <div class="dy9-card"><h2>What your results mean</h2>
 <p>Principal and interest is the loan. Tax and insurance is the escrow. Lenders quote both together as PITI, and buyers who budget only the first number are the ones surprised at closing.</p>
-<p>Early payments are mostly interest because interest is charged on the remaining balance, and the balance is at its highest in month one. On this loan the first payment is roughly $1,603 of interest and $245 of principal. That asymmetry is why an extra principal payment in year one is worth far more than the same payment in year twenty, and why the first-year table is worth reading before you sign.</p>
+<p>Early payments are mostly interest because interest is charged on the remaining balance, and the balance is at its highest in month one. On this loan the first payment is roughly $1,603 of interest and $245 of principal. That asymmetry is why an extra principal payment in year one is worth far more than the same payment in year twenty, and why the schedule is worth reading before you sign.</p>
 <p>Three costs this page does not include: private mortgage insurance, which usually appears on a conventional loan below 20% down and is quoted by the lender; HOA dues, which can be a second mortgage payment in some buildings; and closing costs, which are paid at the table rather than monthly.</p>
 <p>Use the mortgage payment to compare two specific quotes on one house, then take the price back to the affordability question. Decide what you can afford first, then optimize the loan. Doing it in the other order is how people end up house-poor in a house they can technically finance.</p></div>
 
@@ -186,7 +305,7 @@ calcMortgage();
 <h3>Does this include PMI, taxes, and insurance?</h3><p>Tax and insurance, yes, if you enter the yearly amounts. PMI is not included. If your down payment is under 20% on a conventional loan, ask the lender for the monthly mortgage insurance figure and add it yourself.</p>
 <h3>Why is almost all of my first payment interest?</h3><p>Interest is a percentage of the outstanding balance, and the balance is at its peak in month one. As principal is repaid the balance falls, the interest share shrinks, and later payments shift toward principal.</p>
 <h3>How much does 15 years save over 30?</h3><p>On a $285,000 loan at 6.25% versus 6.75%, about $225,604 of interest, in exchange for roughly $595 more per month. Run your own rate and amount, because the gap depends heavily on the rate difference between the two products.</p>
-<h3>What about an extra payment each year?</h3><p>This table shows the scheduled payment only. An extra principal payment shortens the term and cuts interest, and the loan calculator models extra payments directly if you want to see the effect.</p>
+<h3>What about an extra payment each year?</h3><p>This schedule shows the scheduled payment only. An extra principal payment shortens the term and cuts interest, and the loan calculator models extra payments directly if you want to see the effect.</p>
 <h3>Is a shorter term always better?</h3><p>It is cheaper in total interest but it is not free. A higher required payment is a risk if income drops, and the difference is only worth it if the payment stays comfortable in a bad year, not just a good one.</p></div>
 
 <div class="dy9-card"><h2>Sources &amp; references</h2>
@@ -196,13 +315,14 @@ calcMortgage();
 <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-mortgage-interest-rate-en-135/" target="_blank" rel="noopener">CFPB, what a mortgage interest rate is</a>. Why the note rate and the APR are different numbers.</li>
 <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/" target="_blank" rel="noopener">CFPB, private mortgage insurance</a>. When PMI applies, and why this calculator does not include it.</li>
 </ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>. Fixed-rate, fully amortizing loans only. Adjustable rates, interest-only terms, and biweekly programs are not modeled.</p></div>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 3, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>. Fixed-rate, fully amortizing loans only. Adjustable rates, interest-only terms, and biweekly programs are not modeled.</p></div>
 
 <div class="dy9-card"><h2>What the mortgage payment cannot see</h2>
 <p>This is principal and interest plus the tax and insurance you enter. It does not include mortgage insurance, HOA dues, closing costs, points, prepaid escrow or a rate lock extension. It assumes a fixed rate and a fully amortizing loan. The Loan Estimate is the document that decides the real number; use this page to compare scenarios before you have one.</p></div>
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/home-affordability-calculator.html">Home Affordability Calculator</a></li><li><a href="/rent-vs-buy-calculator.html">Rent vs. Buy Calculator</a></li><li><a href="/loan-calculator.html">Personal Loan Calculator</a></li><li><a href="/guides/how-much-house-can-i-afford-on-60k.html">House on $60,000</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

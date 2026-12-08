@@ -14,7 +14,7 @@ gtag('config', 'G-0D6KZ606DX');
 <title>Home Affordability Calculator — How Much House</title>
 <meta name="description" content="Free home affordability calculator. Enter your income and debts to see the maximum home price you qualify for, using standard 28/36 debt-to-income rules.">
 <style>
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;}
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;}
 a{color:inherit;text-decoration:none;}
@@ -76,43 +76,47 @@ footer a{color:var(--yellow);}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Home Affordability Calculator — How Much House Can I Afford? | DIY9lives"/>
 <meta name="twitter:description" content="Free home affordability calculator. Enter your income and debts to see the maximum home price you qualify for, using standard 28/36 debt-to-income rules."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Home Affordability Calculator","url":"https://www.diy9lives.com/home-affordability-calculator.html","description":"Free home affordability calculator. Enter your income and debts to see the maximum home price you qualify for, using standard 28/36 debt-to-income rules.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Home Affordability Calculator","item":"https://www.diy9lives.com/home-affordability-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 </head>
 <body>
-<nav><a class="logo" href="/">DIY<span>9</span>lives</a><a class="nav-cta" href="/">All tools &rarr;</a></nav>
-<main>
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Home Affordability Calculator</span></nav>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary"><a class="logo" href="/">DIY<span>9</span>lives</a><a class="nav-cta" href="/">All tools &rarr;</a></nav>
+<main id="main">
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Home Affordability Calculator</span></nav>
 <h1>Home Affordability <em>Calculator</em></h1>
 <p class="sub">Enter your income, debts, and down payment to see the maximum home price you can realistically qualify for &mdash; using the same 28/36 debt-to-income rule lenders use.</p>
 
 <div class="card">
 <h2>Your finances <span class="badge">Free</span></h2>
 <div class="grid3">
-<div class="field"><label>Annual gross income ($)</label><input type="number" id="inIncome" value="90000" oninput="calc()"/></div>
-<div class="field"><label>Monthly debt payments ($)</label><input type="number" id="inDebts" value="400" oninput="calc()"/></div>
-<div class="field"><label>Down payment ($)</label><input type="number" id="inDown" value="30000" oninput="calc()"/></div>
+<div class="field"><label for="inIncome">Annual gross income ($)</label><input type="number" id="inIncome" value="90000" oninput="calc()"/></div>
+<div class="field"><label for="inDebts">Monthly debt payments ($)</label><input type="number" id="inDebts" value="400" oninput="calc()"/></div>
+<div class="field"><label for="inDown">Down payment ($)</label><input type="number" id="inDown" value="30000" oninput="calc()"/></div>
 </div>
 </div>
 
 <div class="card">
 <h2>Loan assumptions</h2>
 <div class="grid3">
-<div class="field"><label>Interest rate (%)</label><input type="number" id="inRate" value="6.5" step="0.1" oninput="calc()"/></div>
-<div class="field"><label>Loan term (years)</label><input type="number" id="inTerm" value="30" oninput="calc()"/></div>
-<div class="field"><label>Property tax rate (annual %)</label><input type="number" id="inTax" value="1.1" step="0.1" oninput="calc()"/></div>
+<div class="field"><label for="inRate">Interest rate (%)</label><input type="number" id="inRate" value="6.5" step="0.1" oninput="calc()"/></div>
+<div class="field"><label for="inTerm">Loan term (years)</label><input type="number" id="inTerm" value="30" oninput="calc()"/></div>
+<div class="field"><label for="inTax">Property tax rate (annual %)</label><input type="number" id="inTax" value="1.1" step="0.1" oninput="calc()"/></div>
 </div>
 <div class="grid2" style="margin-top:14px;">
-<div class="field"><label>Homeowners insurance (annual $)</label><input type="number" id="inIns" value="1400" oninput="calc()"/></div>
-<div class="field"><label>HOA dues (monthly $)</label><input type="number" id="inHoa" value="0" oninput="calc()"/></div>
+<div class="field"><label for="inIns">Homeowners insurance (annual $)</label><input type="number" id="inIns" value="1400" oninput="calc()"/></div>
+<div class="field"><label for="inHoa">HOA dues (monthly $)</label><input type="number" id="inHoa" value="0" oninput="calc()"/></div>
 </div>
 </div>
 
@@ -136,7 +140,7 @@ footer a{color:var(--yellow);}
 <p class="hint"><b>Conservative (28/36)</b> is the traditional rule most financial planners recommend &mdash; housing costs under 28% of gross income, total debt under 36%. <b>Qualifying max (43%)</b> is closer to the upper limit many lenders will still approve, but leaves much less room in your budget for savings, emergencies, or a rate increase if your loan is adjustable.</p>
 </div>
 
-<div class="aff">
+<div class="aff"><p class="aff-note" style="flex:1 1 100%;margin:0 0 4px;font-size:12px;color:#c4b5fd;line-height:1.5">Affiliate disclosure: this is an affiliate link. If you buy or sign up through it, DIY9lives may earn a commission at no extra cost to you.</p>
 <p><b>Ready to see real rates?</b> Compare mortgage offers from multiple lenders to see what you'd actually qualify for.</p>
 <a href="https://www.lendingtree.com" rel="nofollow sponsored" target="_blank">Compare rates &rarr;</a>
 </div>
@@ -203,7 +207,7 @@ footer a{color:var(--yellow);}
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/debt-payoff-planner.html">Debt Payoff Planner</a></li><li><a href="/salary-calculator.html">Salary &amp; Take-Home Pay</a></li><li><a href="/guides/how-much-house-can-i-afford-on-60k.html">House on $60,000</a></li><li><a href="/guides/rent-vs-buy-break-even-year.html">Rent vs buy break-even</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 function fmtMoney(n){ return '$'+Math.round(n).toLocaleString(); }
 function solveAfford(income, debts, down, rateAnnual, termYears, taxRateAnnual, insAnnual, hoaMonthly, frontPct, backPct){

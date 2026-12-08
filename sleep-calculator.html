@@ -5,11 +5,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Sleep Calculator — Best Bedtime by Sleep Cycle</title>
-<meta name="description" content="Work backwards from your alarm in 90-minute sleep cycles, or forward from bedtime, to find times that avoid waking mid-cycle. Includes the time it takes to fall asleep."/>
+<meta name="description" content="Find a bedtime or wake time that lands between 90-minute sleep cycles, including the time it takes to fall asleep."/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0D6KZ606DX");</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -27,7 +27,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.rs{font-size:13px;color:#666;margin-top:6px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:6px}
 .bkd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bkl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -48,6 +48,10 @@ input:focus,select:focus{border-color:var(--yellow)}
 .green{color:var(--green)}.red{color:var(--coral)}.yellow{color:var(--yellow)}
 .big-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.grid2,.grid3,.bkd,.big-grid{grid-template-columns:1fr}}
+.cycle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:600px){.cycle-grid{grid-template-columns:1fr 1fr}}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}</style>
@@ -58,31 +62,36 @@ input:focus,select:focus{border-color:var(--yellow)}
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta property="og:title" content="Sleep Calculator — Best Bedtime by Sleep Cycle"/>
-<meta property="og:description" content="Find the best time to wake up or go to sleep based on sleep cycles. Wake up refreshed every morning."/>
+<meta property="og:description" content="Find a bedtime or wake time that lands between 90-minute sleep cycles, including the time it takes to fall asleep."/>
 <meta property="og:url" content="https://www.diy9lives.com/sleep-calculator.html"/>
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Sleep Calculator — Best Bedtime by Sleep Cycle"/>
-<meta name="twitter:description" content="Find the best time to wake up or go to sleep based on sleep cycles. Wake up refreshed every morning."/>
+<meta name="twitter:description" content="Find a bedtime or wake time that lands between 90-minute sleep cycles, including the time it takes to fall asleep."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Sleep Calculator","url":"https://www.diy9lives.com/sleep-calculator.html","description":"Find the best time to wake up or go to sleep based on sleep cycles. Wake up refreshed every morning.","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Sleep Calculator","item":"https://www.diy9lives.com/sleep-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/sleep-calculator.html","mainEntity":[{"@type":"Question","name":"Is 90 minutes exact?","acceptedAnswer":{"@type":"Answer","text":"No, it is an average. Cycles vary between roughly 70 and 120 minutes, so treat the times as a target within about 15 minutes."}},{"@type":"Question","name":"Why do I feel worse after a longer sleep?","acceptedAnswer":{"@type":"Answer","text":"Usually because you woke mid-cycle, or because a long lie-in shifted your body clock. Duration and timing both matter."}},{"@type":"Question","name":"How long should I actually sleep?","acceptedAnswer":{"@type":"Answer","text":"Most adults need seven to nine hours. The cycle count is a way to aim at that range, not a replacement for it."}},{"@type":"Question","name":"Does the 14-minute default matter?","acceptedAnswer":{"@type":"Answer","text":"It shifts every suggested bedtime by 14 minutes. If you know you take half an hour to drop off, move the slider — the answer changes accordingly."}},{"@type":"Question","name":"Can this fix my sleep schedule?","acceptedAnswer":{"@type":"Answer","text":"No. It plans a night. Persistent insomnia or daytime exhaustion is a conversation with a doctor, not a calculator."}}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Sleep Calculator","url":"https://www.diy9lives.com/sleep-calculator.html","description":"Find a bedtime or wake time that lands between 90-minute sleep cycles, including the time it takes to fall asleep.","applicationCategory":"HealthApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Sleep Calculator","item":"https://www.diy9lives.com/sleep-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/sleep-calculator.html","mainEntity":[{"@type":"Question","name":"Is 90 minutes exact?","acceptedAnswer":{"@type":"Answer","text":"No, it is an average. Cycles vary between roughly 70 and 120 minutes, so treat the times as a target within about 15 minutes."}},{"@type":"Question","name":"Why do I feel worse after a longer sleep?","acceptedAnswer":{"@type":"Answer","text":"Usually because you woke mid-cycle, or because a long lie-in shifted your body clock. Duration and timing both matter."}},{"@type":"Question","name":"How long should I actually sleep?","acceptedAnswer":{"@type":"Answer","text":"Most adults need seven to nine hours. The cycle count is a way to aim at that range, not a replacement for it."}},{"@type":"Question","name":"Does the 14-minute default matter?","acceptedAnswer":{"@type":"Answer","text":"It shifts every suggested bedtime by 14 minutes. If you know you take half an hour to drop off, move the slider — the answer changes accordingly."}},{"@type":"Question","name":"Can this fix my sleep schedule?","acceptedAnswer":{"@type":"Answer","text":"No. It plans a night. Persistent insomnia or daytime exhaustion is a conversation with a doctor, not a calculator."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero"><div class="ey">Sleep Calculator</div><h1>Wake up refreshed<br>every morning.</h1><p class="sub">Sleep happens in 90-minute cycles. Hit one cleanly and you wake up energized instead of groggy.</p></div>
 
-<div class="result-big" style="border-color:#7c3aed">
+<div class="result-big" role="status" aria-live="polite" aria-atomic="true" style="border-color:#7c3aed">
   <div class="rl">Best Wake Times</div>
   <div class="rv" id="wakeMain" style="color:#c4b5fd;font-size:32px;line-height:1.4">--</div>
   <div class="rs" id="wakeSub">Enter when you need to fall asleep</div>
@@ -90,20 +99,20 @@ input:focus,select:focus{border-color:var(--yellow)}
 <div class="card">
   <div style="display:flex;gap:10px;margin-bottom:16px">
     <button onclick="setMode('wake')" id="btnWake" style="flex:1;padding:10px;border-radius:8px;border:2px solid #7c3aed;background:#7c3aed20;color:#c4b5fd;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px">I want to WAKE at...</button>
-    <button onclick="setMode('sleep')" id="btnSleep" style="flex:1;padding:10px;border-radius:8px;border:1px solid #222;background:transparent;color:#666;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px">I want to SLEEP at...</button>
+    <button onclick="setMode('sleep')" id="btnSleep" style="flex:1;padding:10px;border-radius:8px;border:1px solid #222;background:transparent;color:#9a9a9a;font-weight:700;cursor:pointer;font-family:inherit;font-size:13px">I want to SLEEP at...</button>
   </div>
   <div id="wakeRow" class="field" style="margin-bottom:14px">
-    <label id="timeLabel">What time do you want to wake up?</label>
+    <label for="targetTime" id="timeLabel">What time do you want to wake up?</label>
     <input type="time" id="targetTime" value="07:00" oninput="calcSleep()"/>
   </div>
   <div class="field">
-    <label>Time to fall asleep: <span class="slv" id="fallLabel">14 min</span></label>
+    <label for="fallSlider">Time to fall asleep: <span class="slv" id="fallLabel">14 min</span></label>
     <input type="range" class="slider" id="fallSlider" min="5" max="40" value="14" oninput="document.getElementById('fallLabel').textContent=this.value+' min';calcSleep()"/>
   </div>
 </div>
 <div class="card">
   <div class="ct">&#128164; Sleep Cycle Options</div>
-  <div id="cycleGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+  <div id="cycleGrid" class="cycle-grid"></div>
 </div>
 <div class="tips">
   <div style="font-size:14px;font-weight:800;margin-bottom:14px">Sleep science facts</div>
@@ -116,10 +125,10 @@ var mode = "wake";
 function setMode(m){
   mode=m;
   document.getElementById("btnWake").style.borderColor=m==="wake"?"#7c3aed":"#222";
-  document.getElementById("btnWake").style.color=m==="wake"?"#c4b5fd":"#666";
+  document.getElementById("btnWake").style.color=m==="wake"?"#c4b5fd":"#9a9a9a";
   document.getElementById("btnWake").style.background=m==="wake"?"#7c3aed20":"transparent";
   document.getElementById("btnSleep").style.borderColor=m==="sleep"?"#7c3aed":"#222";
-  document.getElementById("btnSleep").style.color=m==="sleep"?"#c4b5fd":"#666";
+  document.getElementById("btnSleep").style.color=m==="sleep"?"#c4b5fd":"#9a9a9a";
   document.getElementById("btnSleep").style.background=m==="sleep"?"#7c3aed20":"transparent";
   document.getElementById("timeLabel").textContent=m==="wake"?"What time do you want to wake up?":"What time do you want to go to sleep?";
   calcSleep();
@@ -152,8 +161,8 @@ function calcSleep(){
   document.getElementById("cycleGrid").innerHTML=cycles.map(function(c){
     var isRec=c.cyc>=4&&c.cyc<=6;
     return "<div style='background:#111;border-radius:8px;padding:12px;text-align:center;border:1px solid "+(isRec?"#7c3aed":"#222")+"'>"+
-      "<div style='font-size:11px;color:#666;margin-bottom:4px'>"+c.cyc+" cycle"+(c.cyc>1?"s":"")+" ("+c.dur+"h)</div>"+
-      "<div style='font-size:18px;font-weight:800;color:"+(isRec?"#c4b5fd":"#666")+"'>"+fmt12(c.h,c.m)+"</div>"+
+      "<div style='font-size:11px;color:#9a9a9a;margin-bottom:4px'>"+c.cyc+" cycle"+(c.cyc>1?"s":"")+" ("+c.dur+"h)</div>"+
+      "<div style='font-size:18px;font-weight:800;color:"+(isRec?"#c4b5fd":"#9a9a9a")+"'>"+fmt12(c.h,c.m)+"</div>"+
       (isRec?"<div style='font-size:10px;color:#7c3aed;margin-top:3px'>Recommended</div>":"")+
     "</div>";
   }).join("");
@@ -167,7 +176,7 @@ calcSleep();
 <p>Two modes. Tell it when you want to wake up and it works backwards through whole sleep cycles to suggest bedtimes. Or tell it when you are going to bed and it works forward to suggest wake-up times. The slider for how long it takes you to fall asleep is not decoration: fourteen minutes is the default because lying awake is part of the night, and the cycles only start once you are under.</p>
 <p>Pick a time near the top of the list rather than the bottom. The last option leaves you barely five cycles, and most adults need seven to nine hours rather than the minimum.</p></div>
 
-<div class="dy9-card"><h2>Worked example: a 6:30 am wake-up</h2>
+<div class="dy9-card"><h2>Worked example: a 7:00 am wake-up</h2>
 <p>Wake at 7:00 AM, falling asleep in 14 minutes:</p>
 <table><tr><th>Cycles</th><th>Bedtime</th><th>Time asleep</th></tr>
 <tr><td>6</td><td>9:46 PM</td><td>9 hours</td></tr>
@@ -177,6 +186,38 @@ calcSleep();
 </table>
 <p>The arithmetic is 90 minutes per cycle plus the time to fall asleep: six cycles is 540 minutes, plus 14, which is 554 minutes before 7:00 AM. That lands at 9:46 PM the evening before. Every option on the list is 90 minutes apart for a reason &mdash; waking in the middle of a cycle is what produces the groggy feeling that has a name, sleep inertia.</p></div>
 
+<figure class="viz-fig">
+<svg viewBox="0 0 280 170" role="img" aria-labelledby="sleep-figure-title sleep-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="sleep-figure-title">Six 90-minute cycles plus a 14-minute offset before a 7:00 AM wake-up</title>
+<desc id="sleep-figure-desc">A 9:46 PM bedtime, 14 minutes to fall asleep and six cycles of about 90 minutes reach a 7:00 AM wake-up. Cycle boundaries fall at 10:00 PM, 11:30 PM, 1:00 AM, 2:30 AM, 4:00 AM and 5:30 AM. Cycles vary roughly from 70 to 120 minutes, so these are planning targets rather than exact times.</desc>
+<text x="8" y="18" font-size="16" font-weight="700" fill="#FAFAFA">Wake at 7:00 AM</text>
+<text x="8" y="36" font-size="14" fill="#9a9a9a">90-min cycles + 14 min to sleep</text>
+<text x="8" y="48" font-size="14" fill="#FAFAFA">9:46 PM</text>
+<text x="247" y="48" text-anchor="end" font-size="14" fill="#FAFAFA">7:00 AM</text>
+<rect x="8" y="54" width="6.05" height="20" fill="#444"/>
+<rect x="14.05" y="54" width="38.88" height="20" fill="#FFE500"/>
+<rect x="52.93" y="54" width="38.88" height="20" fill="#FFE500"/>
+<rect x="91.81" y="54" width="38.88" height="20" fill="#FFE500"/>
+<rect x="130.69" y="54" width="38.88" height="20" fill="#FFE500"/>
+<rect x="169.57" y="54" width="38.88" height="20" fill="#FFE500"/>
+<rect x="208.45" y="54" width="38.88" height="20" fill="#FFE500"/>
+<g stroke="#0f0f0f" stroke-width="1.2">
+<line x1="52.93" y1="54" x2="52.93" y2="74"/><line x1="91.81" y1="54" x2="91.81" y2="74"/><line x1="130.69" y1="54" x2="130.69" y2="74"/><line x1="169.57" y1="54" x2="169.57" y2="74"/><line x1="208.45" y1="54" x2="208.45" y2="74"/>
+</g>
+<text x="33.49" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0a">1</text>
+<text x="72.37" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0a">2</text>
+<text x="111.25" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0a">3</text>
+<text x="150.13" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0a">4</text>
+<text x="189.01" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0a">5</text>
+<text x="227.89" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#0a0a0a">6</text>
+<text x="8" y="92" font-size="14" fill="#9a9a9a">14 min to fall asleep</text>
+<text x="247" y="92" text-anchor="end" font-size="14" fill="#9a9a9a">6 &#215; 90 min</text>
+<text x="8" y="116" font-size="14" fill="#9a9a9a">Cycles vary from 70 to 120 min;</text>
+<text x="8" y="132" font-size="14" fill="#9a9a9a">a night is not a fixed rule.</text>
+<text x="8" y="156" font-size="14" fill="#9a9a9a">Waking mid-cycle feels groggy.</text>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">The worked example above: 14 minutes to fall asleep and six 90-minute cycles before a 7:00 AM wake-up means a 9:46 PM bedtime. The numbered blocks are cycles, not hours slept, and cycles vary from about 70 to 120 minutes, so the 9:46 PM time is a target within roughly a quarter of an hour.</figcaption>
+</figure>
 <div class="dy9-card"><h2>What the cycle estimate assumes</h2>
 <p>The 90-minute cycle is an average. Individual cycles run from about 70 to 120 minutes, and they are not all the same shape: the early part of the night is heavy on deep sleep, the later part is heavy on REM. That is why cutting the last hour off a night costs more than cutting the first, and why the cycle model is a useful planning tool rather than a measurement of your brain.</p>
 <p>The bedtime list is a target, not an instruction. If you get into bed at 9:46 and lie there until 10:30, the cycle you were aiming for has already started late. The fall-asleep slider exists precisely because that gap is real for most people.</p>
@@ -204,6 +245,7 @@ calcSleep();
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 26, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: age calculator, calorie, BMI</h2><ul class="dy9-rel"><li><a href="/timezone-converter.html">Time Zone Converter</a></li><li><a href="/age-calculator.html">Age Calculator</a></li><li><a href="/calorie-calculator.html">Calorie Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

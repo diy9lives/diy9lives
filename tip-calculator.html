@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0D6KZ606DX");</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -27,7 +27,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.rs{font-size:13px;color:#666;margin-top:6px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:6px}
 .bkd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bkl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -63,25 +63,30 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Tip Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate tips instantly and split the bill. Perfect for restaurants, delivery, and any service. Free."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Tip Calculator","url":"https://www.diy9lives.com/tip-calculator.html","description":"Calculate tips instantly and split the bill. Perfect for restaurants, delivery, and any service. Free.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Tip Calculator","item":"https://www.diy9lives.com/tip-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
-<style id="dy9-mobile-fix3">@media(max-width:600px){#quickTips{grid-template-columns:repeat(2,1fr)!important}}</style>
+<style id="dy9-mobile-fix3">@media(max-width:600px){#quickTips{grid-template-columns:repeat(2,1fr)!important}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
 <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-<span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
+<span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Tip Calculator</span></nav>
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Tip Calculator</span></nav>
 <div class="hero"><div class="ey">Tip Calculator</div><h1>Split the bill.<br>No arguments.</h1><p class="sub">Enter your bill, pick a tip percentage, and split it however many ways you need.</p></div>
 
 <div class="result-big">
@@ -97,18 +102,18 @@ input:focus,select:focus{border-color:var(--yellow)}
 <div class="card">
 <div class="ct">&#127869; Bill Details</div>
 <div class="field" style="margin-bottom:14px">
-<label>Bill amount ($)</label>
+<label for="bill">Bill amount ($)</label>
 <input type="number" id="bill" value="65.00" step="0.01" oninput="calcTip()"/>
 </div>
 <div class="field" style="margin-bottom:14px">
-<label>Tip percentage: <span class="slv" id="tipPctLabel">18%</span></label>
+<label for="tipSlider">Tip percentage: <span class="slv" id="tipPctLabel">18%</span></label>
 <input type="range" class="slider" id="tipSlider" min="0" max="30" value="18" oninput="document.getElementById('tipPctLabel').textContent=this.value+'%';calcTip()"/>
-<div style="display:flex;justify-content:space-between;font-size:11px;color:#555;margin-top:4px"><span>0%</span><span style="color:#22c55e">15% Good</span><span style="color:#FFE500">18% Great</span><span style="color:#f97316">20%+ Excellent</span><span>30%</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#9a9a9a;margin-top:4px"><span>0%</span><span style="color:#22c55e">15% Good</span><span style="color:#FFE500">18% Great</span><span style="color:#f97316">20%+ Excellent</span><span>30%</span></div>
 </div>
 <div class="field">
-<label>Split between: <span class="slv" id="splitLabel">2</span> people</label>
+<label for="splitSlider">Split between: <span class="slv" id="splitLabel">2</span> people</label>
 <input type="range" class="slider" id="splitSlider" min="1" max="20" value="2" oninput="document.getElementById('splitLabel').textContent=this.value;calcTip()"/>
-<div style="display:flex;justify-content:space-between;font-size:11px;color:#555;margin-top:4px"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#9a9a9a;margin-top:4px"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
 </div>
 </div>
 <div class="card">
@@ -142,9 +147,9 @@ pcts.forEach(function(p){
   var div = document.createElement("div");
   div.style.cssText = "background:#111;border-radius:8px;padding:10px;text-align:center;cursor:pointer;border:1px solid "+(p===pct?"#FFE500":"#222");
   div.innerHTML =
-    "<div style='font-size:12px;color:#666;margin-bottom:3px'>"+p+"%</div>"+
+    "<div style='font-size:12px;color:#9a9a9a;margin-bottom:3px'>"+p+"%</div>"+
     "<div style='font-weight:800;color:#FFE500'>$"+t.toFixed(2)+"</div>"+
-    "<div style='font-size:11px;color:#555'>$"+pp.toFixed(2)+"/person</div>";
+    "<div style='font-size:11px;color:#9a9a9a'>$"+pp.toFixed(2)+"/person</div>";
   div.addEventListener("click", function(){ selectPct(p); });
   container.appendChild(div);
 });
@@ -198,6 +203,7 @@ calcTip();
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/discount-calculator.html">Discount Calculator</a></li><li><a href="/unit-price-comparator.html">Unit Price Comparator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

@@ -17,7 +17,7 @@
 <meta name="description" content="Write personalized cold emails that get replies. Fill in the details, pick a tone, get a ready-to-send email in seconds. Free, no login."/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50}
 .logo{font-size:20px;font-weight:900;color:var(--white);text-decoration:none}.logo span{color:var(--yellow)}
@@ -44,7 +44,7 @@ textarea{resize:vertical}
 .var-btn{padding:5px 12px;border-radius:99px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;transition:all 0.2s}
 .var-btn.on{border-color:var(--yellow);color:var(--yellow);background:#FFE50010}
 .output{background:#111;border:1px solid var(--border);border-radius:10px;padding:18px;min-height:280px;font-size:14px;line-height:1.7;color:#ccc;white-space:pre-wrap;font-family:'Courier New',monospace}
-.output.empty{color:#444;font-style:italic;font-family:system-ui}
+.output.empty{color:#8a8a8a;font-style:italic;font-family:system-ui}
 .actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .btn{padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;border:none;cursor:pointer;font-family:inherit;transition:all 0.2s}
 .btn-y{background:var(--yellow);color:var(--black)}.btn-y:hover{background:#f5dc00}
@@ -59,6 +59,7 @@ textarea{resize:vertical}
 .aff-btn{padding:10px 20px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
 .aff-btn:hover{background:#6d28d9}
 @media(max-width:768px){.builder{grid-template-columns:1fr}.tips{grid-template-columns:1fr}}
+input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}</style>
@@ -74,22 +75,27 @@ textarea{resize:vertical}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Cold Email Writer — DIY9lives"/>
 <meta name="twitter:description" content="Write personalized cold emails that get replies. Fill in the details, pick a tone, get a ready-to-send email in seconds. Free, no login."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Cold Email Writer","url":"https://www.diy9lives.com/cold-email.html","description":"Write personalized cold emails that get replies. Fill in the details, pick a tone, get a ready-to-send email in seconds. Free, no login.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Cold Email Writer","item":"https://www.diy9lives.com/cold-email.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary">
   <a class="logo" href="/">DIY<span>9</span>lives</a>
   <a class="back" href="/">← All tools</a>
 </nav>
+<main id="main">
 <div class="page">
   <div class="hero">
     <div class="eyebrow">&#10003; Cold Email Writer</div>
@@ -99,13 +105,13 @@ textarea{resize:vertical}
   <div class="builder">
     <div class="panel">
       <div class="panel-title">&#9881; Email Details</div>
-      <div class="field"><label>Prospect first name</label><input id="pName" placeholder="Sarah" maxlength="50"/></div>
-      <div class="field"><label>Their role / company (optional)</label><input id="pRole" placeholder="Marketing Manager at Acme"/></div>
-      <div class="field"><label>What you do (be specific)</label><textarea id="whatYouDo" rows="2" placeholder="I help e-commerce brands reduce cart abandonment through email sequences"></textarea></div>
-      <div class="field"><label>Your name</label><input id="myName" placeholder="Jake"/></div>
-      <div class="field"><label>A result or proof point (optional)</label><input id="proof" placeholder="Helped Notion increase activation 34%"/></div>
+      <div class="field"><label for="pName">Prospect first name</label><input id="pName" placeholder="Sarah" maxlength="50"/></div>
+      <div class="field"><label for="pRole">Their role / company (optional)</label><input id="pRole" placeholder="Marketing Manager at Acme"/></div>
+      <div class="field"><label for="whatYouDo">What you do (be specific)</label><textarea id="whatYouDo" rows="2" placeholder="I help e-commerce brands reduce cart abandonment through email sequences"></textarea></div>
+      <div class="field"><label for="myName">Your name</label><input id="myName" placeholder="Jake"/></div>
+      <div class="field"><label for="proof">A result or proof point (optional)</label><input id="proof" placeholder="Helped Notion increase activation 34%"/></div>
       <div class="field">
-        <label>Call to action</label>
+        <label for="cta">Call to action</label>
         <select id="cta">
           <option value="call">Ask for a 15-min call</option>
           <option value="open">Ask if they are open to chat</option>
@@ -128,7 +134,7 @@ textarea{resize:vertical}
     <div class="panel">
       <div class="panel-title">Your Cold Email</div>
       <div class="vars" id="vars" style="display:none"></div>
-      <div class="output empty" id="out">Your email appears here after you click Generate.</div>
+      <div class="output empty" id="out" role="status" aria-live="polite" aria-atomic="true">Your email appears here after you click Generate.</div>
       <div class="actions" id="acts" style="display:none">
         <button class="btn btn-y" onclick="copy()">Copy</button>
         <button class="btn btn-g" onclick="gen()">Regenerate</button>
@@ -140,9 +146,9 @@ textarea{resize:vertical}
     <div class="tip"><div class="tip-icon">&#127919;</div><div class="tip-t">Personalize the opener</div><div class="tip-d">Mention something specific about them. Generic openers get ignored.</div></div>
     <div class="tip"><div class="tip-icon">&#8987;</div><div class="tip-t">Follow up 3 times</div><div class="tip-d">Most replies come on follow-ups 2 or 3. Wait 3-4 days between each.</div></div>
   </div>
-  <div class="aff">
+  <div class="aff"><p class="aff-note" style="flex:1 1 100%;margin:0 0 4px;font-size:12px;color:#c4b5fd;line-height:1.5">Affiliate disclosure: this is an affiliate link. If you buy or sign up through it, DIY9lives may earn a commission at no extra cost to you.</p>
     <div class="aff-t">Need clients fast? <strong>Fiverr</strong> lets you list services and get found by thousands of buyers actively looking to hire freelancers.</div>
-    <a href="https://www.fiverr.com" target="_blank" rel="noopener" class="aff-btn">Explore Fiverr &#8594;</a>
+    <a href="https://www.fiverr.com" target="_blank" rel="noopener sponsored" class="aff-btn">Explore Fiverr &#8594;</a>
   </div>
 </div>
 <script>
@@ -239,6 +245,7 @@ function copy() {
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: proposal, rate calculator, invoice</h2><ul class="dy9-rel"><li><a href="/bio-generator.html">Bio Generator</a></li><li><a href="/proposal.html">Proposal Generator</a></li><li><a href="/headline-analyzer.html">Headline Analyzer</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

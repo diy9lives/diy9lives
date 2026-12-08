@@ -11,7 +11,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:900px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:40px}
@@ -28,7 +28,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px}
 .result-label{font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .result-val{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.result-sub{font-size:13px;color:#666;margin-top:8px}
+.result-sub{font-size:13px;color:#9a9a9a;margin-top:8px}
 .breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bk-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -38,9 +38,10 @@ input:focus,select:focus{border-color:var(--yellow)}
 .tip:last-child{margin:0;padding:0;border:none}
 .tip-icon{font-size:18px;flex-shrink:0}
 .tip strong{color:var(--white)}
-.aff{background:linear-gradient(135deg,#1a0533,#0d1333);border:1px solid #7c3aed44;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
-.aff-t{font-size:13px;color:#c4b5fd}.aff-t strong{color:#fff}
-.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.resource{background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
+.resource-t{font-size:13px;color:#b3b3b3}.resource-t strong{color:#fff}
+.resource-btn{padding:9px 18px;border-radius:8px;background:#1c1c1c;color:#FAFAFA;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:inset 0 0 0 1px #333}
+.resource-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 .slider{width:100%;accent-color:var(--yellow);margin-top:6px}
 .sl-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .range-val{color:var(--yellow);font-weight:700}
@@ -65,22 +66,26 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Compound Interest Calculator — DIY9lives"/>
 <meta name="twitter:description" content="See how your money grows with compound interest over time. Calculate savings, investments, and retirement projections."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Compound Interest Calculator","url":"https://www.diy9lives.com/compound-interest.html","description":"See how your money grows with compound interest over time. Calculate savings, investments, and retirement projections.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Compound Interest Calculator","item":"https://www.diy9lives.com/compound-interest.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero">
 <div class="ey">Compound Interest Calculator</div>
@@ -101,12 +106,12 @@ input:focus,select:focus{border-color:var(--yellow)}
 <div class="card">
   <div class="card-title">&#128200; Investment Details</div>
   <div class="grid2">
-    <div class="field"><label>Initial investment ($)</label><input type="number" id="iPrinIn" value="5000" oninput="calcInt()"/></div>
-    <div class="field"><label>Monthly contribution ($)</label><input type="number" id="iMonthly" value="200" oninput="calcInt()"/></div>
-    <div class="field"><label>Annual interest rate (%)</label><input type="number" id="iRate" value="7" step="0.5" oninput="calcInt()"/></div>
-    <div class="field"><label>Compound frequency</label><select id="iFreq" onchange="calcInt()"><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="2">Semi-annually</option><option value="1">Annually</option><option value="365">Daily</option></select></div>
+    <div class="field"><label for="iPrinIn">Initial investment ($)</label><input type="number" id="iPrinIn" value="5000" oninput="calcInt()"/></div>
+    <div class="field"><label for="iMonthly">Monthly contribution ($)</label><input type="number" id="iMonthly" value="200" oninput="calcInt()"/></div>
+    <div class="field"><label for="iRate">Annual interest rate (%)</label><input type="number" id="iRate" value="7" step="0.5" oninput="calcInt()"/></div>
+    <div class="field"><label for="iFreq">Compound frequency</label><select id="iFreq" onchange="calcInt()"><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="2">Semi-annually</option><option value="1">Annually</option><option value="365">Daily</option></select></div>
   </div>
-  <div class="field"><label>Time period: <span class="range-val" id="iYrLabel">10 years</span></label><input type="range" class="slider" id="iYears" min="1" max="50" value="10" oninput="document.getElementById('iYrLabel').textContent=this.value+' years';calcInt()"/><div class="sl-labels"><span>1 yr</span><span>25 yrs</span><span>50 yrs</span></div></div>
+  <div class="field"><label for="iYears">Time period: <span class="range-val" id="iYrLabel">10 years</span></label><input type="range" class="slider" id="iYears" min="1" max="50" value="10" oninput="document.getElementById('iYrLabel').textContent=this.value+' years';calcInt()"/><div class="sl-labels"><span>1 yr</span><span>25 yrs</span><span>50 yrs</span></div></div>
 </div>
 <div class="card">
   <div class="card-title">&#128197; Year-by-Year Growth</div>
@@ -147,7 +152,7 @@ function calcInt(){
 }
 calcInt();
 </script>
-<div class="aff"><div class="aff-t"><strong>Start investing today?</strong> Fidelity and Vanguard offer zero-fee index funds with no minimum investment.</div><a href="https://www.fidelity.com" target="_blank" rel="noopener" class="aff-btn">Learn more &rarr;</a></div>
+<div class="resource"><div class="resource-t"><strong>Start investing today?</strong> Fidelity and Vanguard offer zero-fee index funds with no minimum investment.</div><a href="https://www.fidelity.com" target="_blank" rel="noopener" class="resource-btn">Learn more &rarr;</a></div>
 </div>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>Seeing contribution versus growth</h2>
 <figure><img src="/img/screens/compound-interest.webp" width="1000" height="303" loading="lazy" decoding="async" alt="$5,000 to start, $200 a month, 7% for 10 years, compounded monthly."><figcaption>$5,000 to start, $200 a month, 7% for 10 years, compounded monthly. Screenshot captured November 9, 2026 from this page.</figcaption></figure>
@@ -184,6 +189,7 @@ calcInt();
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: retirement, savings, loan payoff</h2><ul class="dy9-rel"><li><a href="/retirement-calculator.html">Retirement Calculator</a></li><li><a href="/net-worth-calculator.html">Net Worth Calculator</a></li><li><a href="/loan-calculator.html">Loan Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

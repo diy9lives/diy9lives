@@ -9,7 +9,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0D6KZ606DX");</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -26,7 +26,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:40px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:1.1}
-.rs{font-size:13px;color:#666;margin-top:8px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:8px}
 .bkd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .bk{background:#111;border-radius:10px;padding:14px;text-align:center}
 .bkl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
@@ -54,24 +54,29 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Rent vs. Buy Calculator — DIY9lives"/>
 <meta name="twitter:description" content="See whether renting or buying wins financially over time, based on your real numbers: price, rent, rates, and how long you&#x27;ll stay."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Rent vs. Buy Calculator","url":"https://www.diy9lives.com/rent-vs-buy-calculator.html","description":"See whether renting or buying wins financially over time, based on your real numbers: price, rent, rates, and how long you'll stay.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Rent vs. Buy Calculator","item":"https://www.diy9lives.com/rent-vs-buy-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px;transition:color 0.2s" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Rent vs. Buy Calculator</span></nav>
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Rent vs. Buy Calculator</span></nav>
 <div class="hero"><div class="ey">Rent vs. Buy Calculator</div><h1>Should you rent<br>or buy?</h1><p class="sub">Compares the true net cost of both paths over time, including opportunity cost of your down payment.</p></div>
 
 <div class="result-big">
@@ -87,26 +92,26 @@ input:focus,select:focus{border-color:var(--yellow)}
 <div class="card">
   <div class="ct">&#127968; Buying</div>
   <div class="grid2" style="margin-bottom:14px">
-    <div><label>Home Price</label><input type="number" id="price" value="400000" oninput="calc()"/></div>
-    <div><label>Down Payment %</label><input type="number" id="downPct" value="20" oninput="calc()"/></div>
-    <div><label>Mortgage Rate %</label><input type="number" id="rate" step="0.1" value="6.5" oninput="calc()"/></div>
-    <div><label>Loan Term (years)</label><input type="number" id="term" value="30" oninput="calc()"/></div>
-    <div><label>Property Tax % / yr</label><input type="number" id="taxRate" step="0.1" value="1.1" oninput="calc()"/></div>
-    <div><label>Maintenance % / yr</label><input type="number" id="maintRate" step="0.1" value="1.0" oninput="calc()"/></div>
-    <div><label>Home Insurance / yr</label><input type="number" id="insurance" value="1600" oninput="calc()"/></div>
-    <div><label>Home Appreciation % / yr</label><input type="number" id="appreciation" step="0.1" value="3.5" oninput="calc()"/></div>
+    <div><label for="price">Home Price</label><input type="number" id="price" value="400000" oninput="calc()"/></div>
+    <div><label for="downPct">Down Payment %</label><input type="number" id="downPct" value="20" oninput="calc()"/></div>
+    <div><label for="rate">Mortgage Rate %</label><input type="number" id="rate" step="0.1" value="6.5" oninput="calc()"/></div>
+    <div><label for="term">Loan Term (years)</label><input type="number" id="term" value="30" oninput="calc()"/></div>
+    <div><label for="taxRate">Property Tax % / yr</label><input type="number" id="taxRate" step="0.1" value="1.1" oninput="calc()"/></div>
+    <div><label for="maintRate">Maintenance % / yr</label><input type="number" id="maintRate" step="0.1" value="1.0" oninput="calc()"/></div>
+    <div><label for="insurance">Home Insurance / yr</label><input type="number" id="insurance" value="1600" oninput="calc()"/></div>
+    <div><label for="appreciation">Home Appreciation % / yr</label><input type="number" id="appreciation" step="0.1" value="3.5" oninput="calc()"/></div>
   </div>
 </div>
 
 <div class="card">
   <div class="ct">&#128188; Renting</div>
   <div class="grid2" style="margin-bottom:14px">
-    <div><label>Monthly Rent</label><input type="number" id="rent" value="2200" oninput="calc()"/></div>
-    <div><label>Rent Increase % / yr</label><input type="number" id="rentIncrease" step="0.1" value="3" oninput="calc()"/></div>
+    <div><label for="rent">Monthly Rent</label><input type="number" id="rent" value="2200" oninput="calc()"/></div>
+    <div><label for="rentIncrease">Rent Increase % / yr</label><input type="number" id="rentIncrease" step="0.1" value="3" oninput="calc()"/></div>
   </div>
   <div class="grid2">
-    <div><label>Years You'll Stay</label><input type="number" id="years" value="7" oninput="calc()"/></div>
-    <div><label>Investment Return % / yr</label><input type="number" id="invReturn" step="0.1" value="7" oninput="calc()"/></div>
+    <div><label for="years">Years You'll Stay</label><input type="number" id="years" value="7" oninput="calc()"/></div>
+    <div><label for="invReturn">Investment Return % / yr</label><input type="number" id="invReturn" step="0.1" value="7" oninput="calc()"/></div>
   </div>
 </div>
 
@@ -115,6 +120,7 @@ input:focus,select:focus{border-color:var(--yellow)}
   <div class="tip"><span class="ti">&#128176;</span><div><strong>Cost to buy</strong> = everything you pay (down payment, mortgage payments, property tax, insurance, maintenance, about 3% closing costs, and about 6% selling costs) minus the equity you own when you sell, which is the home&#39;s future value minus your remaining loan balance.</div></div>
   <div class="tip"><span class="ti">&#128200;</span><div><strong>Cost to rent</strong> assumes your down payment is invested instead, growing at your chosen return rate &mdash; this "opportunity cost" is the key thing simple calculators miss.</div></div>
   <div class="tip"><span class="ti">&#9203;</span><div><strong>Time horizon matters most.</strong> Buying usually wins the longer you stay, since closing costs and early mortgage interest get amortized over more years.</div></div>
+  <div class="tip"><span class="ti">&#128208;</span><div><strong>A part-year is charged as part of a year.</strong> At 7.5 years, the last half year carries half of that year&#39;s rent, property tax, maintenance and insurance, and the mortgage is counted to the half month. Closing and selling costs happen once, so they are never prorated.</div></div>
 </div>
 
 <script>
@@ -142,23 +148,42 @@ function calc(){
   var mPayment = mRate===0 ? loanAmt/n : loanAmt*(mRate*Math.pow(1+mRate,n))/(Math.pow(1+mRate,n)-1);
 
   var monthsHeld=Math.min(years*12,n);
+  var fullMonths=Math.floor(monthsHeld);
+  var partMonth=monthsHeld-fullMonths;
+  if(partMonth>1-1e-9){ fullMonths+=1; partMonth=0; }
   var balance=loanAmt;
   var totalInterest=0;
   var totalPrincipalPaid=0;
-  for(var m=0;m<monthsHeld;m++){
+  for(var m=0;m<fullMonths;m++){
     var interestPortion=balance*mRate;
     var principalPortion=mPayment-interestPortion;
     balance-=principalPortion;
     totalInterest+=interestPortion;
     totalPrincipalPaid+=principalPortion;
   }
+  if(partMonth>0){
+    var partInterest=balance*mRate*partMonth;
+    var partPrincipal=mPayment*partMonth-partInterest;
+    balance-=partPrincipal;
+    totalInterest+=partInterest;
+    totalPrincipalPaid+=partPrincipal;
+  }
   var totalMortgagePaid=mPayment*monthsHeld;
+  var fullYears=Math.floor(years);
+  var partYear=years-fullYears;
+  if(partYear>1-1e-9){ fullYears+=1; partYear=0; }
   var totalTax=0, totalMaint=0, totalIns=0;
-  for(var y=0;y<years;y++){
+  for(var y=0;y<fullYears;y++){
     var homeValYear=price*Math.pow(1+appreciation/100,y);
     totalTax+=homeValYear*taxRate/100;
     totalMaint+=homeValYear*maintRate/100;
     totalIns+=insurance*Math.pow(1.02,y);
+  }
+  if(partYear>0){
+    var homeValPart=price*Math.pow(1+appreciation/100,fullYears);
+    totalTax+=homeValPart*taxRate/100*partYear;
+    totalMaint+=homeValPart*maintRate/100*partYear;
+    totalIns+=insurance*Math.pow(1.02,fullYears)*partYear;
   }
   var futureHomeValue=price*Math.pow(1+appreciation/100,years);
   var equity=futureHomeValue-balance;
@@ -167,8 +192,11 @@ function calc(){
   var netCostBuy = down+totalMortgagePaid+totalTax+totalMaint+totalIns+closingCostsBuy+sellingCostsBuy - equity;
 
   var totalRentPaid=0;
-  for(var ry=0;ry<years;ry++){
+  for(var ry=0;ry<fullYears;ry++){
     totalRentPaid+=rent*12*Math.pow(1+rentIncrease/100,ry);
+  }
+  if(partYear>0){
+    totalRentPaid+=rent*12*Math.pow(1+rentIncrease/100,fullYears)*partYear;
   }
   var investedDown=down*Math.pow(1+invReturn/100,years);
   var investmentGain=investedDown-down;
@@ -238,6 +266,7 @@ calc();
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/household-money.html">Household money</a></li><li><a href="/home-affordability-calculator.html">Home Affordability Calculator</a></li><li><a href="/mortgage-calculator.html">Mortgage Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/rent-vs-buy-break-even-year.html">The break-even year</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

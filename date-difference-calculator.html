@@ -11,7 +11,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -22,12 +22,17 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 .ct{font-size:14px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.group{border:0;padding:0;margin:0;min-width:0;min-inline-size:0}
+.group > legend{padding:0}
 .gap{margin-bottom:14px}
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
 input,select,textarea{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
 input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 .check{display:flex;align-items:center;gap:10px;margin-top:14px}
 .check input{width:18px;height:18px;accent-color:#FFE500;display:inline-block;padding:0}
+#inclEnd:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 .check label{margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:#ccc;font-weight:600}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
 .tabbtn{flex:1;background:#111;border:1px solid var(--border);color:#888;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
@@ -35,7 +40,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:46px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:1.1}
-.rs{font-size:13px;color:#777;margin-top:8px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:8px}
 .bkd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .bkd.c3{grid-template-columns:repeat(3,1fr)}
 .bkd.c4{grid-template-columns:repeat(4,1fr)}
@@ -76,39 +81,45 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Date Calculator — Days Between Dates &amp; Business Days | DIY9lives"/>
 <meta name="twitter:description" content="Count the days, weeks, months, and business days between two dates, or add and subtract time from any date. Free, no login."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Date Calculator","url":"https://www.diy9lives.com/date-difference-calculator.html","description":"Count the days, weeks, months, and business days between two dates, or add and subtract time from any date. Free, no login.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Date Calculator","item":"https://www.diy9lives.com/date-difference-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/date-difference-calculator.html","mainEntity":[{"@type":"Question","name":"Why does the month total disagree with my bank statement?","acceptedAnswer":{"@type":"Answer","text":"Banks count value dates, not calendar dates, and some count the day a payment posts rather than the day it was made. A day or two of drift is normal."}},{"@type":"Question","name":"Does it handle leap years?","acceptedAnswer":{"@type":"Answer","text":"Yes. The count is done on real calendar dates, so 29 February exists when it exists. 2026 is not a leap year; 2028 is."}},{"@type":"Question","name":"Are holidays included in business days?","acceptedAnswer":{"@type":"Answer","text":"No. Only Saturday and Sunday are excluded. Subtract the holidays you actually observe yourself if the number matters."}},{"@type":"Question","name":"Can I count backwards from a deadline?","acceptedAnswer":{"@type":"Answer","text":"Yes, use the add-or-subtract mode with the deadline as the starting date and a negative amount. It returns the day you would have had to begin."}},{"@type":"Question","name":"Why is 30 days not one month?","acceptedAnswer":{"@type":"Answer","text":"Because months are 28 to 31 days long. \"One month\" means the same day number in the next month, which is why a 30-day term and a one-month term give different dates in February."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 
 <div class="hero"><div class="ey">Date Calculator</div><h1>Days between dates,<br>or add and subtract</h1><p class="sub">Count days, weeks, months, and business days between two dates, or find the date that's a set time away.</p></div>
 
 <div class="card">
-  <div class="ct">&#128197; Time between two dates</div>
+  <fieldset class="group">
+  <legend class="ct">&#128197; Time between two dates</legend>
   <div class="grid2">
-    <div><label>Start date</label><input type="date" id="start" oninput="calcDiff()"/></div>
-    <div><label>End date</label><input type="date" id="end" oninput="calcDiff()"/></div>
+    <div><label for="start">Start date</label><input type="date" id="start" oninput="calcDiff()"/></div>
+    <div><label for="end">End date</label><input type="date" id="end" oninput="calcDiff()"/></div>
   </div>
   <div class="check">
     <input type="checkbox" id="inclEnd" onchange="calcDiff()"/>
     <label for="inclEnd">Count the end date too (inclusive)</label>
   </div>
+  </fieldset>
 </div>
 
-<div class="result-big">
+<div class="result-big" role="status" aria-live="polite" aria-atomic="true">
   <div class="rl">Total days</div>
   <div class="rv" id="daysVal">--</div>
   <div class="rs" id="ymdVal">--</div>
@@ -120,17 +131,19 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 </div>
 
 <div class="card">
-  <div class="ct">&#10133; Add or subtract time from a date</div>
+  <fieldset class="group">
+  <legend class="ct">&#10133; Add or subtract time from a date</legend>
   <div class="grid3">
-    <div><label>Starting date</label><input type="date" id="addStart" oninput="calcAdd()"/></div>
-    <div><label>Amount</label><input type="number" id="addNum" value="90" oninput="calcAdd()"/></div>
-    <div><label>Unit</label><select id="addUnit" onchange="calcAdd()">
+    <div><label for="addStart">Starting date</label><input type="date" id="addStart" oninput="calcAdd()"/></div>
+    <div><label for="addNum">Amount</label><input type="number" id="addNum" value="90" oninput="calcAdd()"/></div>
+    <div><label for="addUnit">Unit</label><select id="addUnit" onchange="calcAdd()">
       <option value="days">Days</option>
       <option value="weeks">Weeks</option>
       <option value="months">Months</option>
       <option value="years">Years</option>
     </select></div>
   </div>
+  </fieldset>
   <div class="tabs" style="margin-top:14px;margin-bottom:0">
     <button class="tabbtn active" id="tab-plus" onclick="setDir(1)">Add</button>
     <button class="tabbtn" id="tab-minus" onclick="setDir(-1)">Subtract</button>
@@ -160,6 +173,50 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <tr><td>Breakdown</td><td>2 months, 17 days</td></tr></table>
 <p>Then the second mode: 90 days after 15 January 2026 is 15 April 2026. That is the shape of a typical notice period or a return window, and it is the kind of date that is easy to get wrong by hand because February is short and because adding "three months" is not the same as adding 90 days &mdash; three months from 15 January also lands on 15 April, but three months from 31 January lands on 30 April, since there is no 31st.</p></div>
 
+<div class="dy9-card"><h2>Elapsed days and inclusive days</h2>
+<figure class="viz-fig">
+<svg viewBox="0 0 280 200" role="img" aria-labelledby="dd-figure-title dd-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="dd-figure-title">76 elapsed days and 77 inclusive days between 15 January and 1 April 2026</title>
+<desc id="dd-figure-desc">Two timelines to the same calendar scale. The upper line runs from 15 January 2026 to 1 April 2026 and is labelled 76 elapsed days, the space between the dates. The lower bracket includes both end dates and is labelled 77 inclusive days. Month ticks mark February, March and April 2026.</desc>
+<text x="56" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#FAFAFA">15 Jan 2026</text>
+<text x="208" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#FAFAFA">1 Apr 2026</text>
+<g stroke="#2a2a2a" stroke-width="1" stroke-dasharray="3 3">
+<line x1="90" y1="28" x2="90" y2="168"/>
+<line x1="146" y1="28" x2="146" y2="168"/>
+<line x1="208" y1="28" x2="208" y2="168"/>
+</g>
+<text x="132" y="52" text-anchor="middle" font-size="14" font-weight="700" fill="#FAFAFA">76 elapsed days</text>
+<line x1="56" y1="64" x2="208" y2="64" stroke="#FAFAFA" stroke-width="2"/>
+<line x1="56" y1="56" x2="56" y2="72" stroke="#FAFAFA" stroke-width="2"/>
+<line x1="208" y1="56" x2="208" y2="72" stroke="#FAFAFA" stroke-width="2"/>
+<text x="132" y="106" text-anchor="middle" font-size="14" font-weight="700" fill="#FFE500">77 inclusive days</text>
+<rect x="50" y="113" width="164" height="14" rx="7" fill="none" stroke="#FFE500" stroke-width="2"/>
+<rect x="52" y="110" width="4" height="20" fill="#FFE500"/>
+<rect x="208" y="110" width="4" height="20" fill="#FFE500"/>
+<text x="8" y="148" font-size="14" fill="#9a9a9a">The end date counts one more time.</text>
+<line x1="28" y1="170" x2="268" y2="170" stroke="#3a3a3a" stroke-width="1"/>
+<g stroke="#3a3a3a" stroke-width="1">
+<line x1="28" y1="166" x2="28" y2="174"/>
+<line x1="90" y1="166" x2="90" y2="174"/>
+<line x1="146" y1="166" x2="146" y2="174"/>
+<line x1="208" y1="166" x2="208" y2="174"/>
+<line x1="268" y1="166" x2="268" y2="174"/>
+</g>
+<text x="59" y="186" text-anchor="middle" font-size="14" fill="#9a9a9a">Jan</text>
+<text x="118" y="186" text-anchor="middle" font-size="14" fill="#9a9a9a">Feb</text>
+<text x="177" y="186" text-anchor="middle" font-size="14" fill="#9a9a9a">Mar</text>
+<text x="238" y="186" text-anchor="middle" font-size="14" fill="#9a9a9a">Apr</text>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">The worked example above: 76 days from 15 January to 1 April 2026, or 77 when both dates count.</figcaption>
+</figure>
+<h3>Four common spans, counted both ways</h3>
+<table><tr><th>Use</th><th>Dates</th><th>Elapsed</th><th>Inclusive</th></tr>
+<tr><td>Hotel stay</td><td>3&ndash;6 June 2026</td><td>3 nights</td><td>4 dates</td></tr>
+<tr><td>Return window</td><td>Bought 15 January 2026, 30 days</td><td>30 days</td><td>31 days; last day 14 February</td></tr>
+<tr><td>Notice period</td><td>15 January to 15 April 2026</td><td>90 days</td><td>91 days</td></tr>
+<tr><td>Business-day deadline</td><td>1&ndash;15 April 2026</td><td>10 weekdays, 4 weekend days</td><td>11 weekdays, 4 weekend days</td></tr></table>
+<p>Weekdays are Monday to Friday only, and no public holiday is excluded. The hotel row is the reason the inclusive checkbox exists: three nights, but four dates printed on the calendar.</p>
+</div>
 <div class="dy9-card"><h2>What the breakdown includes</h2>
 <p><strong>Total days</strong> is calendar days, counted from midnight to midnight, so it ignores the time of day entirely. If something happened at 4pm on the start date and 9am on the end date, the tool still says the full number of days. That is usually what people want for deadlines and almost never what they want for shift work.</p>
 <p><strong>Business days</strong> excludes Saturdays and Sundays and nothing else. It does not know about federal holidays, state holidays, or your company's floating days, so treat it as a weekday count rather than a working-day count. A project that crosses Thanksgiving will finish later than 54 weekdays suggests.</p>
@@ -176,7 +233,7 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <p>Adding days avoids the question entirely: 90 days after 15 January 2026 is 15 April 2026, whatever the month lengths did in between. Use days for contractual windows and months for calendar appointments, and write which one you mean into the contract.</p>
 
 <div class="dy9-card"><h2>Common mistakes</h2>
-<ul><li>Ticking <b>inclusive</b> for a hotel stay or a rental. You sleep three nights between the 3rd and the 6th, even though five dates appear on the calendar.</li><li>Treating business days as working days. Weekends are excluded; federal and company holidays are not.</li><li>Assuming three months is 90 days. It is 90 days in some stretches and 92 in others, and a month added to 31 January lands in February.</li><li>Using total days for anything measured in hours. The count runs midnight to midnight and ignores the time of day.</li></ul></div>
+<ul><li>Ticking <b>inclusive</b> for a hotel stay or a rental. You sleep three nights between the 3rd and the 6th, even though four dates appear on the calendar.</li><li>Treating business days as working days. Weekends are excluded; federal and company holidays are not.</li><li>Assuming three months is 90 days. It is 90 days in some stretches and 92 in others, and a month added to 31 January lands in February.</li><li>Using total days for anything measured in hours. The count runs midnight to midnight and ignores the time of day.</li></ul></div>
 
 <div class="dy9-card"><h2>Date math questions</h2>
 <h3>Why does the month total disagree with my bank statement?</h3><p>Banks count value dates, not calendar dates, and some count the day a payment posts rather than the day it was made. A day or two of drift is normal.</p>
@@ -188,7 +245,8 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 26, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: age, timezone, workdays</h2><ul class="dy9-rel"><li><a href="/age-calculator.html">Age Calculator</a></li><li><a href="/timezone-converter.html">Time Zone Converter</a></li><li><a href="/sleep-calculator.html">Sleep Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 var dir=1;
 function pad(n){ return (n<10?'0':'')+n; }

@@ -12,7 +12,7 @@
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#666;--border:#222}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#9a9a9a;--border:#222}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -30,6 +30,8 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 .prose table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}
 .prose th,.prose td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}
 .prose th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 </style>
 
 <link rel="canonical" href="https://www.diy9lives.com/guides/solar-payback.html"/>
@@ -39,21 +41,29 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <meta property="og:description" content="How the solar calculator turns an electric bill into a system size and a payback, and why the incentive box now starts at zero."/>
 <meta property="og:url" content="https://www.diy9lives.com/guides/solar-payback.html"/>
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Solar payback after the federal credit &mdash; DIY9lives"/>
 <meta name="twitter:description" content="How the solar calculator turns an electric bill into a system size and a payback, and why the incentive box now starts at zero."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Solar payback after the federal credit", "url": "https://www.diy9lives.com/guides/solar-payback.html", "mainEntityOfPage": "https://www.diy9lives.com/guides/solar-payback.html", "author": {"@type": "Person", "name": "David Liu", "jobTitle": "Founder, DIY9lives", "url": "https://www.diy9lives.com/about.html"}, "publisher": {"@type": "Organization", "name": "DIY9lives", "url": "https://www.diy9lives.com/"}, "dateModified": "2026-11-02"}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero"><div class="ey">Guide</div><h1>Solar payback after<br>the federal credit</h1><p class="sub">A bill and a sun-hour guess are a sketch. A roof needs a better model before you sign.</p></div>
 <div class="card prose">
@@ -70,16 +80,58 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <p>Year-one savings equal the current bill. That is only true if the array covers your use, the roof is not shaded at 3 p.m., and you do not buy an electric car or a heat pump next summer. The sun-hour menu is three broad bands, not your roof’s azimuth. Production then grows with whatever utility-rate increase you type. A high increase makes any solar deal look brilliant. Use a number you would defend, or run it at 0% and again at 3% and see whether the decision survives.</p>
 <p>For a roof, use <a href="https://pvwatts.nlr.gov/pvwatts.php" target="_blank" rel="noopener">PVWatts</a>, the national-lab calculator. It takes a location, tilt, and direction and estimates kilowatt-hours. The catalog entry at <a href="https://data.openei.org/submissions/400" target="_blank" rel="noopener">OpenEI</a> describes what that model is. If PVWatts says the roof will make 8,000 kWh and your bill is 13,500 kWh, this page’s “the whole bill” assumption is wrong and the payback is longer. Electricity prices, if you cannot find the cents on your bill, are published by the <a href="https://www.eia.gov/electricity/sales_revenue_price/" target="_blank" rel="noopener">Energy Information Administration</a>.</p>
 
+<h2>Savings against the two cost lines</h2>
+<figure class="viz-fig">
+<svg viewBox="0 0 280 240" role="img" aria-labelledby="solar-figure-title solar-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="solar-figure-title">Illustrative cumulative savings against a full-price and a 30%-credit solar system</title>
+<desc id="solar-figure-desc">Cumulative savings of $2,160 a year drawn against a $29,200 system cost, a payback of about 13.5 years, and against a $20,440 net cost after a 30% credit, a payback of about 9.5 years. The chart holds the electric bill and the utility rate flat and leaves out panel degradation, maintenance and financing.</desc>
+<g stroke="#242424" stroke-width="1">
+<line x1="36" y1="151.1" x2="272" y2="151.1"/><line x1="36" y1="102.2" x2="272" y2="102.2"/><line x1="36" y1="53.3" x2="272" y2="53.3"/>
+<line x1="114.7" y1="24" x2="114.7" y2="200"/><line x1="193.3" y1="24" x2="193.3" y2="200"/>
+</g>
+<line x1="36" y1="200" x2="272" y2="200" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="36" y1="24" x2="36" y2="200" stroke="#3a3a3a" stroke-width="1"/>
+<line x1="36" y1="57.2" x2="272" y2="57.2" stroke="#FAFAFA" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="36" y1="100" x2="272" y2="100" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="36" y1="200" x2="272" y2="41.6" stroke="#FFE500" stroke-width="2.4"/>
+<circle cx="248.7" cy="57.2" r="4.2" fill="#0f0f0f" stroke="#FAFAFA" stroke-width="1.6"/>
+<circle cx="184.9" cy="100" r="4.2" fill="#0f0f0f" stroke="#FAFAFA" stroke-width="1.6"/>
+<text x="272" y="232" text-anchor="end" font-size="14" fill="#9a9a9a">years</text>
+<text x="36" y="214" text-anchor="middle" font-size="14" fill="#9a9a9a">0</text>
+<text x="114.7" y="214" text-anchor="middle" font-size="14" fill="#9a9a9a">5</text>
+<text x="193.3" y="214" text-anchor="middle" font-size="14" fill="#9a9a9a">10</text>
+<text x="262" y="214" text-anchor="middle" font-size="14" fill="#9a9a9a">15</text>
+<text x="34" y="203" text-anchor="end" font-size="14" fill="#9a9a9a">$0</text>
+<text x="34" y="154" text-anchor="end" font-size="14" fill="#9a9a9a">$10k</text>
+<text x="34" y="105" text-anchor="end" font-size="14" fill="#9a9a9a">$20k</text>
+<text x="34" y="56" text-anchor="end" font-size="14" fill="#9a9a9a">$30k</text>
+<text x="36" y="20" font-size="14" font-weight="700" fill="#FFE500">savings $2,160 a year</text>
+<text x="40" y="78" font-size="14" fill="#FAFAFA">cost $29,200</text>
+<text x="40" y="122" font-size="14" fill="#9fc5ff">cost $20,440</text>
+<text x="240" y="42" text-anchor="end" font-size="14" font-weight="700" fill="#FAFAFA">13.5 years</text>
+<text x="178" y="88" text-anchor="end" font-size="14" font-weight="700" fill="#FAFAFA">9.5 years</text>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">Illustrative: $2,160 a year of savings against $29,200, and against $20,440 after a 30% credit. The chart holds the bill and the utility rate flat and leaves out degradation, maintenance and financing, so it is not a savings forecast.</figcaption>
+</figure>
+<h3>Payback at different credits, bill held flat</h3>
+<table><tr><th>Credit applied</th><th>Net system cost</th><th>Payback at $2,160 a year</th></tr>
+<tr><td>0%</td><td>$29,200</td><td>about 13.5 years</td></tr>
+<tr><td>10%</td><td>$26,280</td><td>about 12.2 years</td></tr>
+<tr><td>20%</td><td>$23,360</td><td>about 10.8 years</td></tr>
+<tr><td>30%</td><td>$20,440</td><td>about 9.5 years</td></tr></table>
+<p>These rows are arithmetic on the guide's own $29,200 and $2,160, not a quote: net cost is $29,200 less the credit, and payback is net cost divided by $2,160, with the bill at $180 a month and the rate at $0.16 per kilowatt-hour. A rate increase shortens payback and a rate cut lengthens it; the table holds both flat rather than guessing. The 30% column is the guide's hypothetical, not a credit you can claim for a system installed now: the IRS link above says which systems still qualify, and a state or utility rebate is a different figure you would type.</p>
+
 <h2>A decision, not a slogan</h2>
-<p>Thirteen years is a long time to be right about a roof, an inverter, and a rate. Nine years is still a long time. Neither number includes a new roof you should have replaced first, a service-panel upgrade, or the loan interest if you finance the system. Get two written production estimates and compare them with PVWatts before you compare them with this sketch. If you are also replacing the air conditioner or adding a car charger, size those loads first. The <a href="/btu-calculator.html">BTU calculator</a> and the <a href="/ev-vs-gas-cost-calculator.html">EV fuel page</a> are the neighboring guesses, not a substitute for the installer.</p>
+<p>Thirteen years is a long time to be right about a roof, an inverter, and a rate. Nine years is still a long time. Neither number includes a new roof you should have replaced first, a service-panel upgrade, or the loan interest if you finance the system. Get two written production estimates and compare them with PVWatts before you compare them with this sketch. If you are also replacing the air conditioner or adding a car charger, size those loads first. The <a href="/btu-calculator.html">BTU calculator</a> and the <a href="/ev-vs-gas-cost-calculator.html">EV fuel page</a> are the neighboring guesses, not a substitute for the installer. Re-run the <a href="/solar-savings-calculator.html">Solar Savings Calculator</a> with your own bill and your own incentive before you treat either line above as yours.</p>
 
 <h2>Go deeper</h2>
 <p>The in-depth guides that take one of these sections further:</p>
-<ul><li><a href="/guides/four-percent-withdrawal-rate.html">What a 4% withdrawal rate actually assumes</a></li></ul>
+<ul><li><a href="/guides/which-home-upgrades-pay-back.html">Which home upgrades actually pay back</a></li></ul>
 
 <p style="font-size:12px;color:#888;margin-top:18px;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Estimates only. Not tax, legal, financial, or professional advice. See the <a href="/terms.html">terms</a>.</p>
 </div>
 </div>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

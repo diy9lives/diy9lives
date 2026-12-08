@@ -5,13 +5,13 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>1099 Tax Estimator — Self-Employment Tax and Set-Aside</title>
-<meta name="description" content="Estimate self-employment tax and federal income tax on your 1099 or freelance income using 2026 brackets, and see what to set aside each quarter. Free, no login."/>
+<meta name="description" content="Estimate self-employment tax and federal income tax on your 1099 or freelance income using 2026 brackets, and see what to set aside each quarter."/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D6KZ606DX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-0D6KZ606DX");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -26,6 +26,8 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
 input,select,textarea{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
 input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 .check{display:flex;align-items:center;gap:10px;margin-top:14px}
 .check input{width:18px;height:18px;accent-color:#FFE500;display:inline-block;padding:0}
 .check label{margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:#ccc;font-weight:600}
@@ -35,7 +37,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:46px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:1.1}
-.rs{font-size:13px;color:#777;margin-top:8px}
+.rs{font-size:13px;color:#9a9a9a;margin-top:8px}
 .bkd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .bkd.c3{grid-template-columns:repeat(3,1fr)}
 .bkd.c4{grid-template-columns:repeat(4,1fr)}
@@ -76,22 +78,27 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Freelance &amp; 1099 Tax Estimator (2026) — Self-Employment Tax | DIY9lives"/>
 <meta name="twitter:description" content="Estimate self-employment tax and federal income tax on your 1099 or freelance income using 2026 brackets, and see what to set aside each quarter. Free, no login."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Freelance & 1099 Tax Estimator (2026)","url":"https://www.diy9lives.com/freelance-tax-estimator.html","description":"Estimate self-employment tax and federal income tax on your 1099 or freelance income using 2026 brackets, and see what to set aside each quarter. Free, no login.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Freelance & 1099 Tax Estimator (2026)","item":"https://www.diy9lives.com/freelance-tax-estimator.html"}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-12-07","name":"Freelance & 1099 Tax Estimator (2026)","url":"https://www.diy9lives.com/freelance-tax-estimator.html","description":"Estimate self-employment tax and federal income tax on your 1099 or freelance income using 2026 brackets, and see what to set aside each quarter. Free, no login.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Freelance & 1099 Tax Estimator (2026)","item":"https://www.diy9lives.com/freelance-tax-estimator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 
 <div class="hero"><div class="ey">Freelance &amp; 1099 Tax Estimator &middot; Tax Year 2026</div><h1>What should you<br>set aside for taxes?</h1><p class="sub">Estimate self-employment tax plus the federal income tax your freelance income adds, and what that means per quarter.</p></div>
@@ -111,19 +118,21 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <div class="card">
   <div class="ct">&#128188; Your numbers</div>
   <div class="grid2 gap">
-    <div><label>Freelance / 1099 income (year)</label><input type="number" id="income" value="80000" oninput="calc()"/></div>
-    <div><label>Business expenses (deductible)</label><input type="number" id="expenses" value="8000" oninput="calc()"/></div>
-    <div><label>Filing status</label><select id="filing" onchange="calc()">
+    <div><label for="income">Freelance / 1099 income (year)</label><input type="number" id="income" value="80000" oninput="calc()"/></div>
+    <div><label for="expenses">Business expenses (deductible)</label><input type="number" id="expenses" value="8000" oninput="calc()"/></div>
+    <div><label for="filing">Filing status</label><select id="filing" onchange="calc()">
       <option value="single" selected>Single</option>
       <option value="mfj">Married filing jointly</option>
       <option value="hoh">Head of household</option>
     </select></div>
-    <div><label>Other income (W-2 wages, spouse's income)</label><input type="number" id="otherIncome" value="0" oninput="calc()"/></div>
+    <div><label for="otherIncome">Your W-2 wages (if any)</label><input type="number" id="otherIncome" value="0" oninput="calc()"/></div>
+    <div><label for="spouseIncome">Spouse's W-2 wages (MFJ only)</label><input type="number" id="spouseIncome" value="0" oninput="calc()"/></div>
   </div>
   <div class="check">
     <input type="checkbox" id="qbi" checked onchange="calc()"/>
     <label for="qbi">Include the 20% qualified business income (QBI) deduction</label>
   </div>
+  <p style="font-size:12px;color:#9a9a9a;line-height:1.6;margin:8px 0 0">Only your own W-2 wages reduce your remaining Social Security room. A spouse's wages affect the joint income tax bracket and the Additional Medicare Tax threshold, not your Social Security room.</p>
 </div>
 
 <div class="card">
@@ -141,24 +150,66 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 </div>
 <section class="dy9-info">
 <div class="dy9-card"><h2>Profit first, then the tax</h2>
-<p>Enter your 1099 income for the year, your deductible business expenses, your filing status, and any other income such as a spouse's wages or a W-2 job. The page estimates self-employment tax, adds the federal income tax your freelance profit attracts, and divides the total into a quarterly amount.</p>
+<p>Enter your 1099 income, deductible business expenses, filing status, your own W-2 wages, and, if you are married filing jointly, your spouse's W-2 wages separately. The page estimates self-employment tax, adds the federal income tax your freelance profit attracts, and divides the total into a quarterly amount.</p>
 <p>Enter expenses you can document. The deduction for a home office, mileage, software and supplies is real, and every dollar of expense reduces both the income tax and the self-employment tax base.</p></div>
 
-<div class="dy9-card"><h2>Worked example: $82,000 of freelance profit</h2>
-<p>$80,000 of freelance income, $8,000 of expenses, single, no other income:</p>
+<div class="dy9-card"><h2>Worked example: $72,000 of net freelance profit</h2>
+<p>$80,000 of freelance income, $8,000 of expenses, single, no other income, and the QBI deduction left off:</p>
 <table><tr><th>Line</th><th>Amount</th></tr>
 <tr><td>Net profit</td><td>$72,000</td></tr>
 <tr><td>Self-employment tax base (92.35%)</td><td>$66,492</td></tr>
 <tr><td>Social Security portion (12.4%)</td><td>$8,245</td></tr>
 <tr><td>Medicare portion (2.9%)</td><td>$1,928</td></tr>
 <tr><td>Total self-employment tax</td><td>$10,173</td></tr>
-<tr><td>Half of SE tax, deductible</td><td>$5,086</td></tr>
-<tr><td>Taxable income after the standard deduction</td><td>$50,813</td></tr>
+<tr><td>Half of SE tax, deductible</td><td>$5,087</td></tr>
+<tr><td>Taxable income after the standard deduction (before QBI)</td><td>$50,813</td></tr>
 <tr><td>Federal income tax</td><td>$5,891</td></tr>
 <tr><td>Total federal tax</td><td>$16,064</td></tr>
 <tr><td>Set aside per quarter</td><td>$4,016</td></tr>
 </table>
 <p>That is 20% of gross profit, which is why a quarter of every payment is a reasonable habit to start with. The two halves of the total behave differently: the $10,173 of self-employment tax is proportional and predictable, while the income tax depends on your bracket and on everything else on your return.</p></div>
+
+<div class="dy9-card"><h2>The tax, step by step</h2>
+<figure class="viz-fig">
+<svg viewBox="0 0 280 300" role="img" aria-labelledby="tax-figure-title tax-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="tax-figure-title">Tax flow from $72,000 of net freelance profit to $4,016 set aside per quarter</title>
+<desc id="tax-figure-desc">Net profit of $72,000 gives a self-employment tax base of $66,492 at 92.35%. Self-employment tax is $10,173; half of that, $5,087, and the $16,100 standard deduction come off, leaving $50,813 of taxable income. Federal income tax is $5,891, which makes the total federal tax $16,064, or $4,016 per quarter. The figures are the page's worked example for a single filer: the standard deduction applies, the 20% QBI deduction does not.</desc>
+<text x="8" y="16" font-size="14" fill="#9a9a9a">2026 figures, single filer</text>
+<line x1="16" y1="28" x2="16" y2="280" stroke="#333" stroke-width="1.4"/>
+<g fill="#FFE500">
+<circle cx="16" cy="34" r="3.2"/><circle cx="16" cy="63" r="3.2"/><circle cx="16" cy="92" r="3.2"/><circle cx="16" cy="121" r="3.2"/><circle cx="16" cy="150" r="3.2"/><circle cx="16" cy="179" r="3.2"/><circle cx="16" cy="208" r="3.2"/><circle cx="16" cy="237" r="3.2"/><circle cx="16" cy="266" r="3.2"/>
+</g>
+<g font-size="14" fill="#ddd">
+<text x="30" y="38">Net profit</text>
+<text x="30" y="67">SE tax base &#215; 92.35%</text>
+<text x="30" y="96">SE tax &#215; 15.3%</text>
+<text x="30" y="125">Half-SE deduction</text>
+<text x="30" y="154">Standard deduction</text>
+<text x="30" y="183">Taxable income</text>
+<text x="30" y="212">Federal income tax</text>
+<text x="30" y="241" font-weight="700" fill="#FAFAFA">Total federal tax</text>
+<text x="30" y="270" font-weight="700" fill="#FAFAFA">Per quarter (&#247; 4)</text>
+</g>
+<g font-size="14.5" font-weight="700" fill="#FAFAFA" text-anchor="end">
+<text x="272" y="38">$72,000</text>
+<text x="272" y="67">$66,492</text>
+<text x="272" y="96">$10,173</text>
+<text x="272" y="125">&#8722;$5,087</text>
+<text x="272" y="154">&#8722;$16,100</text>
+<text x="272" y="183">$50,813</text>
+<text x="272" y="212">$5,891</text>
+<text x="272" y="241" fill="#FFE500">$16,064</text>
+<text x="272" y="270" font-size="15" fill="#FFE500">$4,016</text>
+</g>
+<line x1="26" y1="225" x2="272" y2="225" stroke="#333" stroke-width="1"/>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">The worked example above, in the order it is calculated. $80,000 of freelance income less $8,000 of expenses is $72,000 of net profit; the 2026 figures take it from there. The example applies the standard deduction but not the QBI deduction, so the calculator, which has the QBI box ticked by default, shows a smaller income-tax line than this example.</figcaption>
+</figure>
+</div>
+
+<div class="dy9-card"><h2>What to have ready</h2>
+<ul><li><strong>Income records.</strong> 1099-NEC and 1099-K forms, platform statements and invoices, so the gross figure is the one the IRS will see.</li><li><strong>Business expenses.</strong> Receipts for software, equipment, mileage and a dedicated home office: every documented dollar lowers both taxes.</li><li><strong>Last year's return.</strong> It shows any credit or carryover this estimate cannot see.</li><li><strong>State and local obligations.</strong> Most states with an income tax want their own quarterly payments, on their own schedule.</li><li><strong>Quarterly due dates.</strong> April, June, September and January; the IRS publishes the exact dates each year.</li></ul>
+<p>None of these changes the arithmetic above, but each one changes what you should actually send. If a figure is missing, treat the estimate as planning rather than a filing number.</p></div>
 
 <div class="dy9-card"><h2>What to set aside each month</h2>
 <p>Self-employment tax is the employer and employee halves of Social Security and Medicare, both paid by you because you are both. The tax applies to 92.35% of net profit rather than the whole figure, which approximates the employer half being deductible. Social Security stops at an annual wage base; Medicare does not, and an additional Medicare rate applies above a threshold that depends on filing status.</p>
@@ -172,10 +223,11 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <h3>Does this include state tax?</h3><p>No. Only federal. Most states with an income tax will want their own quarterly payments, on their own schedule.</p>
 <h3>Is this tax advice?</h3><p>No. It is an estimate from the brackets built into the tool. Your actual return depends on facts this page cannot see, so use it for planning and confirm with a tax professional.</p></div>
 <div class="dy9-card"><h2>SE tax, brackets and safe harbor</h2><p>The 2026 federal pieces are from IRS publications. Quarterly dates and safe-harbor rules are in Publication 505, which this page does not fully model.</p><ul><li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" target="_blank" rel="noopener">IRS, self-employment tax</a>. 12.4% Social Security plus 2.9% Medicare, applied to 92.35% of net earnings, with the $400 floor.</li><li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener">IRS Revenue Procedure 2025-32</a>. 2026 brackets and standard deduction used for the income-tax piece.</li><li><a href="https://www.irs.gov/newsroom/qualified-business-income-deduction" target="_blank" rel="noopener">IRS, qualified business income deduction</a>. The 20% deduction and the point at which extra limits start.</li><li><a href="https://www.irs.gov/publications/p505" target="_blank" rel="noopener">IRS Publication 505</a>. Estimated-tax due dates and underpayment rules.</li><li><a href="https://www.ssa.gov/oact/cola/cbb.html" target="_blank" rel="noopener">Social Security contribution and benefit base</a>. 2026 wage base $184,500; 2027 wage base $192,300.</li></ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
-<div class="dy9-card"><h2>Related: hourly rate, quarterly taxes, invoice</h2><ul class="dy9-rel"><li><a href="/rate-calculator.html">Freelance Rate Calculator</a></li><li><a href="/invoice.html">Invoice Builder</a></li><li><a href="/salary-calculator.html">Salary Calculator</a></li><li><a href="/guides/1099-quarterly-taxes.html">1099 quarterly taxes</a></li><li><a href="/guides/why-your-paycheck-is-smaller.html">Why the paycheck is smaller</a></li></ul></div>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 7, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
+<div class="dy9-card"><h2>Related: hourly rate, quarterly taxes, invoice</h2><ul class="dy9-rel"><li><a href="/rate-calculator.html">Freelance Rate Calculator</a></li><li><a href="/invoice.html">Invoice Builder</a></li><li><a href="/salary-calculator.html">Salary Calculator</a></li><li><a href="/guides/1099-quarterly-taxes.html">1099 quarterly taxes</a></li><li><a href="/guides/why-your-paycheck-is-smaller.html">Why the paycheck is smaller</a></li><li><a href="/guides/freelance-taxes-and-rates.html">Freelance taxes and what to charge</a></li><li><a href="/proposal.html">Proposal Builder</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
 var STD={single:16100,mfj:32200,hoh:24150};
 var BR={
@@ -201,18 +253,19 @@ function taxFrom(taxable,status){
   }
   return tax;
 }
-function estimate(income,expenses,status,other,useQbi){
+function estimate(income,expenses,status,other,spouse,useQbi){
   var profit=Math.max(0,income-expenses);
   var seBase=profit*0.9235;
   var seApplies=seBase>=400;
+  var totalOther=other+(status==='mfj'?Math.max(0,spouse):0);
   var ssRoom=Math.max(0,SS_BASE-other);
   var ss=seApplies ? 0.124*Math.min(seBase,ssRoom) : 0;
   var med=seApplies ? 0.029*seBase : 0;
-  var addl=seApplies ? 0.009*Math.max(0,seBase-Math.max(0,ADDL_THR[status]-other)) : 0;
+  var addl=seApplies ? 0.009*Math.max(0,seBase-Math.max(0,ADDL_THR[status]-totalOther)) : 0;
   var seTax=ss+med;
   var halfSe=seTax/2;
   var std=STD[status];
-  var agi=profit-halfSe+other;
+  var agi=profit-halfSe+totalOther;
   var beforeQbi=Math.max(0,agi-std);
   var qbi=0;
   var qbiNote='';
@@ -225,7 +278,7 @@ function estimate(income,expenses,status,other,useQbi){
   }
   var taxable=beforeQbi-qbi;
   var fedWith=taxFrom(taxable,status);
-  var fedBase=taxFrom(Math.max(0,other-std),status);
+  var fedBase=taxFrom(Math.max(0,totalOther-std),status);
   var fedInc=fedWith-fedBase;
   var total=seTax+addl+fedInc;
   return {profit:profit,seBase:seBase,ss:ss,med:med,addl:addl,seTax:seTax,halfSe:halfSe,std:std,beforeQbi:beforeQbi,qbi:qbi,qbiNote:qbiNote,taxable:taxable,fedInc:fedInc,total:total};
@@ -235,8 +288,10 @@ function calc(){
   var expenses=num('expenses');
   var status=document.getElementById('filing').value;
   var other=num('otherIncome');
+  var spouse=status==='mfj' ? num('spouseIncome') : 0;
+  document.getElementById('spouseIncome').disabled = status!=='mfj';
   var useQbi=document.getElementById('qbi').checked;
-  var r=estimate(income,expenses,status,other,useQbi);
+  var r=estimate(income,expenses,status,other,spouse,useQbi);
   var seShown=r.seTax+r.addl;
   document.getElementById('totalTaxVal').textContent=money(r.total);
   document.getElementById('totalTaxSub').textContent='Estimated extra tax on '+money(r.profit)+' of net freelance profit';
@@ -251,7 +306,8 @@ function calc(){
   h+='Medicare tax (2.9%): <strong>'+money(r.med)+'</strong><br>';
   if(r.addl>0){ h+='Additional Medicare tax (0.9% over the threshold): <strong>'+money(r.addl)+'</strong><br>'; }
   h+='Half of self-employment tax, deducted from income: <strong>-'+money(r.halfSe)+'</strong><br>';
-  if(other>0){ h+='Other income: <strong>'+money(other)+'</strong><br>'; }
+  if(other>0){ h+='Your other income: <strong>'+money(other)+'</strong><br>'; }
+  if(spouse>0){ h+='Spouse\'s W-2 wages: <strong>'+money(spouse)+'</strong><br>'; }
   h+='Standard deduction ('+NAMES[status]+'): <strong>-'+money(r.std)+'</strong><br>';
   if(r.qbi>0){ h+='QBI deduction (20%): <strong>-'+money(r.qbi)+'</strong><br>'; }
   h+='Taxable income: <strong>'+money(r.taxable)+'</strong><br>';

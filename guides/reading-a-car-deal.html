@@ -12,7 +12,7 @@
 
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#666;--border:#222}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--white:#FAFAFA;--muted:#9a9a9a;--border:#222}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -30,6 +30,8 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 .prose table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}
 .prose th,.prose td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}
 .prose th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.viz-fig{margin:14px 0 0;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}
+@media(max-width:600px){.viz-fig{margin:14px -20px 0;padding:8px 8px 6px}}
 </style>
 
 <link rel="canonical" href="https://www.diy9lives.com/guides/reading-a-car-deal.html"/>
@@ -39,21 +41,29 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <meta property="og:description" content="Out-the-door price, the loan, depreciation, fuel, and a tire size check, in the order a buyer actually needs them."/>
 <meta property="og:url" content="https://www.diy9lives.com/guides/reading-a-car-deal.html"/>
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="article"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="How to read a car deal with the free calculators &mdash; DIY9lives"/>
 <meta name="twitter:description" content="Out-the-door price, the loan, depreciation, fuel, and a tire size check, in the order a buyer actually needs them."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to read a car deal with the free calculators", "url": "https://www.diy9lives.com/guides/reading-a-car-deal.html", "mainEntityOfPage": "https://www.diy9lives.com/guides/reading-a-car-deal.html", "author": {"@type": "Person", "name": "David Liu", "jobTitle": "Founder, DIY9lives", "url": "https://www.diy9lives.com/about.html"}, "publisher": {"@type": "Organization", "name": "DIY9lives", "url": "https://www.diy9lives.com/"}, "dateModified": "2026-11-02"}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to read a car deal with the free calculators", "url": "https://www.diy9lives.com/guides/reading-a-car-deal.html", "mainEntityOfPage": "https://www.diy9lives.com/guides/reading-a-car-deal.html", "author": {"@type": "Person", "name": "David Liu", "jobTitle": "Founder, DIY9lives", "url": "https://www.diy9lives.com/about.html"}, "publisher": {"@type": "Organization", "name": "DIY9lives", "url": "https://www.diy9lives.com/"}, "dateModified": "2026-12-07"}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">All guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero"><div class="ey">Guide</div><h1>How to read a car deal</h1><p class="sub">The monthly payment is the last number, not the first.</p></div>
 <div class="card prose">
@@ -63,12 +73,36 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <p>A dealership quote is a stack of numbers that are easy to mix up: price, tax, fees, payment, and a tire size if you are already planning wheels. The calculators here split that stack on purpose. Use them in this order.</p>
 
 <h2>Start with the amount you will write a check for</h2>
-<p>The <a href="/out-the-door-price-calculator.html">out-the-door calculator</a> takes the price, subtracts the trade-in, applies the sales-tax rate you type, and adds doc and title fees. On a $32,000 car with a $4,000 trade, a 6% rate, a $500 doc fee, and $250 of registration, the total is $30,430. Move the rate to 8%, which is what a Philadelphia buyer should type on top of Pennsylvania’s 6% statewide rate, and the same car is $30,990. The $560 is tax, not a negotiating trick. Statewide rates are summarized by the <a href="https://taxfoundation.org/data/all/state/sales-tax-rates/" target="_blank" rel="noopener">Tax Foundation</a> and, for Pennsylvania, by the <a href="https://www.pa.gov/agencies/revenue/resources/tax-rates" target="_blank" rel="noopener">Department of Revenue</a>. County add-ons are your job to type.</p>
+<p>The <a href="/out-the-door-price-calculator.html">out-the-door calculator</a> takes the price, subtracts the trade-in, applies the sales-tax rate you type, and adds doc and title fees. On a $32,000 car with a $4,000 trade, a 6% rate, a $500 doc fee, and $250 of registration, the total is $30,430. Move the rate to 8%, the combined 6% Pennsylvania rate plus 2% Philadelphia local tax, and the same car is $30,990. The $560 is tax, not a negotiating trick. Statewide rates are summarized by the <a href="https://taxfoundation.org/data/all/state/sales-tax-rates/" target="_blank" rel="noopener">Tax Foundation</a> and, for Pennsylvania, by the <a href="https://www.pa.gov/agencies/revenue/resources/tax-rates" target="_blank" rel="noopener">Department of Revenue</a>. County add-ons are your job to type.</p>
 <p>The page subtracts the trade-in before tax in every state. That is right for Pennsylvania and wrong for states that tax the full price. If you are in one of those, zero the trade-in for the tax line.</p>
 
 <h2>Then the payment, for two terms</h2>
 <p>The <a href="/car-payment-calculator.html">payment calculator</a> is ordinary loan math. A $28,000 car, 6% tax, and $3,000 down is a $26,680 loan. At 6.9% for 60 months the payment is $527 and the interest is about $4,940. At 72 months the payment falls to $454 and the interest rises to about $5,980. You buy a $73 monthly break for about $1,040. The <a href="https://www.consumerfinance.gov/consumer-tools/auto-loans/" target="_blank" rel="noopener">CFPB’s auto-loan guide</a> is the checklist for the fees and add-on products this math never sees. Type the interest rate, not the APR.</p>
 
+<figure class="viz-fig">
+<svg viewBox="0 0 280 292" role="img" aria-labelledby="deal-figure-title deal-figure-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="deal-figure-title">A lower payment, a bigger bill</title>
+<desc id="deal-figure-desc">The same 26,680 dollar loan at 6.9 percent over two terms. At 60 months the payment is 527 dollars and the interest is about 4,940; at 72 months the payment is 454 and the interest is about 5,980.</desc>
+<text x="8" y="18" font-size="14" font-weight="700" fill="#FAFAFA">A lower payment, a bigger bill</text>
+<text x="8" y="36" font-size="14" fill="#9a9a9a">Same $26,680 loan at 6.9%</text>
+<text x="8" y="58" font-size="14" font-weight="700" fill="#FFE500">Monthly payment</text>
+<text x="8" y="78" font-size="14" font-weight="700" fill="#FAFAFA">60 months</text>
+<rect x="8" y="84" width="264" height="20" rx="3" fill="#FFE500"/>
+<text x="266" y="99" text-anchor="end" font-size="14" font-weight="700" fill="#0a0a0a">$527/mo</text>
+<text x="8" y="124" font-size="14" font-weight="700" fill="#FAFAFA">72 months</text>
+<rect x="8" y="130" width="227.4" height="20" rx="3" fill="#FFE500"/>
+<text x="229.4" y="145" text-anchor="end" font-size="14" font-weight="700" fill="#0a0a0a">$454/mo</text>
+<text x="8" y="172" font-size="14" font-weight="700" fill="#FF4D4D">Interest paid</text>
+<text x="8" y="192" font-size="14" font-weight="700" fill="#FAFAFA">60 months</text>
+<rect x="8" y="198" width="218.1" height="20" rx="3" fill="#FF4D4D"/>
+<text x="220.1" y="213" text-anchor="end" font-size="14" font-weight="700" fill="#FAFAFA">$4,940</text>
+<text x="8" y="238" font-size="14" font-weight="700" fill="#FAFAFA">72 months</text>
+<rect x="8" y="244" width="264" height="20" rx="3" fill="#FF4D4D"/>
+<text x="266" y="259" text-anchor="end" font-size="14" font-weight="700" fill="#FAFAFA">$5,980</text>
+<text x="8" y="284" font-size="14" fill="#9a9a9a">Payment &#8722;$73; interest +$1,040.</text>
+</svg>
+<figcaption style="font-size:12px;color:#888;margin-top:8px;line-height:1.6">The same $26,680 loan at 6.9%, over two terms: at 60 months the payment is $527 and the interest about $4,940; at 72 months the payment is $454 and the interest about $5,980. The longer term buys $73 a month and costs about $1,040. A lower monthly payment is not a cheaper deal: the loan total is what you compare, and the sticker, tax and fees above it are what set the loan in the first place.</figcaption>
+</figure>
 <h2>Depreciation is the quiet bill</h2>
 <p>The <a href="/car-depreciation-calculator.html">depreciation curve</a> used on this site takes 20%, then 15%, then 13% off a new car. A $35,000 car is worth about $20,700 after three years. That is roughly $4,800 a year, which is often more than the fuel. The percents are a smooth rule of thumb, not a quote for your model. Look the car up before you believe them. Then put the annual loss into the <a href="/true-cost-of-ownership-calculator.html">true-cost calculator</a> next to insurance, fuel, and maintenance. If depreciation is half the bar, a lower payment did not make the car cheap.</p>
 
@@ -83,9 +117,10 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <p>The in-depth guides that take one of these sections further:</p>
 <ul><li><a href="/guides/tire-size-and-speedometer-error.html">Tire size and speedometer error</a></li><li><a href="/guides/snowball-vs-avalanche.html">Snowball vs avalanche: which debt first?</a></li></ul>
 
-<p style="font-size:12px;color:#888;margin-top:18px;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Estimates only. Not tax, legal, financial, or professional advice. See the <a href="/terms.html">terms</a>.</p>
+<p style="font-size:12px;color:#888;margin-top:18px;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 7, 2026.</strong> Estimates only. Not tax, legal, financial, or professional advice. See the <a href="/terms.html">terms</a>.</p>
 </div>
 </div>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

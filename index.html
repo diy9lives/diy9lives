@@ -14,7 +14,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#a3a3a3;--border:#222;--green:#00C851}
 html{scroll-behavior:smooth}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;overflow-x:hidden}
 .topnav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:12px 32px;background:rgba(10,10,10,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
@@ -32,7 +32,7 @@ h1{font-size:clamp(34px,6vw,70px);font-weight:900;letter-spacing:-0.04em;line-he
 .hero-sub{font-size:clamp(15px,2vw,17px);color:#aaa;max-width:680px;margin:0 auto 14px;line-height:1.65}
 .hero-note{font-size:14px;color:#888;max-width:680px;margin:0 auto 18px;line-height:1.65}
 .hero-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin:0 auto 22px;font-size:13px}
-.hero-links a{color:#FFE500;text-decoration:none}
+.hero-links a{color:#FFE500;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .hero-links a:hover{text-decoration:underline}
 .updates{max-width:720px;margin:0 auto 8px;padding:0 32px 22px;text-align:left}
 .updates-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
@@ -43,7 +43,9 @@ h1{font-size:clamp(34px,6vw,70px);font-weight:900;letter-spacing:-0.04em;line-he
 .cat-blurb{font-size:13px;color:#888;margin:-6px 0 14px;max-width:680px;line-height:1.5}
 .search-wrap{max-width:540px;margin:0 auto 12px;position:relative}
 .search-input{width:100%;padding:15px 20px 15px 46px;background:#141414;border:2px solid var(--border);border-radius:13px;color:var(--white);font-family:inherit;font-size:16px;outline:none;transition:border-color 0.2s}
-.search-input:focus{border-color:var(--yellow)}
+.search-input:focus{border-color:var(--yellow)}a:focus-visible,button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}.cat-tab:focus-visible{outline:2px solid var(--yellow);outline-offset:-3px}.cta-band a:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+.search-input::placeholder{color:#a3a3a3;opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;pointer-events:none}
 .search-count{text-align:center;font-size:13px;color:var(--muted);margin-bottom:6px}
 .stats-row{display:flex;justify-content:center;gap:36px;padding:22px 32px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--card);flex-wrap:wrap}
@@ -58,6 +60,9 @@ h1{font-size:clamp(34px,6vw,70px);font-weight:900;letter-spacing:-0.04em;line-he
 .mq-dot{width:4px;height:4px;border-radius:50%;background:var(--yellow)}
 .cat-bar{position:sticky;top:57px;z-index:100;background:rgba(10,10,10,0.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
 .cat-bar::-webkit-scrollbar{display:none}
+.cat-bar{background-image:linear-gradient(to right,#0a0a0a,#0a0a0a),linear-gradient(to left,#0a0a0a,#0a0a0a),linear-gradient(to right,rgba(250,250,250,.18),rgba(250,250,250,0)),linear-gradient(to left,rgba(250,250,250,.18),rgba(250,250,250,0));background-position:left center,right center,left center,right center;background-repeat:no-repeat;background-size:48px 100%,48px 100%,48px 100%,48px 100%;background-attachment:local,local,scroll,scroll}
+.cat-tab{scroll-margin-inline:14px}
+.tools-wrap,.projects,.why-section{scroll-margin-top:110px}
 .cat-tab{padding:13px 18px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:all 0.2s;background:transparent;border-top:none;border-left:none;border-right:none;font-family:inherit}
 .cat-tab:hover{color:var(--white)}
 .cat-tab.active{color:var(--yellow);border-bottom-color:var(--yellow)}
@@ -78,11 +83,11 @@ h1{font-size:clamp(34px,6vw,70px);font-weight:900;letter-spacing:-0.04em;line-he
 .b-free{background:#FFE50020;color:var(--yellow);border:1px solid #FFE50040}
 .b-live{background:#00C85120;color:var(--green);border:1px solid #00C85140}
 .b-pop{background:#FF4D4D20;color:var(--coral);border:1px solid #FF4D4D40}
-.b-hot{background:#f97316,20;color:#f97316;border:1px solid #f9731640;background:#f9731620}
-.tc-name{font-size:14px;font-weight:800;color:var(--white);letter-spacing:-0.01em}
-.tc-desc{font-size:12px;color:#888;line-height:1.45}
+.b-hot{color:#f97316;border:1px solid #f9731640;background:#f9731620}
+.tc-name{font-size:15px;font-weight:800;color:var(--white);letter-spacing:-0.01em}
+.tc-desc{font-size:13px;color:#888;line-height:1.5}
 .tc-ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:9px;border-top:1px solid #1a1a1a}
-.tc-cat{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.tc-cat{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
 .tc-arr{font-size:14px;color:#444;transition:all 0.2s}
 .tc:hover .tc-arr{color:var(--yellow);transform:translateX(3px)}
 .aff-row{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:0 32px;margin-bottom:40px}
@@ -90,13 +95,14 @@ h1{font-size:clamp(34px,6vw,70px);font-weight:900;letter-spacing:-0.04em;line-he
 .aff-icon{font-size:26px;margin-bottom:6px}
 .aff-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:3px}
 .aff-desc{font-size:12px;color:#9ca3af;margin-bottom:10px;line-height:1.4}
-.aff-link{display:inline-block;padding:7px 14px;border-radius:7px;background:#7c3aed;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.aff-link{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border-radius:7px;background:#7c3aed;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.aff-disc{max-width:1200px;margin:0 auto 10px;padding:0 32px;font-size:13px;color:#a3a3a3;line-height:1.6}
 .why-section{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:48px 32px}
 .why-inner{max-width:900px;margin:0 auto}
 .sec-l{font-size:11px;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
 .sec-t{font-size:clamp(24px,4vw,40px);font-weight:900;letter-spacing:-0.03em;margin-bottom:32px;line-height:1.05}
 .why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:11px}
-.why-card{background:var(--black);border:1px solid var(--border);border-radius:12px;padding:20px}
+.why-card{background:var(--black);border:1px solid var(--border);border-radius:12px;padding:20px}a.why-card{transition:border-color .2s}a.why-card:hover{border-color:var(--yellow)}
 .why-n{font-size:34px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1;margin-bottom:7px}
 .why-t{font-size:15px;font-weight:800;margin-bottom:4px}
 .why-tx{font-size:12px;color:#888;line-height:1.6}
@@ -105,14 +111,14 @@ h1{font-size:clamp(34px,6vw,70px);font-weight:900;letter-spacing:-0.04em;line-he
 footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .footer-logo{font-size:17px;font-weight:900}.footer-logo span{color:var(--yellow)}
 .footer-links{display:flex;gap:16px}
-.footer-links a{color:var(--muted);text-decoration:none;font-size:13px}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;min-height:44px}
 .footer-links a:hover{color:var(--white)}
-.foot-copy{color:#444;font-size:12px}
+.foot-copy{color:#9a9a9a;font-size:12px}
 .toast{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1c1c1c;border:1px solid #333;border-radius:10px;padding:12px 20px;font-size:13px;z-index:300;box-shadow:0 8px 32px rgba(0,0,0,0.5);white-space:nowrap;color:var(--white)}
 .toast.show{display:block}
 .no-results{text-align:center;padding:48px;color:var(--muted);display:none}
 .no-results.show{display:block}
-@media(max-width:768px){.topnav{padding:12px 16px}.nav-r a:not(.nav-cta){display:none}.hero{padding:76px 16px 28px}.cat-bar{padding:0 16px}.tools-wrap{padding:24px 16px 60px}.aff-row{grid-template-columns:1fr;margin:0 16px;padding:0}.cta-band{margin:28px 16px;padding:28px 20px}.stats-row{gap:16px}.updates{padding:0 16px 18px}footer{padding:20px 16px;flex-direction:column;text-align:center}}
+@media(max-width:768px){.topnav{padding:12px 16px}.nav-r a:not(.nav-cta){display:none}.hero{padding:76px 16px 28px}.cat-bar{padding:0 16px}.tools-wrap{padding:24px 16px 60px}.aff-row{grid-template-columns:1fr;margin:0 16px;padding:0}.aff-disc{padding:0 16px}.cta-band{margin:28px 16px;padding:28px 20px}.stats-row{gap:16px}.updates{padding:0 16px 18px}footer{padding:20px 16px;flex-direction:column;text-align:center}}
 
 /* PROJECTS IN DEVELOPMENT */
 .projects{max-width:1200px;margin:0 auto;padding:4px 32px 44px}
@@ -142,19 +148,22 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="DIY9lives — Free calculators for real decisions"/>
 <meta name="twitter:description" content="Free calculators for freelancers, homeowners, and anyone comparing a paycheck, a car, or a home project. No account."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://www.diy9lives.com/#website","name":"DIY9lives","url":"https://www.diy9lives.com/","description":"Free calculators for freelancers, homeowners, and anyone comparing a paycheck, a car, or a home project. No account.","inLanguage":"en","publisher":{"@id":"https://www.diy9lives.com/#organization"}},{"@type":"Organization","@id":"https://www.diy9lives.com/#organization","name":"DIY9lives","url":"https://www.diy9lives.com/","logo":"https://www.diy9lives.com/logo.png","email":"diy9lives@gmail.com"}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav class="topnav" id="topnav">
+<a class="skip" href="#main">Skip to main content</a>
+<nav class="topnav" id="topnav" aria-label="Primary">
 <a class="logo" href="#">DIY<span>9</span>lives</a>
 <div class="nav-r">
 <a href="#tools">Tools</a>
@@ -166,22 +175,24 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 </div>
 </nav>
 
+<main id="main">
 <section class="hero">
 <div class="hero-bg"></div>
-<div class="hero-badge">Calculators &middot; <span>no account</span> &middot; Last updated November 26, 2026</div>
+<div class="hero-badge">Calculators &middot; <span>no account</span> &middot; Last updated December 3, 2026</div>
 <h1>Free calculators<br>for the <span class="y">job</span> in <span class="r">front of you.</span></h1>
 <p class="hero-sub">DIY9lives is a set of free calculators for freelancers pricing a job, homeowners measuring a room, and anyone comparing a paycheck, a car, or a loan. Open a tool, read how the number is made, and leave. Nothing asks you to sign up.</p>
-<p class="hero-note">Most of the math runs in your browser. The VIN decoder and the currency converter are the exceptions; they call a public database and a daily exchange-rate feed. That is spelled out on the <a href="/privacy.html" style="color:#FFE500">privacy page</a>.</p>
+<p class="hero-note">Most of the math runs in your browser. The VIN decoder, currency converter and QR library use outside services, and analytics and ads load site-wide; that is spelled out on the <a href="/privacy.html" style="color:#FFE500">privacy page</a>.</p>
 <div class="hero-links"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/guides.html">Guides</a><a href="#tools">All tools</a></div>
-<div class="search-wrap">
-<span class="search-icon">&#128269;</span>
-<input class="search-input" id="searchInput" type="text" placeholder="Search 55 free tools..." oninput="doSearch(this.value)" autocomplete="off"/>
+<div class="search-wrap" role="search">
+<label class="sr-only" for="searchInput">Search featured tools</label>
+<span class="search-icon" aria-hidden="true">&#128269;</span>
+<input class="search-input" id="searchInput" type="text" placeholder="Search 55 featured tools..." oninput="doSearch(this.value)" autocomplete="off" aria-describedby="searchCount"/>
 </div>
-<div class="search-count" id="searchCount">55 free tools available</div>
+<div class="search-count" id="searchCount" role="status" aria-live="polite">55 featured tools and 2 support links available</div>
 </section>
 
 <div class="stats-row">
-<div class="stat"><div class="stat-n">55</div><div class="stat-l">Free tools</div></div>
+<div class="stat"><div class="stat-n">55</div><div class="stat-l">Featured tools</div></div>
 <div class="stat"><div class="stat-n">$0</div><div class="stat-l">To get started</div></div>
 <div class="stat"><div class="stat-n">No login</div><div class="stat-l">Just open &amp; use</div></div>
 <div class="stat"><div class="stat-n">Any device</div><div class="stat-l">Phone, tablet, desktop</div></div>
@@ -196,34 +207,34 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 <a href="/money-tools.html" style="display:block;background:#0f0f0f;border:1px solid #2a2a2a;border-radius:12px;padding:16px;color:#fff"><div style="font-size:11px;font-weight:800;color:#FFE500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Money</div><div style="font-weight:800;font-size:15px;margin-bottom:4px">Paycheck, house, debt</div><div style="font-size:12px;color:#888">The order of operations, with the interest shown.</div></a>
 <a href="/kitchen-tools.html" style="display:block;background:#0f0f0f;border:1px solid #2a2a2a;border-radius:12px;padding:16px;color:#fff"><div style="font-size:11px;font-weight:800;color:#FFE500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Kitchen</div><div style="font-weight:800;font-size:15px;margin-bottom:4px">Scale, convert, cost</div><div style="font-size:12px;color:#888">A doubled recipe that still works.</div></a>
 </div>
-<p style="font-size:13px;color:#777;margin-top:14px">Every calculator below still works the same way: no login, no paywall, formula shown. Pages that were only a form with no explanation have been taken out of the index rather than padded.</p>
+<p style="font-size:13px;color:#9a9a9a;margin-top:14px">Every calculator below still works the same way: no login, no paywall, formula shown. Pages that were only a form with no explanation have been taken out of the index rather than padded.</p>
 </div></div>
 
-<div class="cat-bar" id="catBar">
-<button class="cat-tab active" onclick="filterCat('all',this)">All (57)</button>
-<button class="cat-tab" onclick="filterCat('health',this)">&#129338; Health &amp; Body</button>
-<button class="cat-tab" onclick="filterCat('everyday',this)">&#127775; Everyday Math</button>
-<button class="cat-tab" onclick="filterCat('finance',this)">&#128200; Finance &amp; Money</button>
-<button class="cat-tab" onclick="filterCat('freelance',this)">&#128188; Freelance &amp; Career</button>
-<button class="cat-tab" onclick="filterCat('cars',this)">&#128663; Cars &amp; Driving</button>
-<button class="cat-tab" onclick="filterCat('home',this)">&#127968; Home &amp; Real Estate</button>
-<button class="cat-tab" onclick="filterCat('cooking',this)">&#127860; Cooking &amp; Kitchen</button>
-<button class="cat-tab" onclick="filterCat('writing',this)">&#9997; Text &amp; Writing</button>
-<button class="cat-tab" onclick="filterCat('utilities',this)">&#128274; Utilities</button>
-<button class="cat-tab" onclick="filterCat('shopping',this)">&#128722; Shopping &amp; Deals</button>
-<button class="cat-tab" onclick="filterCat('pets',this)">&#128021; Pets</button>
-<button class="cat-tab" onclick="filterCat('feedback',this)">&#128172; Feedback &amp; Support</button>
+<div class="cat-bar" id="catBar" role="navigation" aria-label="Tool categories">
+<button class="cat-tab active" data-cat="all" onclick="filterCat('all',this)">All (55 tools + 2 links)</button>
+<button class="cat-tab" data-cat="health" onclick="filterCat('health',this)">&#129338; Health &amp; Body</button>
+<button class="cat-tab" data-cat="everyday" onclick="filterCat('everyday',this)">&#127775; Everyday Math</button>
+<button class="cat-tab" data-cat="finance" onclick="filterCat('finance',this)">&#128200; Finance &amp; Money</button>
+<button class="cat-tab" data-cat="freelance" onclick="filterCat('freelance',this)">&#128188; Freelance &amp; Career</button>
+<button class="cat-tab" data-cat="cars" onclick="filterCat('cars',this)">&#128663; Cars &amp; Driving</button>
+<button class="cat-tab" data-cat="home" onclick="filterCat('home',this)">&#127968; Home &amp; Real Estate</button>
+<button class="cat-tab" data-cat="cooking" onclick="filterCat('cooking',this)">&#127860; Cooking &amp; Kitchen</button>
+<button class="cat-tab" data-cat="writing" onclick="filterCat('writing',this)">&#9997; Text &amp; Writing</button>
+<button class="cat-tab" data-cat="utilities" onclick="filterCat('utilities',this)">&#128274; Utilities</button>
+<button class="cat-tab" data-cat="shopping" onclick="filterCat('shopping',this)">&#128722; Shopping &amp; Deals</button>
+<button class="cat-tab" data-cat="pets" onclick="filterCat('pets',this)">&#128021; Pets</button>
+<button class="cat-tab" data-cat="feedback" onclick="filterCat('feedback',this)">&#128172; Feedback &amp; Support</button>
 </div>
 
-<div class="tools-wrap" id="tools">
-<div class="no-results" id="noResults">No tools match. <a href="mailto:diy9lives@gmail.com" style="color:var(--yellow)">Suggest one &rarr;</a></div>
+<div class="tools-wrap" id="tools" role="region" aria-label="Tool directory">
+<div class="no-results" id="noResults" role="status" aria-live="polite">No tools match. Try <button type="button" onclick="filterCat('finance')" style="background:none;border:0;color:var(--yellow);font:inherit;font-weight:700;cursor:pointer;padding:0 2px">Money</button>, <button type="button" onclick="filterCat('home')" style="background:none;border:0;color:var(--yellow);font:inherit;font-weight:700;cursor:pointer;padding:0 2px">Home</button>, <button type="button" onclick="filterCat('cars')" style="background:none;border:0;color:var(--yellow);font:inherit;font-weight:700;cursor:pointer;padding:0 2px">Cars</button> or <button type="button" onclick="filterCat('health')" style="background:none;border:0;color:var(--yellow);font:inherit;font-weight:700;cursor:pointer;padding:0 2px">Health</button>, or <a href="mailto:diy9lives@gmail.com" style="color:var(--yellow)">suggest a tool &rarr;</a></div>
 
 <div class="cat-section" data-cat="health">
 <div class="cat-header"><span class="cat-icon">&#129338;</span><span class="cat-title">Health &amp; Body</span><span class="cat-count">5 tools</span></div>
 <p class="cat-blurb">Body size, daily calories, macro targets, race pace and sleep timing. Screening estimates, not a diagnosis.</p>
 <div class="grid">
 <a class="tc" href="/bmi-calculator.html" data-name="bmi body mass index weight health" data-cat="health"><div class="tc-top"><div class="tc-icon" style="background:#22c55e18">&#9878;</div><span class="badge b-hot">Hot</span></div><div class="tc-name">BMI Calculator</div><div class="tc-desc">Calculate your Body Mass Index and see your healthy weight range instantly.</div><div class="tc-ft"><span class="tc-cat">Health</span><span class="tc-arr">&rarr;</span></div></a>
-<a class="tc" href="/calorie-calculator.html" data-name="calorie tdee calculator weight loss diet nutrition" data-cat="health"><div class="tc-top"><div class="tc-icon" style="background:#f97316,18;background:#f9731618">&#127815;</div><span class="badge b-hot">Hot</span></div><div class="tc-name">Calorie &amp; TDEE Calculator</div><div class="tc-desc">Find your daily calorie needs for weight loss, maintenance, or muscle gain. With macro targets.</div><div class="tc-ft"><span class="tc-cat">Nutrition</span><span class="tc-arr">&rarr;</span></div></a>
+<a class="tc" href="/calorie-calculator.html" data-name="calorie tdee calculator weight loss diet nutrition" data-cat="health"><div class="tc-top"><div class="tc-icon" style="background:#f9731618">&#127815;</div><span class="badge b-hot">Hot</span></div><div class="tc-name">Calorie &amp; TDEE Calculator</div><div class="tc-desc">Find your daily calorie needs for weight loss, maintenance, or muscle gain. With macro targets.</div><div class="tc-ft"><span class="tc-cat">Nutrition</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/macro-split-calculator.html" data-name="macro split calculator protein carbs fat diet keto" data-cat="health"><div class="tc-top"><div class="tc-icon" style="background:#B388FF18">&#127857;</div><span class="badge b-live">Live</span></div><div class="tc-name">Macro Split Calculator</div><div class="tc-desc">Get exact protein, carb, and fat grams for balanced, high-protein, low-carb, or keto diets.</div><div class="tc-ft"><span class="tc-cat">Nutrition</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/race-pace-calculator.html" data-name="race pace calculator 5k 10k marathon splits" data-cat="health"><div class="tc-top"><div class="tc-icon" style="background:#00C85118">&#127939;</div><span class="badge b-live">Live</span></div><div class="tc-name">Race Pace Calculator</div><div class="tc-desc">Pace, finish time, or mile splits for 5K, 10K, half, or full marathon.</div><div class="tc-ft"><span class="tc-cat">Fitness</span><span class="tc-arr">&rarr;</span></div></a>
 <a class="tc" href="/sleep-calculator.html" data-name="sleep calculator bedtime wake up sleep cycle tired" data-cat="health"><div class="tc-top"><div class="tc-icon" style="background:#6366f118">&#127769;</div><span class="badge b-live">Live</span></div><div class="tc-name">Sleep Calculator</div><div class="tc-desc">Bedtimes that end a 90-minute sleep cycle, or the best time to wake up from now.</div><div class="tc-ft"><span class="tc-cat">Sleep</span><span class="tc-arr">&rarr;</span></div></a>
@@ -331,7 +342,7 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 <p class="cat-blurb">A QR code and a password, generated in the browser. Nothing is uploaded and neither needs an account.</p>
 <div class="grid">
 <a class="tc" href="/qr-code-generator.html" data-name="qr code generator url wifi menu png download" data-cat="utilities"><div class="tc-top"><div class="tc-icon" style="background:#FFE50018">&#9638;</div><span class="badge b-live">Live</span></div><div class="tc-name">QR Code Generator</div><div class="tc-desc">Turn a URL, text or Wi-Fi login into a downloadable PNG, with the print size worked out for you.</div><div class="tc-ft"><span class="tc-cat">Utility</span><span class="tc-arr">&rarr;</span></div></a>
-<a class="tc" href="/password-checker.html" data-name="password strength checker generator secure random" data-cat="utilities"><div class="tc-top"><div class="tc-icon" style="background:#FF4D4D18">&#128273;</div><span class="badge b-live">Live</span></div><div class="tc-name">Password Strength Checker</div><div class="tc-desc">How long a password would take to guess, plus a generator. Runs locally, nothing is sent.</div><div class="tc-ft"><span class="tc-cat">Security</span><span class="tc-arr">&rarr;</span></div></a>
+<a class="tc" href="/password-checker.html" data-name="password strength checker generator secure random" data-cat="utilities"><div class="tc-top"><div class="tc-icon" style="background:#FF4D4D18">&#128273;</div><span class="badge b-live">Live</span></div><div class="tc-name">Password Strength Checker</div><div class="tc-desc">How long a password would take to guess, plus a generator. Runs locally; your password is not sent.</div><div class="tc-ft"><span class="tc-cat">Security</span><span class="tc-arr">&rarr;</span></div></a>
 </div>
 </div>
 
@@ -376,14 +387,15 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 </a>
 </section>
 
+<p class="aff-disc">Affiliate disclosure: the three links below are affiliate links. If you buy or sign up through one, DIY9lives may earn a commission at no extra cost to you.</p>
 <div class="aff-row">
-<div class="aff-card"><div class="aff-icon">&#128188;</div><div class="aff-title">Need freelance clients?</div><div class="aff-desc">Fiverr connects you with thousands of buyers. List your services free.</div><a href="https://www.fiverr.com" target="_blank" rel="noopener" class="aff-link">Explore Fiverr &rarr;</a></div>
-<div class="aff-card"><div class="aff-icon">&#127968;</div><div class="aff-title">Ready to buy a home?</div><div class="aff-desc">LendingTree compares mortgage rates from multiple lenders in minutes.</div><a href="https://www.lendingtree.com" target="_blank" rel="noopener" class="aff-link">Compare rates &rarr;</a></div>
-<div class="aff-card"><div class="aff-icon">&#128663;</div><div class="aff-title">Shopping for a car?</div><div class="aff-desc">CarGurus shows real market prices from every dealer near you.</div><a href="https://www.cargurus.com" target="_blank" rel="noopener" class="aff-link">Search cars &rarr;</a></div>
+<div class="aff-card"><div class="aff-icon">&#128188;</div><div class="aff-title">Need freelance clients?</div><div class="aff-desc">Fiverr connects you with thousands of buyers. List your services free.</div><a href="https://www.fiverr.com" target="_blank" rel="sponsored noopener" class="aff-link">Explore Fiverr &rarr;</a></div>
+<div class="aff-card"><div class="aff-icon">&#127968;</div><div class="aff-title">Ready to buy a home?</div><div class="aff-desc">LendingTree compares mortgage rates from multiple lenders in minutes.</div><a href="https://www.lendingtree.com" target="_blank" rel="sponsored noopener" class="aff-link">Compare rates &rarr;</a></div>
+<div class="aff-card"><div class="aff-icon">&#128663;</div><div class="aff-title">Shopping for a car?</div><div class="aff-desc">CarGurus shows real market prices from every dealer near you.</div><a href="https://www.cargurus.com" target="_blank" rel="sponsored noopener" class="aff-link">Search cars &rarr;</a></div>
 </div>
 
 
-<div class="why-section" id="guides">
+<div class="why-section" id="guides" role="region" aria-label="Guides">
 <div class="why-inner">
 <div class="sec-l">Guides</div>
 <div class="sec-t">The calculators, with the numbers worked out.</div>
@@ -399,21 +411,21 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 </div>
 </div>
 
-<div class="why-section" id="why">
+<div class="why-section" id="why" role="region" aria-label="Why DIY9lives">
 <div class="why-inner">
 <div class="sec-l">Why DIY9lives</div>
 <div class="sec-t">One job per page.<br>The formula is on the page.</div>
 <div class="why-grid">
 <div class="why-card"><div class="why-n">01</div><div class="why-t">No account</div><div class="why-tx">Open the calculator and use it. There is no trial, no login, and no paywall on the result.</div></div>
 <div class="why-card"><div class="why-n">02</div><div class="why-t">Math you can check</div><div class="why-tx">Each tool explains the formula it actually runs, with a worked example and a link to the source.</div></div>
-<div class="why-card"><div class="why-n">03</div><div class="why-t">Stays on your device</div><div class="why-tx">What you type is not uploaded, except the VIN lookup and the daily exchange-rate request.</div></div>
+<div class="why-card"><div class="why-n">03</div><div class="why-t">Stays on your device</div><div class="why-tx">What you type is not uploaded. The VIN lookup sends the VIN, and the rate request sends only the base currency.</div></div>
 <div class="why-card"><div class="why-n">04</div><div class="why-t">Updated when the rules change</div><div class="why-tx">Tax figures are labeled with the year they use. The notes under the tools were checked November 9, 2026.</div></div>
 </div>
 </div>
 </div>
 
 <div class="cta-band">
-<h2>Start with a guide,<br>or open a calculator.</h2>
+<h2>Start with a guide,<br> or open a calculator.</h2>
 <a href="/guides.html" style="background:var(--black);color:var(--yellow);font-weight:800;font-size:14px;border:none;padding:12px 24px;border-radius:9px;text-decoration:none;display:inline-block;white-space:nowrap">Read the guides &rarr;</a>
 </div>
 
@@ -421,6 +433,8 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 <p style="color:#aaa;font-size:15px;line-height:1.7;margin-bottom:16px">If a number on a calculator looks wrong, <a href="/contact.html" style="color:#FFE500">say which tool and what you typed</a>. That is how the formulas get corrected. Sharing the link is useful too, because the site stays free that way.</p>
 <button id="shareBtn" type="button" style="background:#FFE500;color:#0a0a0a;font-weight:800;font-size:14px;border:none;padding:12px 26px;border-radius:9px;cursor:pointer;font-family:inherit">Share DIY9lives</button>
 </div>
+
+</main>
 
 <footer>
 <div class="footer-logo">DIY<span>9</span>lives</div>
@@ -432,35 +446,161 @@ footer{border-top:1px solid var(--border);padding:28px 32px;display:flex;justify
 
 <div class="toast" id="toast"></div>
 <script>
-function filterCat(cat,btn){
-document.querySelectorAll(".cat-tab").forEach(function(t){t.classList.remove("active");});
-btn.classList.add("active");
-document.getElementById("searchInput").value="";
+var SITE_TOOLS=55;
+var DEFAULT_COUNT=SITE_TOOLS+" featured tools and 2 support links available";
+var SEARCH_ALIASES={
+"bmi-calculator.html":"body mass index",
+"calorie-calculator.html":"how many calories tdee maintenance deficit",
+"macro-split-calculator.html":"macros protein carbs fat",
+"race-pace-calculator.html":"marathon half marathon 5k splits",
+"sleep-calculator.html":"bedtime what time should i go to bed wake up",
+"tip-calculator.html":"how much to tip gratuity split bill",
+"percentage-calculator.html":"percent of percent change increase decrease",
+"age-calculator.html":"how old am i birthday",
+"unit-converter.html":"convert units metric imperial",
+"gpa-calculator.html":"grade point average weighted gpa",
+"date-difference-calculator.html":"days between dates business days",
+"timezone-converter.html":"time difference meeting planner world clock",
+"mortgage-calculator.html":"home loan house payment amortization",
+"loan-calculator.html":"personal loan monthly payment",
+"compound-interest.html":"savings growth investment",
+"salary-calculator.html":"paycheck take home pay net pay",
+"home-affordability-calculator.html":"how much house can i afford",
+"debt-payoff-planner.html":"pay off debt debt free how long to pay off debt snowball avalanche",
+"student-loan-calculator.html":"student loan payoff debt free date",
+"retirement-calculator.html":"retirement savings 4 percent rule",
+"net-worth-calculator.html":"assets liabilities net worth",
+"proposal.html":"client proposal project quote",
+"invoice.html":"bill client invoice",
+"rate-calculator.html":"hourly rate what to charge",
+"freelance-tax-estimator.html":"1099 tax self employment tax quarterly",
+"car-payment-calculator.html":"auto loan car payment",
+"gas-calculator.html":"fuel cost mpg gas mileage",
+"tire-size-calculator.html":"wheel size speedometer error",
+"vin-decoder.html":"decode vin vehicle identification",
+"car-depreciation-calculator.html":"how much is my car worth resale value car value",
+"lease-vs-buy-calculator.html":"lease or buy car",
+"true-cost-of-ownership-calculator.html":"cost per year true cost",
+"ev-vs-gas-cost-calculator.html":"electric car vs gas fuel savings",
+"road-trip-cost-calculator.html":"road trip gas tolls hotel",
+"home-renovation-roi.html":"remodel return on investment",
+"paint-calculator.html":"how much paint gallons of paint",
+"drywall-calculator.html":"drywall sheets joint compound",
+"solar-savings-calculator.html":"solar panels payback",
+"rent-vs-buy-calculator.html":"should i rent or buy",
+"concrete-calculator.html":"how much concrete cubic yards slab",
+"mulch-soil-gravel-calculator.html":"how much mulch soil gravel",
+"flooring-calculator.html":"how many boxes of flooring",
+"btu-calculator.html":"what size air conditioner ac size",
+"recipe-scaler.html":"scale recipe servings",
+"cooking-measurement-converter.html":"cups grams tablespoons",
+"recipe-cost-calculator.html":"recipe cost per serving",
+"word-counter.html":"word count character count",
+"readability-checker.html":"reading level flesch score",
+"typing-speed-test.html":"wpm words per minute typing",
+"qr-code-generator.html":"qr code",
+"password-checker.html":"strong password password generator",
+"discount-calculator.html":"sale price percent off",
+"unit-price-comparator.html":"price per ounce cheaper per unit",
+"pet-age-calculator.html":"dog years cat years"
+};
+var SEARCH_INDEX=null;
+var SEARCH_EXACT=null;
+function searchNorm(s){return (s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim();}
+function searchWords(s){return searchNorm(s).split(" ").filter(function(w){return w.length>1;});}
+function buildSearchIndex(){
+if(SEARCH_INDEX){return SEARCH_INDEX;}
+SEARCH_INDEX=[];
+SEARCH_EXACT=Object.create(null);
+document.querySelectorAll(".tc").forEach(function(card){
+var sec=card.closest(".cat-section");
+var titleEl=card.querySelector(".tc-name");
+var href=(card.getAttribute("href")||"").replace(/^\//,"");
+var catName=sec&&sec.querySelector(".cat-title")?sec.querySelector(".cat-title").textContent:"";
+var catSlug=sec&&sec.dataset.cat?sec.dataset.cat:"";
+var words=searchWords([titleEl?titleEl.textContent:"",card.getAttribute("data-name")||"",catName,catSlug,SEARCH_ALIASES[href]||""].join(" "));
+words.forEach(function(w){SEARCH_EXACT[w]=true;});
+SEARCH_INDEX.push({el:card,words:words,feedback:card.getAttribute("data-cat")==="feedback"});
+});
+return SEARCH_INDEX;
+}
+function tokenHits(word,token,exact){
+if(word===token){return true;}
+if(!exact){return word.lastIndexOf(token,0)===0;}
+return word===token+"s"||word===token+"es"||word===token+"ed"||word===token+"ing"||word===token+"er"||word===token+"ers";
+}
+function countText(tools,links,verb){
+if(!tools&&!links){return verb==="match"?"No featured tools match":"No featured tools shown";}
+var segs=[];
+if(tools){segs.push(tools+" featured tool"+(tools===1?"":"s"));}
+if(links){segs.push(links+" support link"+(links===1?"":"s"));}
+var end;
+if(verb==="available"){end="available";}
+else if(verb==="shown"){end="shown";}
+else{end=(tools+links===1)?"matches":"match";}
+return segs.join(" and ")+" "+end;
+}
+function setCount(text){document.getElementById("searchCount").textContent=text;}
+function setActiveTab(cat){document.querySelectorAll(".cat-tab").forEach(function(t){t.classList.toggle("active",t.dataset.cat===cat);});}
+function filterCat(cat,btn){btn=btn||document.querySelector('.cat-tab[data-cat="'+cat+'"]');
+var input=document.getElementById("searchInput");
+if(input){input.value="";}
+document.querySelectorAll(".cat-tab").forEach(function(t){t.classList.toggle("active",t===btn);});
 document.querySelectorAll(".cat-section").forEach(function(s){s.classList.toggle("hidden",cat!=="all"&&s.dataset.cat!==cat);});
 document.querySelectorAll(".tc").forEach(function(c){c.classList.remove("hidden");});
-updateCount();
+document.getElementById("noResults").classList.remove("show");
+if(btn&&btn.scrollIntoView){btn.scrollIntoView({block:"nearest",inline:"nearest"});}
+if(cat==="all"){setCount(countText(SITE_TOOLS,2,"shown"));return;}
+var tools=document.querySelectorAll(".cat-section:not(.hidden) .tc:not([data-cat='feedback'])").length;
+var links=document.querySelectorAll(".cat-section:not(.hidden) .tc[data-cat='feedback']").length;
+setCount(countText(tools,links,"shown"));
 }
 function doSearch(q){
-q=q.toLowerCase().trim();
+var input=document.getElementById("searchInput");
+var value=typeof q==="string"?q:(input?input.value:"");
+var tokens=searchWords(value);
+var items=buildSearchIndex();
+var noResults=document.getElementById("noResults");
+if(!tokens.length){
+items.forEach(function(i){i.el.classList.remove("hidden");});
 document.querySelectorAll(".cat-section").forEach(function(s){s.classList.remove("hidden");});
-var found=0;
-document.querySelectorAll(".tc").forEach(function(c){
-var match=!q||(c.dataset.name||"").toLowerCase().includes(q);
-c.classList.toggle("hidden",!match);
-if(match)found++;
+noResults.classList.remove("show");
+setActiveTab("all");
+setCount(DEFAULT_COUNT);
+return;
+}
+setActiveTab("all");
+var tools=0;
+var links=0;
+items.forEach(function(item){
+var ok=tokens.every(function(token){
+var exact=!!SEARCH_EXACT[token];
+return item.words.some(function(w){return tokenHits(w,token,exact);});
+});
+item.el.classList.toggle("hidden",!ok);
+if(ok){if(item.feedback){links++;}else{tools++;}}
 });
 document.querySelectorAll(".cat-section").forEach(function(s){
 s.classList.toggle("hidden",s.querySelectorAll(".tc:not(.hidden)").length===0);
 });
-document.getElementById("noResults").classList.toggle("show",found===0&&q.length>0);
-updateCount();
+noResults.classList.toggle("show",tools+links===0);
+setCount(countText(tools,links,"match"));
 }
-function updateCount(){
-var v=document.querySelectorAll(".tc:not(.hidden):not([data-cat='feedback'])").length;
-document.getElementById("searchCount").textContent=v+" free tool"+(v!==1?"s":"")+" available";
+function escapeSearch(e){
+if(e.key!=="Escape"&&e.keyCode!==27){return;}
+var input=document.getElementById("searchInput");
+if(!input||!input.value){return;}
+e.preventDefault();
+input.value="";
+doSearch("");
 }
 window.addEventListener("scroll",function(){document.getElementById("topnav").style.borderBottomColor=window.scrollY>50?"#2a2a2a":"var(--border)";});
-updateCount();
+buildSearchIndex();
+setActiveTab("all");
+setCount(DEFAULT_COUNT);
+var searchInput=document.getElementById("searchInput");
+if(searchInput){searchInput.addEventListener("keydown",escapeSearch);}
+document.querySelectorAll(".cat-tab").forEach(function(t){t.addEventListener("focus",function(){if(!t.matches(":focus-visible")){return;}t.scrollIntoView({block:"nearest",inline:"nearest"});});});
 </script>
 <script>
 (function(){

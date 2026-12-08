@@ -16,7 +16,7 @@
 <meta name="description" content="Create a professional freelance proposal in 2 minutes. Free, no login required. Download as PDF."/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--teal:#0d9488;--teal2:#ccfbf1}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--teal:#0d9488;--teal2:#ccfbf1}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.95);position:sticky;top:0;z-index:50}
 .logo{font-size:20px;font-weight:900;color:var(--white);text-decoration:none}.logo span{color:var(--yellow)}
@@ -38,7 +38,7 @@ textarea{resize:vertical}
 .add-btn:hover{border-color:#555;color:var(--white)}
 .line-row{display:grid;grid-template-columns:1fr 60px 90px 80px 28px;gap:6px;margin-bottom:6px;align-items:center}
 .line-row input{margin-bottom:0}
-.remove-btn{background:transparent;border:none;color:#444;cursor:pointer;font-size:18px;line-height:1;transition:color 0.2s}
+.remove-btn{background:transparent;border:none;color:#8a8a8a;cursor:pointer;font-size:18px;line-height:1;transition:color 0.2s}
 .remove-btn:hover{color:var(--coral)}
 .line-hdr{display:grid;grid-template-columns:1fr 60px 90px 80px 28px;gap:6px;margin-bottom:6px}
 .line-hdr span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
@@ -81,6 +81,7 @@ textarea{resize:vertical}
 .doc-terms-text{font-size:12px;color:#64748b;line-height:1.5;white-space:pre-line}
 .doc-footer{text-align:center;padding:14px;border-top:1px solid #e2e8f0;font-size:12px;color:#94a3b8;font-family:system-ui,sans-serif}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.preview-panel{display:none}.row{grid-template-columns:1fr}}
+input::placeholder,textarea::placeholder{color:#a3a3a3;opacity:1}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
@@ -96,22 +97,27 @@ textarea{resize:vertical}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Proposal Generator — DIY9lives"/>
 <meta name="twitter:description" content="Create a professional freelance proposal in 2 minutes. Free, no login required. Download as PDF."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Proposal Generator","url":"https://www.diy9lives.com/proposal.html","description":"Create a professional freelance proposal in 2 minutes. Free, no login required. Download as PDF.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Proposal Generator","item":"https://www.diy9lives.com/proposal.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/proposal.html","mainEntity":[{"@type":"Question","name":"How long should a proposal be?","acceptedAnswer":{"@type":"Answer","text":"One page for work under about $10,000. The client is deciding whether to trust you, and a five-page document rarely changes that decision."}},{"@type":"Question","name":"Should I itemise the price?","acceptedAnswer":{"@type":"Answer","text":"Only if the client needs to remove something. Itemising invites comparison shopping on each line; a single project fee invites a decision on the outcome."}},{"@type":"Question","name":"What deposit is normal?","acceptedAnswer":{"@type":"Answer","text":"Between a third and a half for most freelance work. The point is to cover your costs if the project stalls, not to fund the whole job up front."}},{"@type":"Question","name":"Do I need a contract as well?","acceptedAnswer":{"@type":"Answer","text":"Yes, for anything substantial. A signed proposal with scope, price, payment terms and a validity date is a reasonable starting point, but it is not a substitute for advice on your own situation."}},{"@type":"Question","name":"Can I reuse a proposal?","acceptedAnswer":{"@type":"Answer","text":"Reuse the structure, rewrite the scope. A proposal that still mentions the last client's deliverables is the fastest way to lose the next one."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
-<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary">
   <a class="logo" href="/">DIY<span>9</span>lives</a>
   <a class="back" href="/">← Back to all tools</a>
 </nav>
+<main id="main">
 <div class="wrap">
   <!-- FORM -->
   <div class="form-panel">
@@ -120,28 +126,28 @@ textarea{resize:vertical}
     <div class="step">
       <div class="step-title"><span class="step-num">1</span> Your Info</div>
       <div class="row">
-        <div><label>Your name</label><input id="yourName" placeholder="Jane Smith" oninput="render()"/></div>
-        <div><label>Your email</label><input id="yourEmail" placeholder="jane@example.com" oninput="render()"/></div>
+        <div><label for="yourName">Your name</label><input id="yourName" placeholder="Jane Smith" oninput="render()"/></div>
+        <div><label for="yourEmail">Your email</label><input id="yourEmail" placeholder="jane@example.com" oninput="render()"/></div>
       </div>
-      <label>Phone (optional)</label><input id="yourPhone" placeholder="+1 (555) 000-0000" oninput="render()"/>
+      <label for="yourPhone">Phone (optional)</label><input id="yourPhone" placeholder="+1 (555) 000-0000" oninput="render()"/>
     </div>
 
     <div class="step">
       <div class="step-title"><span class="step-num">2</span> Client Info</div>
       <div class="row">
-        <div><label>Client name</label><input id="clientName" placeholder="John Doe" oninput="render()"/></div>
-        <div><label>Company (optional)</label><input id="clientCompany" placeholder="Acme Corp" oninput="render()"/></div>
+        <div><label for="clientName">Client name</label><input id="clientName" placeholder="John Doe" oninput="render()"/></div>
+        <div><label for="clientCompany">Company (optional)</label><input id="clientCompany" placeholder="Acme Corp" oninput="render()"/></div>
       </div>
-      <label>Client email</label><input id="clientEmail" placeholder="john@company.com" oninput="render()"/>
+      <label for="clientEmail">Client email</label><input id="clientEmail" placeholder="john@company.com" oninput="render()"/>
     </div>
 
     <div class="step">
       <div class="step-title"><span class="step-num">3</span> Project</div>
-      <label>Project title</label><input id="projectTitle" placeholder="Website Redesign for Acme Corp" oninput="render()"/>
-      <label>Description</label><textarea id="projectDesc" rows="3" placeholder="What's included in this project..." oninput="render()"></textarea>
+      <label for="projectTitle">Project title</label><input id="projectTitle" placeholder="Website Redesign for Acme Corp" oninput="render()"/>
+      <label for="projectDesc">Description</label><textarea id="projectDesc" rows="3" placeholder="What's included in this project..." oninput="render()"></textarea>
       <div class="row">
-        <div><label>Issue date</label><input id="issueDate" type="date" oninput="render()"/></div>
-        <div><label>Valid until</label><input id="dueDate" type="date" oninput="render()"/></div>
+        <div><label for="issueDate">Issue date</label><input id="issueDate" type="date" oninput="render()"/></div>
+        <div><label for="dueDate">Valid until</label><input id="dueDate" type="date" oninput="render()"/></div>
       </div>
     </div>
 
@@ -151,23 +157,23 @@ textarea{resize:vertical}
       <div id="lineItems"></div>
       <button class="add-btn" onclick="addLine()">+ Add line item</button>
       <div class="row" style="margin-top:8px">
-        <div><label>Tax rate (%)</label><input id="taxRate" type="number" value="0" min="0" oninput="render()"/></div>
-        <div><label>Deposit required (%)</label><input id="depositPct" type="number" value="50" min="0" max="100" oninput="render()"/></div>
+        <div><label for="taxRate">Tax rate (%)</label><input id="taxRate" type="number" value="0" min="0" oninput="render()"/></div>
+        <div><label for="depositPct">Deposit required (%)</label><input id="depositPct" type="number" value="50" min="0" max="100" oninput="render()"/></div>
       </div>
       <div class="total-box" id="totalBox" style="display:none">
         <div class="total-row"><span>Subtotal</span><span id="tSub">-</span></div>
         <div class="total-row" id="tTaxRow" style="display:none"><span>Tax</span><span id="tTax">-</span></div>
-        <div class="total-final"><span>Total</span><span id="tTotal">-</span></div>
+        <div class="total-final"><span>Total</span><span id="tTotal" role="status" aria-live="polite">-</span></div>
         <div class="total-row" id="tDepRow" style="display:none"><span id="tDepLabel">Deposit due now</span><span id="tDep">-</span></div>
       </div>
     </div>
 
     <div class="step">
       <div class="step-title"><span class="step-num">5</span> Terms & Notes</div>
-      <label>Payment terms</label>
+      <label for="terms">Payment terms</label>
       <textarea id="terms" rows="3" oninput="render()">Payment due within 14 days of invoice.
 Late payments subject to 1.5% monthly interest.</textarea>
-      <label>Additional notes</label>
+      <label for="notes">Additional notes</label>
       <textarea id="notes" rows="2" placeholder="Anything else the client should know..." oninput="render()"></textarea>
     </div>
 
@@ -190,17 +196,17 @@ let lines = [{desc:'',qty:1,rate:''}];
 function addLine(){lines.push({desc:'',qty:1,rate:''});renderLines();render();}
 function removeLine(i){lines.splice(i,1);renderLines();render();}
 
+function lineAmount(l){var v=l.qty*(parseFloat(l.rate)||0);return v>0?'$'+v.toFixed(2):(l.qty===0?'$0.00':'—');}
+function paintAmounts(){lines.forEach(function(l,i){var e=document.getElementById('amt'+i);if(e){e.textContent=lineAmount(l);e.style.color=l.qty*(parseFloat(l.rate)||0)>0?'#FFE500':'#444';}});}
 function renderLines(){
   const c=document.getElementById('lineItems');
   c.innerHTML=lines.map((l,i)=>
     '<div class="line-row">'+
-    '<input placeholder="Description" value="'+esc(l.desc)+'" oninput="lines['+i+'].desc=this.value;render()"/>'+
-    '<input type="number" value="'+l.qty+'" min="1" style="text-align:center" oninput="lines['+i+'].qty=parseFloat(this.value)||1;render()"/>'+
-    '<input type="number" value="'+l.rate+'" placeholder="0.00" oninput="lines['+i+'].rate=this.value;render()"/>'+
-    '<div style="font-size:13px;font-weight:600;color:'+(l.qty*(parseFloat(l.rate)||0)>0?'#FFE500':'#444')+'">'+
-      (l.qty*(parseFloat(l.rate)||0)>0?'$'+(l.qty*(parseFloat(l.rate)||0)).toFixed(2):'—')+
-    '</div>'+
-    '<button class="remove-btn" onclick="removeLine('+i+')">×</button>'+
+    '<input placeholder="Description" aria-label="Line '+(i+1)+' description" value="'+esc(l.desc)+'" oninput="lines['+i+'].desc=this.value;render()"/>'+
+    '<input type="number" aria-label="Line '+(i+1)+' quantity" value="'+l.qty+'" min="0" style="text-align:center" oninput="lines['+i+'].qty=Math.max(0,parseFloat(this.value)||0);paintAmounts();render()"/>'+
+    '<input type="number" aria-label="Line '+(i+1)+' rate" value="'+l.rate+'" placeholder="0.00" oninput="lines['+i+'].rate=this.value;paintAmounts();render()"/>'+
+    '<div id="amt'+i+'" style="font-size:13px;font-weight:600;color:'+(l.qty*(parseFloat(l.rate)||0)>0?'#FFE500':'#444')+'">'+lineAmount(l)+'</div>'+
+    '<button class="remove-btn" aria-label="Remove line item '+(i+1)+'" onclick="removeLine('+i+')">×</button>'+
     '</div>'
   ).join('');
 }
@@ -366,6 +372,7 @@ render();
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 26, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: invoice, rate calculator, freelance tax</h2><ul class="dy9-rel"><li><a href="/invoice.html">Invoice Builder</a></li><li><a href="/rate-calculator.html">Freelance Rate Calculator</a></li><li><a href="/freelance-tax-estimator.html">Freelance Tax Estimator</a></li><li><a href="/guides/freelance-taxes-and-rates.html">Freelance taxes and rates</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

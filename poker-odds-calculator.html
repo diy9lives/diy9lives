@@ -12,7 +12,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid var(--border);background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50}
 .logo{font-size:20px;font-weight:900;color:var(--white);text-decoration:none}.logo span{color:var(--yellow)}
@@ -31,9 +31,10 @@ h1{font-size:clamp(28px,5vw,48px);font-weight:900;letter-spacing:-0.03em;line-he
 .rank-btn{width:38px;height:38px;border-radius:6px;border:1px solid var(--border);background:#111;color:var(--white);cursor:pointer;font-size:13px;font-weight:700;transition:all 0.15s;display:flex;align-items:center;justify-content:center}
 .rank-btn:hover{border-color:var(--yellow)}
 .rank-btn.selected{background:var(--yellow);color:#000;border-color:var(--yellow)}
-.card-slot{width:52px;height:72px;border-radius:8px;border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);cursor:pointer;transition:all 0.2s;position:relative;font-weight:700;background:#111}
+.card-slot{width:52px;height:72px;border-radius:8px;border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);cursor:pointer;transition:all 0.2s;position:relative;font-weight:700;background:#111;padding:0;font-family:inherit;box-sizing:border-box}
 .card-slot.filled{border-style:solid;border-color:var(--yellow);background:#1a1a0a;color:var(--white);font-size:13px}
 .card-slot.red-suit{border-color:var(--coral);background:#1a0a0a;color:var(--coral)}
+.card-slot:focus-visible{box-shadow:0 0 0 3px var(--yellow)}
 .slots-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:20px}
 .res-l{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
@@ -69,22 +70,26 @@ select{display:block;width:100%;background:#111;border:1px solid var(--border);b
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Poker Odds Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate poker hand win probability, pot odds, and equity. Enter your hole cards and board cards for instant odds. Free, no login."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Poker Odds Calculator","url":"https://www.diy9lives.com/poker-odds-calculator.html","description":"Calculate poker hand win probability, pot odds, and equity. Enter your hole cards and board cards for instant odds. Free, no login.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Poker Odds Calculator","item":"https://www.diy9lives.com/poker-odds-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Primary">
   <a class="logo" href="/">DIY<span>9</span>lives</a>
   <a class="back" href="/">&#8592; All tools</a>
 </nav>
+<main id="main">
 <div class="page">
   <div class="hero">
     <div class="ey">&#9824; Poker Odds Calculator</div>
@@ -95,7 +100,7 @@ select{display:block;width:100%;background:#111;border:1px solid var(--border);b
   <div class="result-big">
     <div class="res-l">Your Win Probability</div>
     <div class="res-v" id="winPct">--</div>
-    <div style="font-size:13px;color:#666;margin-top:6px" id="resSub">Select your hole cards below to calculate</div>
+    <div style="font-size:13px;color:#9a9a9a;margin-top:6px" id="resSub">Select your hole cards below to calculate</div>
     <div class="breakdown">
       <div class="bk"><div class="bk-l">Tie</div><div class="bk-v" id="tiePct">--</div></div>
       <div class="bk"><div class="bk-l">Outs</div><div class="bk-v" id="outsCount">--</div></div>
@@ -108,27 +113,27 @@ select{display:block;width:100%;background:#111;border:1px solid var(--border);b
       <div class="card">
         <div class="ct">Your Hole Cards</div>
         <div class="slots-row" id="holeSlots">
-          <div class="card-slot" id="hole1" onclick="selectSlot('hole1')">Card 1</div>
-          <div class="card-slot" id="hole2" onclick="selectSlot('hole2')">Card 2</div>
+          <button type="button" class="card-slot" id="hole1" onclick="selectSlot('hole1')">Card 1</button>
+          <button type="button" class="card-slot" id="hole2" onclick="selectSlot('hole2')">Card 2</button>
         </div>
         <div style="margin-top:4px;font-size:11px;color:var(--muted)">Click a slot, then pick a card below</div>
-        <div style="margin-top:14px"><label>Opponents (each holding a random hand)</label><select id="opps" onchange="calcOdds()" style="background:#111;border:1px solid #222;border-radius:8px;padding:10px;color:#FAFAFA;width:100%;font-family:inherit;font-size:14px;outline:none"><option value="1" selected>1 opponent (heads-up)</option><option value="2">2 opponents</option><option value="3">3 opponents</option><option value="4">4 opponents</option><option value="5">5 opponents</option></select></div>
+        <div style="margin-top:14px"><label for="opps">Opponents (each holding a random hand)</label><select id="opps" onchange="calcOdds()" style="background:#111;border:1px solid #222;border-radius:8px;padding:10px;color:#FAFAFA;width:100%;font-family:inherit;font-size:14px;outline:none"><option value="1" selected>1 opponent (heads-up)</option><option value="2">2 opponents</option><option value="3">3 opponents</option><option value="4">4 opponents</option><option value="5">5 opponents</option></select></div>
       </div>
       <div class="card">
         <div class="ct">Board Cards (optional)</div>
         <div class="slots-row">
-          <div class="card-slot" id="board1" onclick="selectSlot('board1')">Flop 1</div>
-          <div class="card-slot" id="board2" onclick="selectSlot('board2')">Flop 2</div>
-          <div class="card-slot" id="board3" onclick="selectSlot('board3')">Flop 3</div>
-          <div class="card-slot" id="board4" onclick="selectSlot('board4')">Turn</div>
-          <div class="card-slot" id="board5" onclick="selectSlot('board5')">River</div>
+          <button type="button" class="card-slot" id="board1" onclick="selectSlot('board1')">Flop 1</button>
+          <button type="button" class="card-slot" id="board2" onclick="selectSlot('board2')">Flop 2</button>
+          <button type="button" class="card-slot" id="board3" onclick="selectSlot('board3')">Flop 3</button>
+          <button type="button" class="card-slot" id="board4" onclick="selectSlot('board4')">Turn</button>
+          <button type="button" class="card-slot" id="board5" onclick="selectSlot('board5')">River</button>
         </div>
       </div>
       <div class="card">
         <div class="ct">Pot Odds Calculator</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-          <div><label>Pot size ($)</label><input type="number" id="potSize" value="100" style="background:#111;border:1px solid #222;border-radius:8px;padding:10px;color:#FAFAFA;width:100%;font-family:inherit;font-size:14px;outline:none" oninput="calcPotOdds()"/></div>
-          <div><label>Bet to call ($)</label><input type="number" id="betCall" value="30" style="background:#111;border:1px solid #222;border-radius:8px;padding:10px;color:#FAFAFA;width:100%;font-family:inherit;font-size:14px;outline:none" oninput="calcPotOdds()"/></div>
+          <div><label for="potSize">Pot size ($)</label><input type="number" id="potSize" value="100" style="background:#111;border:1px solid #222;border-radius:8px;padding:10px;color:#FAFAFA;width:100%;font-family:inherit;font-size:14px;outline:none" oninput="calcPotOdds()"/></div>
+          <div><label for="betCall">Bet to call ($)</label><input type="number" id="betCall" value="30" style="background:#111;border:1px solid #222;border-radius:8px;padding:10px;color:#FAFAFA;width:100%;font-family:inherit;font-size:14px;outline:none" oninput="calcPotOdds()"/></div>
         </div>
         <div id="potOddsResult" style="font-size:13px;color:#888;background:#111;border-radius:8px;padding:12px;line-height:1.7"></div>
       </div>
@@ -148,10 +153,10 @@ select{display:block;width:100%;background:#111;border:1px solid var(--border);b
         </div>
         <label>Rank</label>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
-          <button class="rank-btn" onclick="pickCard('A')">A</button>
-          <button class="rank-btn" onclick="pickCard('K')">K</button>
-          <button class="rank-btn" onclick="pickCard('Q')">Q</button>
-          <button class="rank-btn" onclick="pickCard('J')">J</button>
+          <button class="rank-btn" aria-label="Ace" onclick="pickCard('A')">A</button>
+          <button class="rank-btn" aria-label="King" onclick="pickCard('K')">K</button>
+          <button class="rank-btn" aria-label="Queen" onclick="pickCard('Q')">Q</button>
+          <button class="rank-btn" aria-label="Jack" onclick="pickCard('J')">J</button>
           <button class="rank-btn" onclick="pickCard('T')">10</button>
           <button class="rank-btn" onclick="pickCard('9')">9</button>
           <button class="rank-btn" onclick="pickCard('8')">8</button>
@@ -161,7 +166,7 @@ select{display:block;width:100%;background:#111;border:1px solid var(--border);b
           <button class="rank-btn" onclick="pickCard('4')">4</button>
           <button class="rank-btn" onclick="pickCard('3')">3</button>
           <button class="rank-btn" onclick="pickCard('2')">2</button>
-          <button class="rank-btn" onclick="clearSlot()" style="background:#1a0a0a;border-color:#FF4D4D;color:#FF4D4D">&#10005;</button>
+          <button class="rank-btn" aria-label="Clear selected card slot" onclick="clearSlot()" style="background:#1a0a0a;border-color:#FF4D4D;color:#FF4D4D">&#10005;</button>
         </div>
       </div>
       <div class="card">
@@ -470,6 +475,7 @@ calcPotOdds();
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: percentage, gambling odds, probability</h2><ul class="dy9-rel"><li><a href="/gambling-odds-calculator.html">Gambling Odds Calculator</a></li><li><a href="/percentage-calculator.html">Percentage Calculator</a></li><li><a href="/tip-calculator.html">Tip Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>

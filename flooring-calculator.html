@@ -11,7 +11,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5009982929504195" crossorigin="anonymous"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851;--blue:#3b82f6}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851;--blue:#3b82f6}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:860px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:36px}
@@ -24,18 +24,21 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
 .gap{margin-bottom:14px}
 label{display:block;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:5px}
-input,select,textarea{display:block;width:100%;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;outline:none;transition:border-color 0.2s}
+input,select,textarea{display:block;width:100%;min-height:44px;background:#111;border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--white);font-family:inherit;font-size:14px;transition:border-color 0.2s}
 input:focus,select:focus,textarea:focus{border-color:var(--yellow)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--yellow);outline-offset:1px}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
 .check{display:flex;align-items:center;gap:10px;margin-top:14px}
 .check input{width:18px;height:18px;accent-color:#FFE500;display:inline-block;padding:0}
 .check label{margin:0;text-transform:none;letter-spacing:0;font-size:13px;color:#ccc;font-weight:600}
 .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.tabbtn{flex:1;background:#111;border:1px solid var(--border);color:#888;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+.tabbtn{flex:1;background:#111;border:1px solid var(--border);color:#888;padding:10px;min-height:44px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
 .tabbtn.active{background:var(--yellow);color:#000;border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:28px;text-align:center;margin-bottom:16px}
 .rl{font-size:11px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .rv{font-size:46px;font-weight:900;color:var(--yellow);letter-spacing:-0.03em;line-height:1.1}
-.rs{font-size:13px;color:#777;margin-top:8px}
+.rs{font-size:13px;color:#999;margin-top:8px}
 .bkd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
 .bkd.c3{grid-template-columns:repeat(3,1fr)}
 .bkd.c4{grid-template-columns:repeat(4,1fr)}
@@ -46,8 +49,8 @@ table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
 th{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);text-align:left;padding:8px 6px;font-weight:700;border-bottom:1px solid var(--border)}
 td{padding:9px 6px;border-top:1px solid #1b1b1b}
 .room-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:10px;align-items:center}
-.rmbtn{background:#1a1010;border:1px solid #3a1010;color:var(--coral);width:38px;height:38px;border-radius:8px;cursor:pointer;font-size:16px;font-family:inherit}
-.addbtn{background:#111;border:1px dashed var(--border);color:var(--yellow);width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px}
+.rmbtn{background:#1a1010;border:1px solid #3a1010;color:var(--coral);width:44px;height:44px;border-radius:8px;cursor:pointer;font-size:16px;font-family:inherit;display:flex;align-items:center;justify-content:center}
+.addbtn{background:#111;border:1px dashed var(--border);color:var(--yellow);width:100%;min-height:44px;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px}
 .btn{width:100%;padding:13px;border-radius:10px;border:none;background:var(--yellow);color:#000;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;margin-top:12px}
 .green{color:var(--green)}.yellow{color:var(--yellow)}
 .tips{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;margin-top:14px}
@@ -61,6 +64,57 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 .prose ul{margin:0 0 10px 20px;color:#aaa;font-size:14px;line-height:1.75}
 .prose a{color:#FFE500}
 .prose strong{color:#fff}
+.result-hint{font-size:12px;color:#999;margin-top:12px;line-height:1.6;max-width:520px;margin-left:auto;margin-right:auto}
+.mat-h{font-size:12px;font-weight:800;color:#ddd;margin:18px 0 6px}
+.mat-table{width:100%;border-collapse:collapse;font-size:13px;margin:0}
+.mat-table th{text-align:left;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 0 8px;border-bottom:1px solid var(--border)}
+.mat-table td{padding:10px 0;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.mat-table tr:last-child td{border-bottom:none}
+.mat-table th:last-child,.mat-table td:last-child{text-align:right;padding-left:12px}
+.mat-table td:not(:last-child){padding-right:12px}
+.mat-qty{display:block;font-size:15px;font-weight:800;color:var(--yellow)}
+.mat-sub{display:block;font-size:11px;color:#999;font-weight:400;margin-top:3px;line-height:1.5}
+.mat-cost{font-size:12px;color:#999;margin-top:12px;line-height:1.6}
+.mat-note{font-size:11px;color:#999;line-height:1.7;margin-top:12px}
+.mat-error{display:none;background:#1a0a0a;border:1px solid #ff4d4d55;color:#ff9a9a;border-radius:8px;padding:12px;font-size:12px;line-height:1.6;margin-bottom:12px}
+.mat-error.show{display:block}
+.mat-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.mat-btn{flex:1 1 150px;min-height:44px;padding:10px 16px;border-radius:8px;background:transparent;border:1px solid var(--border);color:var(--white);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s}
+.mat-btn:hover:not(:disabled){border-color:#555}
+.mat-btn-primary{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+.mat-btn-primary:hover:not(:disabled){border-color:var(--yellow);filter:brightness(0.92)}
+.mat-btn:disabled{opacity:0.45;cursor:not-allowed}
+.mat-feedback{font-size:12px;margin-top:10px;min-height:16px;color:#888;line-height:1.6}
+.mat-feedback.ok{color:var(--green)}
+.mat-feedback.err{color:var(--coral)}
+#printSheet{display:none}
+@page{size:letter portrait;margin:0.6in}
+@media print{
+html,body{background:#fff!important;color:#111!important;font-size:11pt;line-height:1.45;min-height:0}
+body>*{display:none!important}
+#printSheet{display:block!important;max-width:100%;margin:0;padding:0;background:#fff;color:#111;font-family:system-ui,-apple-system,sans-serif;font-size:11pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printSheet .ps-head{border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:16px}
+#printSheet .ps-brand{font-size:16pt;font-weight:900;letter-spacing:-0.02em;color:#111}
+#printSheet .ps-brand span{background:#FFE500;padding:0 3px;border-radius:3px;color:#111}
+#printSheet .ps-title{font-size:13pt;font-weight:800;margin-top:6px;color:#111}
+#printSheet .ps-date{font-size:9pt;color:#333;margin-top:4px}
+#printSheet .ps-block{font-size:10pt;color:#222;line-height:1.5;margin-bottom:8px}
+#printSheet .ps-block h2,#printSheet h2{font-size:8.5pt;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#111;margin:0 0 6px;padding:0;border:0;page-break-after:avoid;break-after:avoid}
+#printSheet .ps-block ul,#printSheet ul{margin:0;padding-left:18px}
+#printSheet .ps-block li,#printSheet li{margin-bottom:3px;page-break-inside:avoid;break-inside:avoid}
+#printSheet table{width:100%;border-collapse:collapse;font-size:10pt}
+#printSheet thead{display:table-header-group}
+#printSheet tr{page-break-inside:avoid;break-inside:avoid}
+#printSheet thead th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1.5px solid #111;padding:6px 8px;color:#111;font-weight:800}
+#printSheet tbody th{text-align:left;font-weight:700;border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;width:32%;font-size:10pt;color:#111}
+#printSheet tbody td{border-bottom:1px solid #ccc;padding:7px 8px;vertical-align:top;color:#111}
+#printSheet .ps-qty{display:block;font-weight:800}
+#printSheet .ps-sub{display:block;font-size:9pt;color:#333;margin-top:2px}
+#printSheet .ps-cost{font-size:9pt;font-weight:700;margin-top:8px}
+#printSheet .ps-empty{font-size:11pt;font-weight:700;color:#111}
+#printSheet .ps-foot{font-size:8pt;color:#333;line-height:1.45;border-top:1px solid #999;padding-top:8px;margin-top:10px}
+#printSheet .ps-block:last-child{margin-bottom:0;padding-bottom:0}
+}
 @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.bkd,.bkd.c3,.bkd.c4{grid-template-columns:1fr 1fr}.room-row{grid-template-columns:1fr 1fr auto}.room-row input:first-child{grid-column:1/-1}}
 </style>
 <style id="dy9-info-css">.dy9-info{max-width:860px;margin:8px auto 0;padding:0 24px 8px;font-family:system-ui,-apple-system,sans-serif}.dy9-info .dy9-card{background:#141414;border:1px solid #222;border-radius:14px;padding:24px;margin-bottom:14px}.dy9-info h2{font-size:18px;font-weight:800;color:#fff;margin:0 0 12px;line-height:1.3}.dy9-info h3{font-size:14px;font-weight:700;color:#fff;margin:18px 0 4px;line-height:1.4}.dy9-info p{font-size:14px;line-height:1.75;margin:0 0 10px;color:#aaa}.dy9-info ul{margin:0 0 10px 20px;font-size:14px;line-height:1.75;color:#aaa}.dy9-info a{color:#FFE500;text-decoration:none}.dy9-info a:hover{text-decoration:underline}.dy9-info .dy9-rel{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.dy9-info .dy9-rel a{display:inline-block;background:#111;border:1px solid #222;border-radius:8px;padding:8px 12px;font-size:13px;color:#ddd}.dy9-info .dy9-shot figure{margin:0 0 14px}.dy9-info .dy9-shot img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info .dy9-shot figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.55}.dy9-info .dy9-shot ol{margin:0 0 4px 20px}.dy9-info .dy9-shot li{margin-bottom:8px}.dy9-info table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 14px}.dy9-info th,.dy9-info td{text-align:left;padding:7px 6px;border-top:1px solid #2a2a2a;vertical-align:top}.dy9-info th{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#888;font-weight:700}.dy9-info img{display:block;width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-info figure{margin:0 0 14px}.dy9-info figcaption{font-size:12px;color:#888;margin-top:8px;line-height:1.6}</style>
@@ -76,24 +130,29 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Flooring Calculator — How Many Boxes Do I Need? | DIY9lives"/>
 <meta name="twitter:description" content="Calculate how many boxes of flooring you need for one or more rooms, including waste for cuts and layout. Estimates cost too. Free, no login."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-09","name":"Flooring Calculator","url":"https://www.diy9lives.com/flooring-calculator.html","description":"Calculate how many boxes of flooring you need for one or more rooms, including waste for cuts and layout. Estimates cost too. Free, no login.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Flooring Calculator","item":"https://www.diy9lives.com/flooring-calculator.html"}]}]}</script>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-12-03","name":"Flooring Calculator","url":"https://www.diy9lives.com/flooring-calculator.html","description":"Calculate how many boxes of flooring you need for one or more rooms, including waste for cuts and layout. Estimates cost too. Free, no login.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Flooring Calculator","item":"https://www.diy9lives.com/flooring-calculator.html"}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.97);position:sticky;top:0;z-index:50;backdrop-filter:blur(12px)">
+<a class="skip" href="#main">Skip to main content</a>
+<section id="printSheet"></section>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:#0a0a0a;position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
-<nav aria-label="Breadcrumb" style="font-size:12px;color:#666;margin:0 0 16px"><a href="/" style="color:#666;text-decoration:none">Home</a> <span style="color:#444">/</span> <span style="color:#999">Flooring Calculator</span></nav>
+<nav aria-label="Breadcrumb" style="font-size:12px;color:#9a9a9a;margin:0 0 16px"><a href="/" style="color:#9a9a9a;text-decoration:none">Home</a> <span style="color:#9a9a9a">/</span> <span style="color:#999">Flooring Calculator</span></nav>
 
 <div class="hero"><div class="ey">Flooring Calculator</div><h1>How many boxes<br>of flooring?</h1><p class="sub">Add your rooms, pick a layout for waste, and see exactly how many boxes to buy and what it'll cost.</p></div>
 
@@ -106,16 +165,16 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <div class="card">
   <div class="ct">&#129529; Waste, boxes &amp; price</div>
   <label>Extra for cuts and waste (%)</label>
-  <div class="tabs">
-    <button class="tabbtn wbtn" data-w="5">5% &middot; simple</button>
-    <button class="tabbtn wbtn" data-w="10">10% &middot; straight</button>
-    <button class="tabbtn wbtn" data-w="15">15% &middot; diagonal</button>
-    <button class="tabbtn wbtn" data-w="20">20% &middot; pattern</button>
+  <div class="tabs" role="group" aria-label="Waste allowance">
+    <button class="tabbtn wbtn" data-w="5" aria-pressed="false">5% &middot; simple</button>
+    <button class="tabbtn wbtn" data-w="10" aria-pressed="true">10% &middot; straight</button>
+    <button class="tabbtn wbtn" data-w="15" aria-pressed="false">15% &middot; diagonal</button>
+    <button class="tabbtn wbtn" data-w="20" aria-pressed="false">20% &middot; pattern</button>
   </div>
   <div class="grid3">
-    <div><label>Waste %</label><input type="number" id="waste" value="10" oninput="calc()"/></div>
-    <div><label>Sq ft per box</label><input type="number" id="cover" value="20" step="0.1" oninput="calc()"/></div>
-    <div><label>Price per sq ft ($)</label><input type="number" id="price" value="3.00" step="0.01" oninput="calc()"/></div>
+    <div><label for="waste">Waste %</label><input type="number" id="waste" value="10" aria-describedby="matError" oninput="calc()"/></div>
+    <div><label for="cover">Sq ft per box</label><input type="number" id="cover" value="20" step="0.1" aria-describedby="matError" oninput="calc()"/></div>
+    <div><label for="price">Price per sq ft ($)</label><input type="number" id="price" value="3.00" step="0.01" aria-describedby="matError" oninput="calc()"/></div>
   </div>
 </div>
 
@@ -123,11 +182,27 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
   <div class="rl">Boxes to buy</div>
   <div class="rv" id="boxVal">--</div>
   <div class="rs" id="boxSub">--</div>
+  <div class="result-hint">These results use the room list and the box settings below. Change a room, the waste, the square feet per box or the price and the boxes, cost and materials list update.</div>
   <div class="bkd c3">
     <div class="bk"><div class="bkl">Room area</div><div class="bkv" id="areaVal">--</div></div>
     <div class="bk"><div class="bkl">With waste</div><div class="bkv" id="wasteVal">--</div></div>
     <div class="bk"><div class="bkl">Estimated cost</div><div class="bkv" id="costVal">--</div></div>
   </div>
+</div>
+
+<div class="card" id="matCard">
+  <div class="ct">&#128230; Materials to Buy</div>
+  <div id="matError" role="alert" class="mat-error"></div>
+  <div id="matTableWrap"></div>
+  <div id="matCheck"></div>
+  <div id="matCost" class="mat-cost"></div>
+  <div id="matDetail"></div>
+  <div id="matNote" class="mat-note"></div>
+  <div class="mat-actions">
+    <button id="matPrint" class="mat-btn" type="button">&#128424; Print Materials List</button>
+    <button id="matCopy" class="mat-btn mat-btn-primary" type="button">&#128203; Copy Materials List</button>
+  </div>
+  <div id="matMsg" class="mat-feedback" role="status" aria-live="polite"></div>
 </div>
 
 <div class="tips">
@@ -139,7 +214,7 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 
 </div>
 <section class="dy9-info"><div class="dy9-card dy9-shot"><h2>From a room list to boxes</h2>
-<figure><img src="/img/screens/flooring-calculator.webp" width="1000" height="313" loading="lazy" decoding="async" alt="A 16 x 14 ft living room and a 12 x 4 ft hallway, 10% waste, 20 sq ft per box at $3.00."><figcaption>A 16 x 14 ft living room and a 12 x 4 ft hallway, 10% waste, 20 sq ft per box at $3.00. Screenshot captured November 9, 2026 from this page.</figcaption></figure>
+<figure><img src="/img/screens/flooring-calculator.webp" width="1000" height="2424" loading="lazy" decoding="async" alt="Flooring calculator showing 15 boxes for a 16 x 14 ft living room and a 12 x 4 ft hallway, 10% waste, 20 sq ft per box at $3.00."><figcaption>A 16 x 14 ft living room and a 12 x 4 ft hallway, 10% waste, 20 sq ft per box at $3.00: 15 boxes. Screenshot captured December 3, 2026 from this page.</figcaption></figure>
 <ol><li>Add each room with its length and width. The page totals the area, so an L-shaped room should be split into rectangles.</li><li>Set the waste percentage. Five percent suits a simple straight lay; 10% is safer for doorways, angles and a first installation.</li><li>Enter the square feet per box and the price per square foot. The box count rounds up, because you cannot buy a partial box.</li><li>Read the spare square footage. Keep one extra box for a repair; a discontinued lot is hard to match later.</li></ol></div>
 
 <div class="dy9-card"><h2>How to use this calculator</h2>
@@ -176,54 +251,150 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <ul>
 <li><a href="https://www.epa.gov/lead/renovation-repair-and-painting-program" target="_blank" rel="noopener">EPA Renovation, Repair and Painting program</a>. Pulling up old flooring in a pre-1978 house can release lead dust. The square footage does not cover that risk.</li>
 </ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>. Always order from the coverage printed on the carton you are buying.</p></div>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 3, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>. Always order from the coverage printed on the carton you are buying.</p></div>
 
 <div class="dy9-card"><h2>What the flooring estimate cannot see</h2>
 <p>Waste depends on the layout, not just the room shape. Diagonal runs, herringbone, many doorways and narrow last rows all raise the percentage. The calculator does not include underlayment, trim, thresholds or the cost of levelling a floor. Keep one extra box; a discontinued lot is much harder to match than a leftover box is to store.</p></div>
 
 <div class="dy9-card"><h2>Related tools and guides</h2><ul class="dy9-rel"><li><a href="/guides/home-project-quantities.html">Home project quantities</a></li><li><a href="/unit-price-comparator.html">Unit Price Comparator</a></li><li><a href="/paint-calculator.html">Paint Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/how-much-flooring-should-i-buy.html">How much flooring</a></li><li><a href="/drywall-calculator.html">Drywall Calculator</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#999;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 <script>
-function num(id){ return parseFloat(document.getElementById(id).value)||0; }
+var lastCalc = null;
+
+function parseNum(v){
+  var s = String(v == null ? '' : v).trim();
+  if (s === '') return NaN;
+  var n = parseFloat(s);
+  return isFinite(n) ? n : NaN;
+}
+
+function fmt(n){
+  return String(parseFloat(n.toFixed(2)));
+}
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 function addRoom(name,l,w){
   var wrap=document.createElement('div');
   wrap.className='room-row';
-  var n=document.createElement('input'); n.type='text'; n.placeholder='Room name'; n.value=name||'';
-  var a=document.createElement('input'); a.type='number'; a.placeholder='Length ft'; a.value=(l===undefined?'':l);
-  var b=document.createElement('input'); b.type='number'; b.placeholder='Width ft'; b.value=(w===undefined?'':w);
-  var x=document.createElement('button'); x.className='rmbtn'; x.textContent='\u00d7';
+  var n=document.createElement('input'); n.type='text'; n.placeholder='Room name'; n.setAttribute('aria-label','Room name'); n.value=name||'';
+  var a=document.createElement('input'); a.type='number'; a.placeholder='Length ft'; a.setAttribute('aria-label','Length (ft)'); a.setAttribute('aria-describedby','matError'); a.value=(l===undefined?'':l);
+  var b=document.createElement('input'); b.type='number'; b.placeholder='Width ft'; b.setAttribute('aria-label','Width (ft)'); b.setAttribute('aria-describedby','matError'); b.value=(w===undefined?'':w);
+  var x=document.createElement('button'); x.className='rmbtn'; x.type='button'; x.setAttribute('aria-label','Remove '+(name||'this room')); x.textContent='\u00d7';
   n.addEventListener('input',calc);
   a.addEventListener('input',calc);
   b.addEventListener('input',calc);
-  x.addEventListener('click',function(){ wrap.remove(); calc(); });
+  x.addEventListener('click',function(){
+    var hadKeyboardFocus = x.matches(':focus-visible');
+    wrap.remove(); calc();
+    if (hadKeyboardFocus) {
+      var next = document.querySelector('#roomList .room-row input') || document.getElementById('addRoomBtn');
+      if (next) { next.focus(); }
+    }
+  });
   wrap.appendChild(n); wrap.appendChild(a); wrap.appendChild(b); wrap.appendChild(x);
   document.getElementById('roomList').appendChild(wrap);
   calc();
 }
 function calc(){
-  var total=0;
-  var rows=document.querySelectorAll('.room-row');
-  for(var i=0;i<rows.length;i++){
-    var inp=rows[i].querySelectorAll('input');
-    total+=(parseFloat(inp[1].value)||0)*(parseFloat(inp[2].value)||0);
+  var rows = document.querySelectorAll('.room-row');
+  var rooms = [];
+  var total = 0;
+  var problem = '';
+
+  for (var i = 0; i < rows.length; i++) {
+    var inp = rows[i].querySelectorAll('input');
+    var name = String(inp[0].value || '').trim();
+    var L = parseNum(inp[1].value);
+    var W = parseNum(inp[2].value);
+    if (isNaN(L) && isNaN(W)) continue; /* empty row: nothing entered yet */
+    if (isNaN(L) || isNaN(W) || L <= 0 || W <= 0) {
+      if (isNaN(L) || L <= 0) inp[1].setAttribute('aria-invalid','true');
+      if (isNaN(W) || W <= 0) inp[2].setAttribute('aria-invalid','true');
+      if (!problem) problem = 'Every room row needs a length and width greater than 0, or should be removed.';
+      rooms.push({name:name, ok:false, L:L, W:W, area:0, boxes:0});
+      continue;
+    }
+    inp[1].removeAttribute('aria-invalid');
+    inp[2].removeAttribute('aria-invalid');
+    total += L * W;
+    rooms.push({name:name, ok:true, L:L, W:W, area:L * W, boxes:0});
   }
-  var waste=num('waste');
-  var withWaste=total*(1+waste/100);
-  var cover=num('cover')||20;
-  var boxes=withWaste>0 ? Math.ceil(withWaste/cover-1e-9) : 0;
-  var price=num('price');
-  var cost=boxes*cover*price;
-  document.getElementById('boxVal').textContent=boxes;
-  document.getElementById('boxSub').textContent=boxes+' box'+(boxes===1?'':'es')+' cover '+(boxes*cover).toFixed(0)+' sq ft, leaving about '+Math.max(0,boxes*cover-withWaste).toFixed(0)+' sq ft spare';
-  document.getElementById('areaVal').textContent=total.toFixed(0)+' sq ft';
-  document.getElementById('wasteVal').textContent=withWaste.toFixed(0)+' sq ft';
-  document.getElementById('costVal').textContent='$'+Math.round(cost).toLocaleString();
-  var btns=document.querySelectorAll('.wbtn');
-  for(var j=0;j<btns.length;j++){
-    btns[j].classList.toggle('active', parseFloat(btns[j].getAttribute('data-w'))===waste);
+
+  var waste = parseNum(document.getElementById('waste').value);
+  var cover = parseNum(document.getElementById('cover').value);
+  var priceRaw = parseNum(document.getElementById('price').value);
+
+  if (!problem) {
+    if (isNaN(waste) || waste < 0) problem = 'Enter a waste percentage of 0 or more.';
+    else if (isNaN(cover) || cover <= 0) problem = 'Enter the square feet per box printed on the carton, greater than 0.';
+    else if (!isNaN(priceRaw) && priceRaw < 0) problem = 'Enter a price per square foot of 0 or more.';
+    else if (rooms.length === 0) problem = 'Add a room with its length and width to build the list.';
   }
+
+  function inval(id, bad){var el = document.getElementById(id); if(!el) return; if(bad){el.setAttribute('aria-invalid','true');}else{el.removeAttribute('aria-invalid');}}
+  inval('waste', isNaN(waste) || waste < 0);
+  inval('cover', isNaN(cover) || cover <= 0);
+  inval('price', !isNaN(priceRaw) && priceRaw < 0);
+
+  var btns = document.querySelectorAll('.wbtn');
+  for (var j = 0; j < btns.length; j++) {
+    var pressed = parseFloat(btns[j].getAttribute('data-w')) === waste;
+    btns[j].classList.toggle('active', pressed);
+    btns[j].setAttribute('aria-pressed', pressed ? 'true' : 'false');
+  }
+
+  if (problem) {
+    document.getElementById('boxVal').textContent = '--';
+    document.getElementById('boxSub').textContent = problem;
+    document.getElementById('areaVal').textContent = '--';
+    document.getElementById('wasteVal').textContent = '--';
+    document.getElementById('costVal').textContent = '--';
+    lastCalc = {valid:false, problem:problem, rooms:rooms};
+    renderMaterials();
+    renderPrintSheet(lastCalc);
+    return;
+  }
+
+  var withWaste = total * (1 + waste / 100);
+  var exactBoxes = withWaste / cover;
+  var boxes = exactBoxes > 0 ? Math.ceil(exactBoxes - 1e-9) : 0;
+  var purchased = boxes * cover;
+  var leftover = Math.max(0, purchased - withWaste);
+  var priceKnown = !isNaN(priceRaw);
+  var cost = boxes * cover * (priceKnown ? priceRaw : 0);
+
+  rooms.forEach(function(r){ r.boxes = r.area * (1 + waste / 100) / cover; });
+
+  document.getElementById('boxVal').textContent = boxes;
+  document.getElementById('boxSub').textContent = boxes + ' box' + (boxes === 1 ? '' : 'es') + ' cover ' + purchased.toFixed(0) + ' sq ft, leaving about ' + leftover.toFixed(0) + ' sq ft spare';
+  document.getElementById('areaVal').textContent = total.toFixed(0) + ' sq ft';
+  document.getElementById('wasteVal').textContent = withWaste.toFixed(0) + ' sq ft';
+  document.getElementById('costVal').textContent = priceKnown ? '$' + Math.round(cost).toLocaleString() : '--';
+
+  lastCalc = {
+    valid: true,
+    problem: '',
+    rooms: rooms,
+    total: total,
+    waste: waste,
+    withWaste: withWaste,
+    cover: cover,
+    exactBoxes: exactBoxes,
+    boxes: boxes,
+    purchased: purchased,
+    leftover: leftover,
+    priceKnown: priceKnown,
+    price: priceKnown ? priceRaw : 0,
+    cost: cost
+  };
+  renderMaterials();
+  renderPrintSheet(lastCalc);
 }
+
 var wb=document.querySelectorAll('.wbtn');
 for(var k=0;k<wb.length;k++){
   wb[k].addEventListener('click',function(){
@@ -234,6 +405,211 @@ for(var k=0;k<wb.length;k++){
 document.getElementById('addRoomBtn').addEventListener('click',function(){ addRoom('',undefined,undefined); });
 addRoom('Living room',16,14);
 addRoom('Hallway',12,4);
+
+function renderMaterials(){
+  var c = lastCalc;
+  var wrap = document.getElementById('matTableWrap');
+  var check = document.getElementById('matCheck');
+  var costEl = document.getElementById('matCost');
+  var det = document.getElementById('matDetail');
+  var note = document.getElementById('matNote');
+  var err = document.getElementById('matError');
+  var printBtn = document.getElementById('matPrint');
+  var copyBtn = document.getElementById('matCopy');
+  var msg = document.getElementById('matMsg');
+
+  if (msg) { msg.className = 'mat-feedback'; msg.textContent = ''; }
+
+  if (!c || !c.valid) {
+    wrap.innerHTML = '';
+    check.innerHTML = '';
+    costEl.textContent = '';
+    det.innerHTML = '';
+    note.innerHTML = '';
+    err.className = 'mat-error show';
+    var errText = (c && c.problem) ? c.problem : 'Add a room with its length and width to build the materials list.';
+    if (err.textContent !== errText) { err.textContent = errText; }
+    printBtn.disabled = true;
+    copyBtn.disabled = true;
+    return;
+  }
+
+  err.className = 'mat-error';
+  if (err.textContent !== '') { err.textContent = ''; }
+  printBtn.disabled = false;
+  copyBtn.disabled = false;
+
+  var row = '';
+  row += '<tr><td><strong>Flooring</strong><span class="mat-sub">' + fmt(c.cover) + ' sq ft per box (as entered) &middot; ' + fmt(c.waste) + '% waste for cuts</span></td>';
+  row += '<td><span class="mat-qty">Buy ' + c.boxes + ' box' + (c.boxes === 1 ? '' : 'es') + '</span><span class="mat-sub">' + c.exactBoxes.toFixed(2) + ' boxes calculated from ' + c.withWaste.toFixed(1) + ' sq ft</span></td></tr>';
+  wrap.innerHTML = '<table class="mat-table"><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>' + row + '</tbody></table>';
+
+  var html = '<div class="mat-h">Coverage check</div><table class="mat-table"><tbody>';
+  html += '<tr><td>Net floor area</td><td>' + c.total.toFixed(0) + ' sq ft</td></tr>';
+  html += '<tr><td>With ' + fmt(c.waste) + '% waste</td><td>' + c.withWaste.toFixed(1) + ' sq ft</td></tr>';
+  html += '<tr><td>Coverage per box</td><td>' + fmt(c.cover) + ' sq ft</td></tr>';
+  html += '<tr><td>Calculated boxes</td><td>' + c.exactBoxes.toFixed(2) + '</td></tr>';
+  html += '<tr><td>Boxes to buy</td><td>' + c.boxes + '</td></tr>';
+  html += '<tr><td>Coverage purchased</td><td>' + c.purchased.toFixed(1) + ' sq ft</td></tr>';
+  html += '<tr><td>Leftover after the job</td><td>' + c.leftover.toFixed(1) + ' sq ft</td></tr>';
+  html += '</tbody></table>';
+  check.innerHTML = html;
+
+  costEl.textContent = c.priceKnown
+    ? 'Estimated flooring cost: $' + Math.round(c.cost).toLocaleString() + ' at $' + fmt(c.price) + '/sq ft for ' + c.boxes + ' box' + (c.boxes === 1 ? '' : 'es') + ' (' + c.purchased.toFixed(0) + ' sq ft). Flooring only; underlayment, trim and labor are extra.'
+    : 'Enter a price per square foot to estimate the flooring cost. Quantities above do not depend on the price.';
+
+  var detail = '<div class="mat-h">By room</div>';
+  detail += '<table class="mat-table"><thead><tr><th>Room</th><th>Area</th><th>Boxes (calc.)</th></tr></thead><tbody>';
+  detail += c.rooms.map(function(r){
+    return '<tr><td>' + (esc(r.name) || 'Room') + '<span class="mat-sub">' + fmt(r.L) + ' x ' + fmt(r.W) + ' ft</span></td>' +
+      '<td>' + r.area.toFixed(0) + ' sq ft</td>' +
+      '<td><span class="mat-qty" style="font-size:13px">' + r.boxes.toFixed(2) + '</span></td></tr>';
+  }).join('');
+  detail += '</tbody></table>';
+  det.innerHTML = detail;
+
+  note.innerHTML =
+    'Areas are length &times; width rectangles, so split an L-shaped room into rectangles. The list does not account for room shape, pattern matching, damaged boards, stairs, closets or installation details beyond the waste you set. ' +
+    'Room areas are added first and the project is rounded up once, which is why per-room boxes are shown unrounded. Flooring is sold in whole boxes, so the box count is a practical purchase estimate, not a quote. ' +
+    'Coverage per box is the value you entered; check the carton, because it varies by product. Underlayment, trim, thresholds, adhesive and labor are not included. Empty room rows are ignored.';
+}
+
+function renderPrintSheet(c){
+  var el = document.getElementById('printSheet');
+  var head = '<div class="ps-head"><div class="ps-brand">DIY<span>9</span>lives</div><div class="ps-title">Flooring Calculator &mdash; Materials List</div><div class="ps-date">Generated ' + todayLabel() + '</div></div>';
+  if (!c || !c.valid) {
+    el.innerHTML = head + '<div class="ps-empty">No materials list yet. Add a room with a length and width greater than zero in the calculator, then print.</div>';
+    return;
+  }
+
+  var roomRows = c.rooms.map(function(r){
+    return '<tr><td>' + (esc(r.name) || 'Room') + '</td><td>' + fmt(r.L) + ' x ' + fmt(r.W) + ' ft</td><td>' + r.area.toFixed(1) + ' sq ft</td><td>' + r.boxes.toFixed(2) + '</td></tr>';
+  }).join('');
+
+  var html = head;
+  html += '<div class="ps-block"><h2>Project settings</h2><table><tbody>';
+  html += '<tr><th scope="row">Waste for cuts</th><td>' + fmt(c.waste) + '%</td></tr>';
+  html += '<tr><th scope="row">Coverage per box</th><td>' + fmt(c.cover) + ' sq ft</td></tr>';
+  html += '<tr><th scope="row">Price per sq ft</th><td>' + (c.priceKnown ? '$' + fmt(c.price) : 'not entered') + '</td></tr>';
+  html += '<tr><th scope="row">Net floor area</th><td>' + c.total.toFixed(1) + ' sq ft</td></tr>';
+  html += '<tr><th scope="row">Waste-adjusted area</th><td>' + c.withWaste.toFixed(1) + ' sq ft</td></tr>';
+  html += '<tr><th scope="row">Rooms measured</th><td>' + c.rooms.length + '</td></tr>';
+  html += '</tbody></table></div>';
+  html += '<div class="ps-block"><h2>Room measurements</h2><table><thead><tr><th>Room</th><th>Length x width</th><th>Area</th><th>Boxes (calc.)</th></tr></thead><tbody>' + roomRows + '</tbody></table></div>';
+  html += '<div class="ps-block"><h2>Materials to buy</h2><table><thead><tr><th>Material</th><th>Quantity</th></tr></thead><tbody>';
+  html += '<tr><th scope="row">Flooring</th><td><span class="ps-qty">' + c.boxes + ' box' + (c.boxes === 1 ? '' : 'es') + '</span><span class="ps-sub">Rounded up from ' + c.exactBoxes.toFixed(2) + ' boxes calculated</span></td></tr>';
+  html += '<tr><th scope="row">Coverage purchased</th><td>' + c.purchased.toFixed(1) + ' sq ft</td></tr>';
+  html += '<tr><th scope="row">Leftover after the job</th><td>' + c.leftover.toFixed(1) + ' sq ft</td></tr>';
+  html += '<tr><th scope="row">Estimated flooring cost</th><td>' + (c.priceKnown ? '$' + Math.round(c.cost).toLocaleString() + ' at $' + fmt(c.price) + '/sq ft' : 'add a price per sq ft') + '</td></tr>';
+  html += '</tbody></table></div>';
+  html += '<div class="ps-block"><h2>Assumptions</h2><ul>';
+  html += '<li>Rectangles only: length x width per room. Split L-shaped rooms into rectangles; the list does not account for room shape, pattern matching, damaged boards, stairs or installation details.</li>';
+  html += '<li>Room areas are added first and rounded up once for the whole project, so per-room boxes are unrounded calculated figures.</li>';
+  html += '<li>' + fmt(c.waste) + '% waste and ' + fmt(c.cover) + ' sq ft per box, as entered. Flooring is sold in whole boxes, so the purchase quantity is rounded up and never down.</li>';
+  html += '<li>Flooring only: underlayment, trim, thresholds, adhesive and labor are not included.</li>';
+  html += '</ul><div class="ps-foot">Estimates only, not a quote or a purchase order. Check the coverage printed on the carton you are buying, and keep one spare box for repairs and dye lots. Calculator: diy9lives.com/flooring-calculator.html</div></div>';
+  el.innerHTML = html;
+}
+
+function todayLabel(){
+  var d = new Date();
+  return d.toLocaleDateString('en-US', { month:'long', day:'numeric', year:'numeric' });
+}
+
+function materialsText(){
+  var c = lastCalc;
+  if (!c || !c.valid) return '';
+  var out = [];
+  out.push('DIY9LIVES - Flooring Calculator - Materials List');
+  out.push('Generated ' + todayLabel());
+  out.push('');
+  out.push('PROJECT SETTINGS');
+  out.push('Waste for cuts: ' + fmt(c.waste) + '%');
+  out.push('Coverage per box: ' + fmt(c.cover) + ' sq ft');
+  out.push('Price per sq ft: ' + (c.priceKnown ? '$' + fmt(c.price) : 'not entered'));
+  out.push('Net floor area: ' + c.total.toFixed(0) + ' sq ft');
+  out.push('Waste-adjusted area: ' + c.withWaste.toFixed(1) + ' sq ft');
+  out.push('Rooms measured: ' + c.rooms.length);
+  out.push('');
+  out.push('ROOM MEASUREMENTS');
+  c.rooms.forEach(function(r){
+    out.push('- ' + (r.name || 'Room') + ': ' + fmt(r.L) + ' x ' + fmt(r.W) + ' ft = ' + r.area.toFixed(0) + ' sq ft, ' + r.boxes.toFixed(2) + ' boxes calculated');
+  });
+  out.push('');
+  out.push('MATERIALS TO BUY');
+  out.push('Flooring: buy ' + c.boxes + ' box' + (c.boxes === 1 ? '' : 'es') + ' (' + c.exactBoxes.toFixed(2) + ' boxes calculated, ' + c.purchased.toFixed(1) + ' sq ft purchased)');
+  out.push('Leftover after the job: ' + c.leftover.toFixed(1) + ' sq ft');
+  out.push('Estimated flooring cost: ' + (c.priceKnown ? '$' + Math.round(c.cost).toLocaleString() + ' at $' + fmt(c.price) + '/sq ft (flooring only)' : 'add a price per sq ft to estimate'));
+  out.push('');
+  out.push('ASSUMPTIONS');
+  out.push('- Rectangles only: length x width per room. Split L-shaped rooms into rectangles; room shape, pattern matching, damaged boards, stairs and installation details are not included.');
+  out.push('- Areas are added first and the project is rounded up once, so per-room boxes are unrounded calculated figures.');
+  out.push('- ' + fmt(c.waste) + '% waste and ' + fmt(c.cover) + ' sq ft per box, as entered. Flooring is sold in whole boxes, so the purchase quantity is rounded up and never down.');
+  out.push('- Flooring only: underlayment, trim, thresholds, adhesive and labor are not included. Empty room rows are ignored.');
+  out.push('');
+  out.push('Estimates only, not a quote or a purchase order. Check the coverage printed on the carton you are buying.');
+  return out.join('\n');
+}
+
+function withTimeout(promise, ms){
+  return new Promise(function(resolve, reject){
+    var timer = setTimeout(function(){ reject(new Error('timeout')); }, ms);
+    promise.then(function(v){ clearTimeout(timer); resolve(v); }, function(e){ clearTimeout(timer); reject(e); });
+  });
+}
+
+function copyMaterials(){
+  var msg = document.getElementById('matMsg');
+  var text = materialsText();
+  if (!text) return;
+
+  function ok(){
+    msg.className = 'mat-feedback ok';
+    msg.textContent = 'Materials list copied to the clipboard.';
+  }
+  function fail(){
+    msg.className = 'mat-feedback err';
+    msg.textContent = 'Could not copy automatically. Select the text on the page and press Ctrl+C (Cmd+C on Mac).';
+  }
+  function fallback(){
+    var done = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      done = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {
+      done = false;
+    }
+    if (done) { ok(); } else { fail(); }
+  }
+
+  msg.className = 'mat-feedback';
+  msg.textContent = 'Copying materials list\u2026';
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    withTimeout(navigator.clipboard.writeText(text), 1500).then(ok, fallback);
+  } else {
+    fallback();
+  }
+}
+
+function printMaterials(){
+  if (!lastCalc || !lastCalc.valid) return;
+  renderPrintSheet(lastCalc);
+  window.print();
+}
+
+document.getElementById('matPrint').addEventListener('click', printMaterials);
+document.getElementById('matCopy').addEventListener('click', copyMaterials);
 </script>
 
 </body>

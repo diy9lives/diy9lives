@@ -11,7 +11,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0D6KZ606DX');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#666;--border:#222;--green:#00C851}
+:root{--black:#0a0a0a;--card:#141414;--yellow:#FFE500;--coral:#FF4D4D;--white:#FAFAFA;--muted:#9a9a9a;--border:#222;--green:#00C851}
 body{background:var(--black);color:var(--white);font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.5;min-height:100vh}
 .page{max-width:900px;margin:0 auto;padding:48px 24px}
 .hero{text-align:center;margin-bottom:40px}
@@ -28,7 +28,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 .result-big{background:linear-gradient(135deg,#141414,#1c1c1c);border:2px solid var(--yellow);border-radius:16px;padding:32px;text-align:center;margin-bottom:20px}
 .result-label{font-size:12px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
 .result-val{font-size:56px;font-weight:900;color:var(--yellow);letter-spacing:-0.04em;line-height:1}
-.result-sub{font-size:13px;color:#666;margin-top:8px}
+.result-sub{font-size:13px;color:#9a9a9a;margin-top:8px}
 .breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .bk{background:#111;border-radius:10px;padding:12px;text-align:center}
 .bk-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px}
@@ -38,9 +38,10 @@ input:focus,select:focus{border-color:var(--yellow)}
 .tip:last-child{margin:0;padding:0;border:none}
 .tip-icon{font-size:18px;flex-shrink:0}
 .tip strong{color:var(--white)}
-.aff{background:linear-gradient(135deg,#1a0533,#0d1333);border:1px solid #7c3aed44;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
-.aff-t{font-size:13px;color:#c4b5fd}.aff-t strong{color:#fff}
-.aff-btn{padding:9px 18px;border-radius:8px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+.resource{background:#141414;border:1px solid #2a2a2a;border-radius:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
+.resource-t{font-size:13px;color:#b3b3b3}.resource-t strong{color:#fff}
+.resource-btn{padding:9px 18px;border-radius:8px;background:#1c1c1c;color:#FAFAFA;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:inset 0 0 0 1px #333}
+.resource-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 .slider{width:100%;accent-color:var(--yellow);margin-top:6px}
 .sl-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
 .range-val{color:var(--yellow);font-weight:700}
@@ -65,22 +66,26 @@ input:focus,select:focus{border-color:var(--yellow)}
 <meta property="og:image" content="https://www.diy9lives.com/og-image.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="DIY9lives: 55 free tools. No login. No paywall."/>
+<meta property="og:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DIY9lives"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Free Gas &amp; MPG Savings Calculator — DIY9lives"/>
 <meta name="twitter:description" content="Calculate your monthly gas cost and see how much you could save with a more fuel-efficient vehicle."/>
 <meta name="twitter:image" content="https://www.diy9lives.com/og-image.png"/>
+<meta name="twitter:image:alt" content="DIY9lives: 55 featured free tools. No login. No paywall."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","dateModified":"2026-11-26","name":"Gas & MPG Savings Calculator","url":"https://www.diy9lives.com/gas-calculator.html","description":"Calculate your monthly gas cost and see how much you could save with a more fuel-efficient vehicle.","applicationCategory":"FinanceApplication","operatingSystem":"Any","browserRequirements":"Requires a modern web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@type":"Organization","name":"DIY9lives","url":"https://www.diy9lives.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.diy9lives.com/"},{"@type":"ListItem","position":2,"name":"Gas & MPG Savings Calculator","item":"https://www.diy9lives.com/gas-calculator.html"}]},{"@type":"FAQPage","url":"https://www.diy9lives.com/gas-calculator.html","mainEntity":[{"@type":"Question","name":"Why is my dashboard MPG higher than my real MPG?","acceptedAnswer":{"@type":"Answer","text":"Manufacturers measure under ideal conditions, and short trips with cold engines use more fuel than the test cycle. Two fill-ups and a division will give you the real number."}},{"@type":"Question","name":"Does driving faster use more gas?","acceptedAnswer":{"@type":"Answer","text":"Yes, above about 50 mph the cost per mile rises steeply because aerodynamic drag grows with the square of speed. Dropping 10 mph on a highway run is the cheapest fuel saving available."}},{"@type":"Question","name":"Is premium worth it?","acceptedAnswer":{"@type":"Answer","text":"Only if your engine is designed for the higher octane. In a car that specifies regular, premium buys nothing but a higher price."}},{"@type":"Question","name":"How do I calculate a trip cost?","acceptedAnswer":{"@type":"Answer","text":"Miles divided by MPG, times the price per gallon. The road trip calculator does the same thing with lodging and food added."}},{"@type":"Question","name":"Do electric cars make this obsolete?","acceptedAnswer":{"@type":"Answer","text":"No, the structure is the same with a different price per unit. The EV comparison uses cents per mile so the two can be put side by side."}}]}]}</script>
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
+<style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
 </head>
 <body>
-<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50">
+<a class="skip" href="#main">Skip to main content</a>
+<nav style="display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid #222;background:rgba(10,10,10,0.96);position:sticky;top:0;z-index:50" aria-label="Primary">
   <a style="font-size:20px;font-weight:900;color:#fff;text-decoration:none" href="/">DIY<span style="color:#FFE500">9</span>lives</a>
-  <span style="display:flex;gap:14px;align-items:center"><a style="color:#666;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#666;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
+  <span style="display:flex;gap:14px;align-items:center"><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/guides.html">Guides</a><a style="color:#9a9a9a;text-decoration:none;font-size:13px" href="/">&#8592; All tools</a></span>
 </nav>
+<main id="main">
 <div class="page">
 <div class="hero">
 <div class="ey">Gas Savings Calculator</div>
@@ -88,7 +93,7 @@ input:focus,select:focus{border-color:var(--yellow)}
 <p class="sub">Enter your miles, MPG, and gas price. Compare vehicles and see your real monthly fuel cost.</p>
 </div>
 
-<div class="result-big">
+<div class="result-big" role="status" aria-live="polite">
   <div class="result-label">Monthly Gas Cost</div>
   <div class="result-val" id="gResult">$0</div>
   <div class="result-sub" id="gSub">vs your comparison vehicle below</div>
@@ -101,10 +106,10 @@ input:focus,select:focus{border-color:var(--yellow)}
 <div class="card">
   <div class="card-title">&#9981; Your Vehicle</div>
   <div class="grid2">
-    <div class="field"><label>Miles driven per month</label><input type="number" id="gMiles" value="1200" oninput="calcGas()"/></div>
-    <div class="field"><label>Current gas price ($/gal)</label><input type="number" id="gPrice" value="3.50" step="0.01" oninput="calcGas()"/></div>
-    <div class="field"><label>Your car MPG (city/hwy avg)</label><input type="number" id="gMPG" value="28" oninput="calcGas()"/></div>
-    <div class="field"><label>Compare to vehicle MPG</label><input type="number" id="gMPG2" value="42" oninput="calcGas()"/></div>
+    <div class="field"><label for="gMiles">Miles driven per month</label><input type="number" id="gMiles" value="1200" oninput="calcGas()"/></div>
+    <div class="field"><label for="gPrice">Current gas price ($/gal)</label><input type="number" id="gPrice" value="3.50" step="0.01" oninput="calcGas()"/></div>
+    <div class="field"><label for="gMPG">Your car MPG (city/hwy avg)</label><input type="number" id="gMPG" value="28" oninput="calcGas()"/></div>
+    <div class="field"><label for="gMPG2">Compare to vehicle MPG</label><input type="number" id="gMPG2" value="42" oninput="calcGas()"/></div>
   </div>
 </div>
 <div class="card" id="savingsCard">
@@ -122,14 +127,15 @@ function fmt(n){return '$'+n.toFixed(2);}
 function calcGas(){
   var miles=parseFloat(document.getElementById('gMiles').value)||0;
   var price=parseFloat(document.getElementById('gPrice').value)||0;
-  var mpg1=parseFloat(document.getElementById('gMPG').value)||1;
-  var mpg2=parseFloat(document.getElementById('gMPG2').value)||1;
+  var mpg1=parseFloat(document.getElementById('gMPG').value);
+  var mpg2=parseFloat(document.getElementById('gMPG2').value);
+  if(miles<0||price<0||!isFinite(mpg1)||mpg1<=0||!isFinite(mpg2)||mpg2<=0){document.getElementById('gResult').textContent='—';document.getElementById('gAnnual').textContent='—';document.getElementById('gGallons').textContent='—';document.getElementById('gPerMile').textContent='—';document.getElementById('gSub').textContent='Enter miles and a gas price of 0 or more, and MPG greater than 0 for both vehicles.';document.getElementById('savingsResult').textContent='';return;}
   var gals1=miles/mpg1;
   var cost1=gals1*price;
   var annual1=cost1*12;
   var perMile1=price/mpg1;
-  document.getElementById('gResult').textContent='$'+Math.round(cost1);
-  document.getElementById('gAnnual').textContent='$'+Math.round(annual1);
+  document.getElementById('gResult').textContent='$'+Math.round(cost1).toLocaleString();
+  document.getElementById('gAnnual').textContent='$'+Math.round(annual1).toLocaleString();
   document.getElementById('gGallons').textContent=gals1.toFixed(1);
   document.getElementById('gPerMile').textContent=fmt(perMile1);
   var gals2=miles/mpg2;
@@ -139,14 +145,14 @@ function calcGas(){
   var color=saveMo>0?'#00C851':'#FF4D4D';
   document.getElementById('gSub').textContent='Compare: '+mpg1+' MPG vs '+mpg2+' MPG vehicle';
   document.getElementById('savingsResult').innerHTML=
-    'Your vehicle ('+mpg1+' MPG): <strong style="color:#FFE500">$'+Math.round(cost1)+'/mo</strong><br>'+
-    'Comparison ('+mpg2+' MPG): <strong style="color:#aaa">$'+Math.round(cost2)+'/mo</strong><br><br>'+
+    'Your vehicle ('+mpg1+' MPG): <strong style="color:#FFE500">$'+Math.round(cost1).toLocaleString()+'/mo</strong><br>'+
+    'Comparison ('+mpg2+' MPG): <strong style="color:#aaa">$'+Math.round(cost2).toLocaleString()+'/mo</strong><br><br>'+
     '<strong style="font-size:16px;color:'+color+'">'+(saveMo>0?'You could save ':'You are already saving ')+
-    '$'+Math.abs(Math.round(saveMo))+'/month ($'+Math.abs(Math.round(saveYr))+'/year) by switching.</strong>';
+    '$'+Math.abs(Math.round(saveMo)).toLocaleString()+'/month ($'+Math.abs(Math.round(saveYr)).toLocaleString()+'/year) by switching.</strong>';
 }
 calcGas();
 </script>
-<div class="aff"><div class="aff-t"><strong>Shopping for a fuel-efficient car?</strong> FuelEconomy.gov has official MPG ratings for every vehicle.</div><a href="https://www.fueleconomy.gov" target="_blank" rel="noopener" class="aff-btn">Learn more &rarr;</a></div>
+<div class="resource"><div class="resource-t"><strong>Shopping for a fuel-efficient car?</strong> FuelEconomy.gov has official MPG ratings for every vehicle.</div><a href="https://www.fueleconomy.gov" target="_blank" rel="noopener" class="resource-btn">Learn more &rarr;</a></div>
 </div>
 <section class="dy9-info">
 <div class="dy9-card dy9-shot"><h2>How to use it</h2>
@@ -184,6 +190,7 @@ calcGas();
 <p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: November 9, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
 <div class="dy9-card"><h2>Related: road trip, EV vs gas, total cost</h2><ul class="dy9-rel"><li><a href="/road-trip-cost-calculator.html">Road Trip Cost Calculator</a></li><li><a href="/ev-vs-gas-cost-calculator.html">EV vs Gas Cost</a></li><li><a href="/true-cost-of-ownership-calculator.html">True Cost of Ownership</a></li><li><a href="/guides/what-a-car-costs-per-year.html">What a car costs per year</a></li></ul></div>
 </section>
-<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#666;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
+</main>
+<footer id="site-footer" style="max-width:860px;margin:0 auto;padding:28px 24px 40px;border-top:1px solid #222;text-align:center;font-size:13px;color:#9a9a9a;font-family:system-ui,-apple-system,sans-serif"><div style="margin-bottom:10px"><a href="/" style="color:#888;text-decoration:none;margin:0 9px">Home</a><a href="/about.html" style="color:#888;text-decoration:none;margin:0 9px">About</a><a href="/contact.html" style="color:#888;text-decoration:none;margin:0 9px">Contact</a><a href="/privacy.html" style="color:#888;text-decoration:none;margin:0 9px">Privacy</a><a href="/terms.html" style="color:#888;text-decoration:none;margin:0 9px">Terms</a><a href="/disclaimer.html" style="color:#888;text-decoration:none;margin:0 9px">Disclaimer</a><a href="/editorial.html" style="color:#888;text-decoration:none;margin:0 9px">Editorial</a><a href="/guides.html" style="color:#888;text-decoration:none;margin:0 9px">Guides</a></div><div>&copy; 2026 DIY9lives &middot; Free tools, estimates only. Not professional advice.</div></footer>
 </body>
 </html>
