@@ -53,6 +53,7 @@ h1{font-size:clamp(26px,5vw,46px);font-weight:900;letter-spacing:-0.03em;line-he
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-viz-css">.viz-fig{margin:18px 0 4px;padding:12px 10px 10px;background:#0f0f0f;border:1px solid #222;border-radius:10px}.viz-fig figcaption{font-size:12px;color:#9a9a9a;line-height:1.55;margin-top:8px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -67,6 +68,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <p style="font-size:13px;color:#888;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid #222">By <strong style="color:#fff">DIY9lives</strong>. Last reviewed November 9, 2026.</p>
 <p>Concrete is sold two ways: by the bag at a hardware store and by the cubic yard from a plant. The bag is easier to buy and harder to carry, and the arithmetic between them is one multiplication. This guide works a slab through the same steps the <a href="/concrete-calculator.html">concrete calculator</a> uses, so you can price both routes before you decide which one your back is willing to support.</p>
 
+<figure class="viz-fig">
+<svg viewBox="0 0 280 244" role="img" aria-labelledby="conc-fig-title conc-fig-desc" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto;font-family:system-ui,-apple-system,sans-serif">
+<title id="conc-fig-title">A 10 &#215; 12 ft patio at 4 inches</title>
+<desc id="conc-fig-desc">Ten by twelve feet at four inches thick is 40 cubic feet, and 10 percent extra makes it 44. An 80 pound bag yields about 0.60 cubic feet, so 44 divided by 0.60 is 74 bags, or about 1.63 cubic yards.</desc>
+<text x="8" y="18" font-size="14" font-weight="700" fill="#FAFAFA">A 10 &#215; 12 ft patio at 4 inches</text>
+<text x="8" y="36" font-size="13" fill="#9a9a9a">40 cubic feet, plus 10%</text>
+<text x="8" y="66" font-size="13" fill="#9a9a9a">10 &#215; 12 ft at 4 in</text><text x="272" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#9a9a9a">40 cu ft</text><rect x="8" y="72" width="240.0" height="16" rx="3" fill="#9a9a9a"/><text x="8" y="108" font-size="13" fill="#9a9a9a">Plus 10% for the base</text><text x="272" y="108" text-anchor="end" font-size="13" font-weight="700" fill="#FFE500">44 cu ft</text><rect x="8" y="114" width="264.0" height="16" rx="3" fill="#FFE500"/><line x1="8" y1="146" x2="272" y2="146" stroke="#222" stroke-width="1"/><text x="8" y="174" font-size="13" fill="#9a9a9a">44 cu ft &#247; 0.60 per 80 lb bag</text><text x="8" y="204" font-size="18" font-weight="900" fill="#FFE500">74 bags</text><text x="8" y="226" font-size="13" fill="#9a9a9a">or about 1.63 cubic yards</text>
+</svg>
+<figcaption>40 cubic feet becomes 44 with 10% extra, and 44 divided by 0.60 is 74 bags of 80 lb mix, or about 1.63 cubic yards.</figcaption>
+</figure>
 <h2>Volume first, always</h2>
 <p>Volume is length times width times thickness, with every measurement in feet. The trap is thickness: it is usually quoted in inches because that is how slabs are discussed, and 4 inches is 0.333 feet, not 4.</p>
 <p>A 10 by 12 foot patio at 4 inches thick is 10 &times; 12 &times; 0.333, which is <strong>40 cubic feet</strong>. At 6 inches the same slab is 60 cubic feet, a 50% increase for two extra inches of concrete &mdash; which is why the thickness decision is the expensive one.</p>
