@@ -89,6 +89,7 @@ td{padding:9px 6px;border-top:1px solid #1b1b1b}
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #FFE500;outline-offset:2px}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-example-css">.dy9-example{box-sizing:border-box;margin:18px 0;padding:16px 18px;border:1px solid #3f3f3f;border-radius:12px;background:#101010;font-family:system-ui,-apple-system,sans-serif}.dy9-example-ey{display:inline-block;margin:0 0 9px;padding:3px 9px;border:1px solid #4a4020;border-radius:999px;background:#242012;color:#f2d64b;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}.dy9-example .dy9-example-desc{margin:0 0 13px;font-size:13px;line-height:1.6;color:#b5b5b5}.dy9-example-panel{position:relative;max-height:300px;overflow:hidden;border-radius:10px;padding-bottom:6px;transition:max-height .35s ease}.dy9-example-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;max-height:150px;background:linear-gradient(180deg,rgba(16,16,16,0) 0%,rgba(16,16,16,.62) 52%,rgba(16,16,16,.97) 100%);pointer-events:none;transition:opacity .25s ease}.dy9-example.is-open .dy9-example-panel{max-height:5000px}.dy9-example.is-open .dy9-example-panel::after{opacity:0}.dy9-example .dy9-example-fig{margin:0}.dy9-example .dy9-example-fig img{display:block;width:100%;max-width:100%;height:auto;border:1px solid #2a2a2a;border-radius:10px;background:#0a0a0a}.dy9-example .dy9-example-fig figcaption{display:none;margin-top:9px;font-size:12px;line-height:1.55;color:#8f8f8f}.dy9-example .dy9-example-toggle{position:absolute;left:50%;bottom:16px;z-index:2;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid #FFE500;border-radius:999px;background:#FFE500;color:#0a0a0a;font:inherit;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:background .15s,color .15s,border-color .15s}.dy9-example .dy9-example-toggle:hover{background:#fff;border-color:#fff;color:#0a0a0a}.dy9-example .dy9-example-toggle:focus-visible{outline:2px solid #FFE500;outline-offset:3px}.dy9-example.is-open .dy9-example-toggle{position:static;transform:none;display:flex;margin:12px auto 0;background:#1c1c1c;border-color:#4a4a4a;color:#f2f2f2;box-shadow:none}.dy9-example.is-open .dy9-example-toggle:hover{background:#242012;border-color:#FFE500;color:#FFE500}.dy9-example.is-open .dy9-example-fig figcaption{display:block}.dy9-example .dy9-example-full{display:none;margin-top:10px;font-size:12px;font-weight:700;color:#FFE500;text-decoration:none}.dy9-example.is-open .dy9-example-full{display:inline-block}.dy9-example .dy9-example-full:hover{text-decoration:underline}.dy9-example .dy9-example-full:focus-visible{outline:2px solid #FFE500;outline-offset:3px;border-radius:2px}@media(max-width:600px){.dy9-example{padding:13px;margin:14px 0}.dy9-example .dy9-example-desc{font-size:12.5px}.dy9-example-panel{max-height:220px}.dy9-example .dy9-example-toggle{padding:9px 14px;font-size:12px}}@media(prefers-reduced-motion:reduce){.dy9-example-panel,.dy9-example-panel::after,.dy9-example .dy9-example-toggle{transition:none}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -148,7 +149,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 <section class="dy9-info">
 <div class="dy9-card dy9-shot"><h2>How to use it</h2>
-<figure><img src="/img/screens/road-trip-cost-calculator.webp" width="1000" height="270" loading="lazy" decoding="async" alt="Road trip cost calculator showing a two-traveler, 900-mile round trip costing $520 in total, with $105 of fuel and $240 of lodging."><figcaption>900 miles round trip, two nights, two travelers: $520 total, $260 each, $105 of it fuel. Screenshot captured November 26, 2026 from this page. &middot; <a href="/img/screens/road-trip-cost-calculator.webp" target="_blank" rel="noopener">Open full-size screenshot &#8599;</a></figcaption></figure>
+<aside class="dy9-example" aria-label="Example screenshot">
+<div class="dy9-example-ey">Example</div>
+<p class="dy9-example-desc">900 miles round trip, two nights, two travelers: $520 total, $260 each, $105 of it fuel.</p>
+<div class="dy9-example-panel" id="dy9-example-road-trip-cost-calculator">
+<figure class="dy9-example-fig">
+<img src="/img/screens/road-trip-cost-calculator.webp" width="1000" height="270" loading="lazy" decoding="async" alt="Road trip cost calculator showing a two-traveler, 900-mile round trip costing $520 in total, with $105 of fuel and $240 of lodging.">
+<figcaption>Screenshot captured November 26, 2026 from this page.</figcaption>
+</figure>
+<button type="button" class="dy9-example-toggle" aria-expanded="false" aria-controls="dy9-example-road-trip-cost-calculator" data-dy9-example><span class="dy9-example-toggle-label">Show full example &#8595;</span></button>
+<a class="dy9-example-full" href="/img/screens/road-trip-cost-calculator.webp" target="_blank" rel="noopener">View full size &#8599;</a>
+</div>
+</aside>
 <ol><li>Enter the one-way distance. Tick <b>Round trip</b> so the fuel doubles without you doing the arithmetic.</li><li>Enter the highway MPG you actually get when loaded, not the label figure.</li><li>Put in the pump price you are paying on the route.</li><li>Add tolls and parking as one number, then hotel nights and the nightly rate, then food and extras.</li><li>Set how many people are splitting the bill so the per-person figure is right.</li></ol></div>
 
 <div class="dy9-card"><h2>Common mistakes</h2>
@@ -215,5 +227,6 @@ function calc(){
 calc();
 </script>
 
+<script id="dy9-example-js">document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-dy9-example]"):null;if(!b)return;var p=document.getElementById(b.getAttribute("aria-controls"));if(!p)return;var open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",open?"false":"true");var a=b.closest(".dy9-example");if(a){if(open){a.classList.remove("is-open")}else{a.classList.add("is-open")}}var l=b.querySelector(".dy9-example-toggle-label");if(l)l.textContent=open?"Show full example ↓":"Show less ↑";});</script>
 </body>
 </html>
