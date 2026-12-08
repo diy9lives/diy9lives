@@ -201,7 +201,19 @@ function copyOtd(){
   if(!text){return;}
   function ok(){msg.textContent='Summary copied to the clipboard.';}
   function fail(){msg.textContent='Could not copy automatically. Select the summary and press Ctrl+C (Cmd+C on Mac).';}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fail);}else{fail();}
+  function fallback(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select();
+    var good=false;
+    try{good=document.execCommand('copy');}catch(e){good=false;}
+    document.body.removeChild(ta);
+    good?ok():fail();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(ok,fallback);
+  } else { fallback(); }
 }
 function printOtd(){
   if(!lastOtd){return;}
