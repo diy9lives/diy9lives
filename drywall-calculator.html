@@ -132,6 +132,7 @@ body>*{display:none!important}
 <style id="dy9-mobile-fix">@media(max-width:600px){footer>div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}footer a{white-space:nowrap}nav{flex-wrap:wrap;row-gap:5px}nav .navlinks,nav .nav-r{flex-wrap:wrap;justify-content:center}}.foot-copy{max-width:100%;overflow-wrap:anywhere}</style>
 <style id="dy9-mobile-fix2">@media(max-width:600px){.dy9-info .dy9-card{overflow-x:auto}.dy9-info table{font-size:12px}}</style>
 <style id="dy9-skip">.skip{position:absolute;left:-9999px;top:0;z-index:1000;background:#FFE500;color:#0a0a0a;padding:12px 18px;font-weight:700;border-radius:0 0 8px 0}.skip:focus{left:0}</style>
+<style id="dy9-example-css">.dy9-example{margin:6px auto 18px;font-family:system-ui,-apple-system,sans-serif}.dy9-example-ey{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#FFE500;margin:0 0 8px}.dy9-example-fig{margin:0}.dy9-example-frame{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border:1px solid #2a2a2a;border-radius:12px;background:#0a0a0a;text-decoration:none}.dy9-example-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(180deg,rgba(10,10,10,0),rgba(10,10,10,.86));pointer-events:none}.dy9-example-frame img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:0}.dy9-example-open{z-index:1;position:absolute;right:10px;bottom:10px;background:rgba(10,10,10,.84);border:1px solid #3a3a3a;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:#fff}.dy9-example-frame:hover .dy9-example-open,.dy9-example-frame:focus-visible .dy9-example-open{border-color:#FFE500;color:#FFE500}.dy9-example-frame:focus-visible{outline:2px solid #FFE500;outline-offset:2px}@media(max-width:600px){.dy9-example-open{font-size:11px;padding:5px 9px;right:8px;bottom:8px}}.dy9-example figcaption{font-size:12px;color:#9a9a9a;line-height:1.6;margin-top:10px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -197,6 +198,14 @@ body>*{display:none!important}
     <div class="field"><label for="dPrice">Price per sheet ($)</label><input type="number" id="dPrice" value="16" min="0" step="0.5" aria-describedby="dMatError" oninput="calcDrywall()"/></div>
   </div>
 </div>
+
+<aside class="dy9-example" aria-label="Example result">
+<div class="dy9-example-ey">Example result</div>
+<figure class="dy9-example-fig">
+<a class="dy9-example-frame" href="/img/screens/drywall-calculator.webp" target="_blank" rel="noopener"><img src="/img/screens/drywall-calculator.webp" width="1000" height="1748" loading="lazy" decoding="async" alt="Drywall calculator showing 19 sheets and 586 sq ft of board for a 12 by 14 foot room with an 8 foot ceiling, one door and two windows, plus 2.6 gallons of joint compound, 1 roll of tape and 3 pounds of screws." style="object-position:50% 25%"><span class="dy9-example-open">Full size &#8599;</span></a>
+<figcaption>A 12 &times; 14 ft room with an 8 ft ceiling, one door and two windows: 586 sq ft of 4 &times; 8 board with 10% waste, 19 sheets, 2.6 gallons of compound, 1 roll of tape. Screenshot captured December 3, 2026 from this page.</figcaption>
+</figure>
+</aside>
 
 <div class="card" id="dCostCard">
   <h2 class="card-title">&#128176; Materials to Buy</h2>
@@ -429,7 +438,6 @@ calcDrywall();
 </div>
 <section class="dy9-info">
 <div class="dy9-card dy9-shot"><h2>How to use it</h2>
-<figure><img src="/img/screens/drywall-calculator.webp" width="1000" height="1748" loading="lazy" decoding="async" alt="Drywall calculator showing 19 sheets and 586 sq ft of board for a 12 by 14 foot room with an 8 foot ceiling, one door and two windows, plus 2.6 gallons of joint compound, 1 roll of tape and 3 pounds of screws."><figcaption>A 12 &times; 14 ft room with an 8 ft ceiling, one door and two windows: 586 sq ft of 4 &times; 8 board with 10% waste, 19 sheets, 2.6 gallons of compound, 1 roll of tape. Screenshot captured December 3, 2026 from this page.</figcaption></figure>
 <ol><li>Measure the room's length, width and ceiling height. Measure floor to ceiling in the middle of the room, not in a corner where the drywall might be out of level.</li><li>Count doors and windows. The calculator deducts 21 sq ft per door and 15 sq ft per window, which is a standard opening rather than your exact one.</li><li>Choose whether the ceiling is part of the job. A ceiling adds length times width and usually changes the sheet length you want.</li><li>Pick the sheet size you can actually buy and carry. A 4 &times; 12 sheet weighs about 70 pounds and will not fit in most cars.</li><li>Read the sheet count first, then the materials list under it. The cost line is board only: mud, tape and screws are priced separately.</li></ol></div>
 
 <div class="dy9-card"><h2>Common mistakes</h2>
@@ -466,7 +474,7 @@ calcDrywall();
 <li><a href="https://www.gypsum.org/" target="_blank" rel="noopener">Gypsum Association</a>. Installation standards, board thicknesses, and where fire-rated assemblies are required.</li>
 <li><a href="https://www.usg.com/" target="_blank" rel="noopener">USG technical guides</a>. Published joint compound and tape coverage per 1,000 sq ft, and the fastener spacing diagrams.</li>
 </ul>
-<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 3, 2026.</strong> Reviewed by <strong style="color:#ccc">David Liu</strong>.</p></div>
+<p style="font-size:12px;color:#888;margin:16px 0 0;padding-top:12px;border-top:1px solid #222"><strong style="color:#ccc">Last reviewed: December 3, 2026.</strong> Reviewed by <strong style="color:#ccc">DIY9lives</strong>.</p></div>
 <div class="dy9-card"><h2>Related: paint, flooring, concrete</h2><ul class="dy9-rel"><li><a href="/paint-calculator.html">Paint Calculator</a></li><li><a href="/flooring-calculator.html">Flooring Calculator</a></li><li><a href="/concrete-calculator.html">Concrete Calculator</a></li><li><a href="/home-renovation-roi.html">Home Renovation ROI</a></li><li><a href="/guides/home-project-quantities.html">Quantities for a weekend project</a></li></ul></div>
 </section>
 </main>
